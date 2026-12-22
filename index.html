@@ -1085,17 +1085,23 @@ input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.82) sep
     <div class="card privacy-card">
       <div class="privacy-title">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path></svg>
-        100% 내 기기에서만 계산
+        남의 메일·서버로 보내지 마세요!
       </div>
-      <p>모든 파일은 내 기기 안에서만 계산되고 어디에도 전송되지 않아요. 서버도 업로드도 없어요.</p>
+      <p>남친·썸남과의 사적인 카톡, 밖으로 단 1글자도 안 나가고 <b>100% 내 폰 안에서만</b> 1초 만에 계산돼요.</p>
     </div>
     <div class="card upload-card">
       <label class="dropzone" for="kakao-file">
         <span class="dz-ico" aria-hidden="true">💬</span>
         <span class="dz-main">카톡 .txt 파일 고르기</span>
-        <span class="dz-sub">카톡방 ⋮ → 대화 내보내기 → 텍스트만</span>
+        <span class="dz-sub">카톡방 ≡ → ⚙️ → 대화 내용 내보내기 → 텍스트 메시지만 저장</span>
         <input id="kakao-file" type="file" accept=".txt,text/plain">
       </label>
+      <p style="margin:6px 0 10px;text-align:center;font-size:12px;color:rgba(245,237,224,.72);">외부 저장 0건 · 창 닫으면 내 대화 흔적도 같이 사라져요.</p>
+      <div style="margin:10px 0 8px;padding-top:10px;border-top:1px solid rgba(243,210,143,.16);">
+        <label for="kakao-paste" style="display:block;font-size:12.5px;font-weight:700;color:#f3d28f;margin-bottom:6px;">✍️ 파일 저장이 번거롭다면 대화 바로 붙여넣기</label>
+        <textarea id="kakao-paste" rows="5" placeholder="카톡방에서 대화를 길게 눌러 복사한 뒤 여기에 붙여넣어 주세요!&#10;(예: [상대] 오늘 뭐해? / [나] 집이야~)" style="width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(243,210,143,.28);background:rgba(10,14,28,.7);color:#f5ede0;padding:10px 12px;font-size:13px;line-height:1.5;resize:vertical;"></textarea>
+        <button type="button" id="kakao-paste-btn" class="btn-primary" style="width:100%;margin-top:8px;">붙여넣은 대화 분석하기</button>
+      </div>
       <button type="button" id="kakao-sample" class="btn-ghost">샘플 대화로 맛보기</button>
       <p class="upload-file" id="kakao-filename" hidden></p>
     </div>
@@ -2676,10 +2682,28 @@ function init() {
 
   /* 카톡 탭 */
   const input = document.getElementById('kakao-file');
+  const pasteEl = document.getElementById('kakao-paste');
+  const pasteBtn = document.getElementById('kakao-paste-btn');
   const sampleBtn = document.getElementById('kakao-sample');
   const resultEl = document.getElementById('kakao-result');
   const errEl = document.getElementById('kakao-error');
   const fileEl = document.getElementById('kakao-filename');
+  if (pasteBtn && pasteEl && resultEl) {
+    pasteBtn.addEventListener('click', function () {
+      const txt = (pasteEl.value || '').trim();
+      if (!txt) {
+        if (errEl) {
+          errEl.hidden = false;
+          errEl.textContent = '붙여넣은 대화가 비어 있어요. 카톡방 대화를 복사해 넣거나 위에서 .txt 파일을 골라 주세요!';
+        }
+        return;
+      }
+      if (errEl) errEl.hidden = true;
+      fileEl.hidden = false;
+      fileEl.textContent = '직접 붙여넣은 대화 · ' + txt.length.toLocaleString() + '자';
+      showKakaoResult(txt, '직접 붙여넣은 대화');
+    });
+  }
   if (input && resultEl) {
     input.addEventListener('change', function () {
       const file = input.files && input.files[0];
