@@ -3355,7 +3355,7 @@ var WH_REPORT = (function () {
     var iljuKo = STEM_KO[d.stem] + BRANCH_KO[d.branch] + '일주';
     var birth = s.input.y + '-' + pad2(s.input.m) + '-' + pad2(s.input.d);
     var hourTxt = s.hourKnown ? ' ' + fmtHourMin(s.input.hour) : '';
-    var pIdx = (e + 4) % 5, cIdx = (e + 1) % 5, kIdx = (e + 2) % 5, wIdx = (e + 3) % 5;
+    var pIdx = (e + 4) % 5, cIdx = (e + 1) % 5, kIdx = (e + 3) % 5, wIdx = (e + 2) % 5;
     var support = c[e] + c[pIdx];
     var drain = c[cIdx] + c[wIdx] + c[kIdx];
     var isStrong = support >= drain;
@@ -3427,7 +3427,7 @@ var WH_REPORT = (function () {
     var saveRuleText = '돈을 모으는 룰은 셋이야. ① 수입이 들어오면 그날 자동이체로 10% 먼저 빼고 ② 카드·구독 결제는 달마다 목록으로 점검하고 ③ 5만 원이 넘는 지출은 하루 자고 결정하기. 이 셋만 지켜도 3개월 뒤 통장 잔고가 달라져.';
 
     /* ----- 04. 일 · 직장 · 적성 흐름 ----- */
-    var workText = '일로 보면 표현·재능을 맡는 ' + FULL[cIdx] + '가 ' + c[cIdx] + '개, 책임·직장을 맡는 ' + FULL[kIdx] + '가 ' + c[kIdx] + '개야. ' +
+    var workText = '일로 보면 표현·재능을 맡는 ' + FULL[cIdx] + eJosa(cIdx, '이/가') + ' ' + c[cIdx] + '개, 책임·직장을 맡는 ' + FULL[kIdx] + eJosa(kIdx, '이/가') + ' ' + c[kIdx] + '개야. ' +
       (c[cIdx] >= 1 ? '재능을 밖으로 드러내는 일(글·기획·발표)이 잘 맞고, ' : '재능을 말로 꺼내는 연습부터 깔아 두고, ') +
       (c[kIdx] >= 1 ? '책임이 주어지면 오래 버티는 편이라 조직 안에서도 신뢰를 얻어.' : '혼자 책임을 떠안기보다 루틴과 체크리스트로 나를 관리해야 오래 가.');
     var workOffice = c[kIdx] >= 2 ? '직장 처세는 "책임감으로 신뢰를 쌓는" 쪽 — 상사가 맡긴 일은 끝까지 해내 신임을 얻지만, 모든 일을 떠안지는 마. 거절할 때는 "일정상 지금은 어렵습니다"처럼 근거를 붙여 말해.' : c[kIdx] === 1 ? '직장 처세는 "묵묵히 맡은 일을 해내는" 쪽 — 말을 많이 얹기보다 결과로 보여 주는 게 통하고, 바쁠 때는 "지금 우선순위가 뭐예요?" 한 줄을 묻는 게 지혜야.' : '직장 처세는 "내 일은 내가 챙긴다"는 태도가 중요해 — 책임자가 없으면 일이 늘어지니, 스스로 중간 점검 날을 정하고 위로는 진행 상황을 짧게 공유해.';
