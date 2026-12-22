@@ -125,7 +125,7 @@ a { color: var(--gold-soft); }
 /* ── 세그먼트 탭 ── */
 .tabs {
   position: sticky; top: calc(8px + env(safe-area-inset-top)); z-index: 30;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
   padding: 5px; border-radius: 16px;
   background: rgba(15, 18, 38, 0.9);
   border: 1px solid rgba(226, 190, 118, 0.30);
@@ -133,9 +133,9 @@ a { color: var(--gold-soft); }
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
 }
 .tab {
-  min-height: 48px; padding: 4px 4px; border: none; border-radius: 12px;
+  min-height: 48px; padding: 4px 3px; border: none; border-radius: 12px;
   background: transparent; color: #c3c9e2;
-  font-size: 13px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+  font-size: 12.5px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
   word-break: keep-all; transition: background 0.2s, color 0.2s;
 }
 .tab:active { transform: scale(0.985); }
@@ -428,6 +428,30 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.82) sep
 }
 .action-text { font-size: 14.5px; line-height: 1.62; color: #e3e6f3; }
 
+/* ── 연애운 ── */
+.love-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.love-pill {
+  min-height: 48px; padding: 0 4px; border-radius: 12px;
+  border: 1px solid rgba(226, 190, 118, 0.30); background: #10132b;
+  color: var(--muted); font-size: 15px; font-weight: 700;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+}
+.love-pill:active { transform: scale(0.98); }
+.love-pill.is-active {
+  background: linear-gradient(180deg, #86264a, #5d1733);
+  color: #ffedc6; border-color: rgba(226, 190, 118, 0.6);
+}
+.love-gauges { gap: 14px; }
+.love-gauge { display: flex; flex-direction: column; gap: 5px; }
+.love-gauge-note { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.love-lines { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.love-lines li {
+  position: relative; padding-left: 16px;
+  font-family: 'Hahmlet', 'Pretendard', serif; font-weight: 600; font-size: 16.5px; line-height: 1.62;
+  color: #fff4dd; word-break: keep-all;
+}
+.love-lines li::before { content: '♥'; position: absolute; left: 0; top: 2px; font-size: 11px; color: #e88aa5; }
+
 /* ── 카톡 분석 ── */
 .privacy-card {
   background: linear-gradient(135deg, rgba(24, 58, 44, 0.55), rgba(17, 20, 41, 0.94));
@@ -585,6 +609,10 @@ body.pay-open { overflow: hidden; }
   border-color: rgba(226, 190, 118, 0.62);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
 }
+.pay-option.is-soon { cursor: default; }
+.pay-option.is-soon:active { transform: none; filter: none; }
+.pay-option.is-soon .pay-price { color: var(--gold-soft); }
+.pay-option.is-soon .pay-status { color: var(--dim); }
 .pay-option:active { transform: scale(0.988); filter: brightness(1.08); }
 .pay-option-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
 .pay-option-title {
@@ -612,8 +640,11 @@ body.pay-open { overflow: hidden; }
   .wrap { padding-left: 22px; padding-right: 22px; }
   .hero-avatar { width: 112px; height: 112px; flex-basis: 112px; }
 }
+@media (max-width: 420px) {
+  .tab { font-size: 12px; letter-spacing: -0.02em; }
+}
 @media (max-width: 370px) {
-  .tab { font-size: 12px; }
+  .tab { font-size: 11.5px; }
   .score-row { grid-template-columns: 62px 1fr 32px; }
   .word-row { grid-template-columns: 18px minmax(0, 1fr) 64px 40px; }
 }
@@ -631,13 +662,14 @@ body.pay-open { overflow: hidden; }
     <div class="hero-copy">
       <p class="hero-kicker">달빛 아래 별을 읽는 할매</p>
       <h1 class="hero-title">월하할매</h1>
-      <p class="hero-sub">사주 · 궁합 · 카톡 분석기</p>
+      <p class="hero-sub">사주 · 궁합 · 연애운 · 카톡 분석기</p>
     </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="분석 종류">
     <button type="button" class="tab is-active" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" data-tab="saju" tabindex="0">🔮 내 사주 정밀</button>
     <button type="button" class="tab" id="tab-match" role="tab" aria-selected="false" aria-controls="panel-match" data-tab="match" tabindex="-1">💞 별자리 × 사주 궁합</button>
+    <button type="button" class="tab" id="tab-love" role="tab" aria-selected="false" aria-controls="panel-love" data-tab="love" tabindex="-1">💕 연애운</button>
     <button type="button" class="tab" id="tab-kakao" role="tab" aria-selected="false" aria-controls="panel-kakao" data-tab="kakao" tabindex="-1">💬 카톡 대화 분석</button>
   </nav>
 
@@ -649,16 +681,9 @@ body.pay-open { overflow: hidden; }
           <label for="saju-date">생년월일 <span class="hint">양력</span></label>
           <input id="saju-date" name="saju-date" type="date" value="1998-05-15" min="1900-01-01" max="2100-12-31" required>
         </div>
-        <div class="field">
+        <div class="field field-full">
           <label for="saju-hour">태어난 시간</label>
           <select id="saju-hour" name="saju-hour"></select>
-        </div>
-        <div class="field">
-          <span class="label-like" id="saju-gender-label">성별 <span class="hint">대운 방향용</span></span>
-          <div class="seg-radio" role="radiogroup" aria-labelledby="saju-gender-label">
-            <label><input type="radio" name="saju-gender" value="F" checked><span>여성</span></label>
-            <label><input type="radio" name="saju-gender" value="M"><span>남성</span></label>
-          </div>
         </div>
       </div>
       <button type="submit" class="btn-primary">달빛 아래 사주 풀기</button>
@@ -723,6 +748,30 @@ body.pay-open { overflow: hidden; }
     <div id="kakao-result" class="result" aria-live="polite" hidden></div>
   </section>
 
+  <!-- 4. 연애운 -->
+  <section id="panel-love" class="panel" role="tabpanel" aria-labelledby="tab-love" hidden>
+    <form id="love-form" class="card form-card" autocomplete="off" novalidate>
+      <div class="form-grid">
+        <div class="field field-full">
+          <label for="love-date">생년월일 <span class="hint">양력 · 비우면 오늘 날짜 기준</span></label>
+          <input id="love-date" name="love-date" type="date" value="1998-05-15" min="1900-01-01" max="2100-12-31">
+        </div>
+        <div class="field field-full">
+          <span class="label-like" id="love-sit-label">지금 내 상황</span>
+          <div class="love-pills" role="radiogroup" aria-labelledby="love-sit-label" id="love-pills">
+            <button type="button" class="love-pill is-active" data-situation="solo" role="radio" aria-checked="true" tabindex="0">솔로</button>
+            <button type="button" class="love-pill" data-situation="ssum" role="radio" aria-checked="false" tabindex="-1">썸</button>
+            <button type="button" class="love-pill" data-situation="dating" role="radio" aria-checked="false" tabindex="-1">연애중</button>
+            <button type="button" class="love-pill" data-situation="reunion" role="radio" aria-checked="false" tabindex="-1">재회</button>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">오늘의 연애운 보기</button>
+      <p class="form-note">※ 예시 값(1998-05-15)으로 먼저 풀어 두었어요. 생년월일을 비우면 오늘 날짜로 계산되고, 같은 날 같은 조건이면 결과는 늘 같아요.</p>
+    </form>
+    <div id="love-result" class="result" aria-live="polite"></div>
+  </section>
+
   <footer class="disclaimer">
     재미와 자기점검을 위한 참고용이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.
   </footer>
@@ -734,29 +783,46 @@ body.pay-open { overflow: hidden; }
   <div class="pay-sheet" id="pay-sheet" role="document">
     <div class="pay-head">
       <div>
-        <h2 class="pay-title" id="pay-title">결제 방법 선택</h2>
-        <p class="pay-desc" id="pay-desc">원하는 리포트를 고르면 안전결제 창이 새 탭으로 열려요.</p>
+        <h2 class="pay-title" id="pay-title">복채 메뉴 · 확정 가격표</h2>
+        <p class="pay-desc" id="pay-desc">카톡 심리 분석은 지금 바로 결제할 수 있고, 나머지 메뉴는 결제 링크를 차례로 연결 중이에요.</p>
       </div>
       <button type="button" class="pay-close" id="pay-close" data-pay-close aria-label="결제 선택 팝업 닫기">✕</button>
     </div>
     <div class="pay-list">
-      <a class="pay-option is-featured" href="https://www.postype.com/@yewon-guide/post/23952410" target="_blank" rel="noopener">
+      <a class="pay-option is-featured" href="https://www.payapp.kr/L/z4qwPD" target="_blank" rel="noopener">
         <span class="pay-option-body">
-          <span class="pay-option-title">💳 포스타입 바로 결제 — <span class="pay-price">4,900P</span> <span class="pay-status">(즉시 열람)</span></span>
-          <span class="pay-option-sub">연애·결혼운 사주·궁합 셀프체크 가이드 PDF · 카드/카카오페이/네이버페이</span>
+          <span class="pay-option-title">💬 카톡 심리 분석 — <span class="pay-price">3,990원</span> <span class="pay-status">(바로 결제)</span></span>
+          <span class="pay-option-sub">대화 .txt만 올리면 답장 텀·주도권·속마음까지 읽어 주는 리포트</span>
         </span>
         <span class="pay-go" aria-hidden="true">›</span>
       </a>
-      <a class="pay-option" href="https://kmong.com/@월하할매" target="_blank" rel="noopener">
+      <div class="pay-option is-soon">
         <span class="pay-option-body">
-          <span class="pay-option-title">🔮 크몽 1:1 정밀 리포트 — <span class="pay-price">9,000원</span> <span class="pay-status">(오픈 준비/심사 중)</span></span>
-          <span class="pay-option-sub">생년월일시·궁합·카톡 맞춤 리포트 · 크몽 전문가 프로필</span>
+          <span class="pay-option-title">💞 별자리+사주 궁합 점수표 — <span class="pay-price">3,990원</span> <span class="pay-status">(준비 중)</span></span>
+          <span class="pay-option-sub">별자리 원소 + 사주 일지로 뽑는 4가지 궁합 점수표</span>
         </span>
-        <span class="pay-go" aria-hidden="true">›</span>
-      </a>
+      </div>
+      <div class="pay-option is-soon">
+        <span class="pay-option-body">
+          <span class="pay-option-title">🌟 별자리 궁합 — <span class="pay-price">2,990원</span> <span class="pay-status">(준비 중)</span></span>
+          <span class="pay-option-sub">태양 별자리 원소로 보는 두 사람의 끌림·소통·속궁합</span>
+        </span>
+      </div>
+      <div class="pay-option is-soon">
+        <span class="pay-option-body">
+          <span class="pay-option-title">🔮 사주 궁합 — <span class="pay-price">2,990원</span> <span class="pay-status">(준비 중)</span></span>
+          <span class="pay-option-sub">일지·띠 관계, 천을귀인, 일간 합까지 사주로 보는 궁합</span>
+        </span>
+      </div>
+      <div class="pay-option is-soon">
+        <span class="pay-option-body">
+          <span class="pay-option-title">💕 연애운 / 시기 — <span class="pay-price">1,990원</span> <span class="pay-status">(준비 중)</span></span>
+          <span class="pay-option-sub">상황별 오늘의 연애운 점수·게이지·행운 시간대·피해야 할 말</span>
+        </span>
+      </div>
     </div>
     <div class="pay-foot">
-      <p class="pay-notice">카드·간편결제는 포스타입/크몽 안전결제 창에서 진행됩니다.</p>
+      <p class="pay-notice">무료로 계속 보는 분석 — 내 사주 정밀 미리보기 · 별자리×사주 궁합 미리보기 · 연애운 · 카톡 샘플</p>
       <p class="pay-disclaimer">재미와 자기점검을 위한 참고용이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.</p>
     </div>
   </div>
@@ -1023,23 +1089,6 @@ function elemCompat(e1, e2) {
     [60, 88, 64, 86]
   ];
   return M[e1][e2];
-}
-
-/* 대운: 연간 음양 + 성별로 순행/역행, 절입까지 일수 ÷ 3 = 시작 나이 */
-function computeDaewoon(s, gender) {
-  const yang = s.year.stem % 2 === 0;
-  const forward = (gender === 'M' && yang) || (gender === 'F' && !yang);
-  const span = ((s.lon - 315) % 360 + 360) % 360;
-  const monthIdx = Math.floor(span / 30);
-  const angleIn = span - monthIdx * 30;
-  const days = forward ? (30 - angleIn) / 0.98565 : angleIn / 0.98565;
-  const startAge = Math.max(0.1, days / 3);
-  const pillars = [];
-  for (let i = 1; i <= 8; i++) {
-    const idx = ((s.month.idx + (forward ? i : -i)) % 60 + 60) % 60;
-    pillars.push({ stem: idx % 10, branch: idx % 12 });
-  }
-  return { forward: forward, dir: forward ? 1 : -1, startAge: startAge, pillars: pillars };
 }
 
 /* =====================================================================
@@ -1463,6 +1512,257 @@ const KAKAO_SAMPLE = [
 ].join('\n');
 
 /* =====================================================================
+   5-2. 연애운 — 상황별 · 매일 바뀌는 결정적 계산
+   ===================================================================== */
+var LOVE_SIT_LABEL = { solo: '솔로', ssum: '썸', dating: '연애중', reunion: '재회' };
+var LOVE_SIT_BIAS = { solo: 0, ssum: 2, dating: 1, reunion: -2 };
+
+var LOVE_TIERS = [
+  { min: 90, t: '심장이 먼저 뛰는 날', d: '오늘은 밀든 당기든 잘 먹힌다. 연락 한 번, 고백 한 번은 꺼내 볼 만하다.' },
+  { min: 78, t: '설렘이 잘 통하는 날', d: '표현이 좋게 박히는 날 — 아껴 둔 말 한마디쯤은 오늘 꺼내라.' },
+  { min: 60, t: '잔잔히 잘 흐르는 날', d: '큰 이벤트보다 다정한 한 줄이 이긴다. 욕심은 반만 부려라.' },
+  { min: 45, t: '한 템포 쉬어 가는 날', d: '상대 반응을 재기보다 내 마음을 정리하는 쪽이 이득인 날이다.' },
+  { min: 0, t: '마음 정비가 먼저인 날', d: '오늘 연락은 짧게, 서운함은 접어 둬라. 내일의 할매가 더 다정하다.' }
+];
+
+var LOVE_GAUGE_TEXT = {
+  attr: {
+    high: '눈길이 잘 모이는 날 — 표정만으로도 각인된다.',
+    mid: '무난한 매력 — 다정한 한마디가 살짝 더해지면 좋다.',
+    low: '매력이 잠깐 쉬는 날 — 꾸밈보다 편안함이 이긴다.'
+  },
+  contact: {
+    high: '먼저 보내도, 받아도 기분 좋은 연락이 오간다.',
+    mid: '짧게 안부만 묻는 정도가 딱 좋다.',
+    low: '답장 템포에 목숨 걸지 마라 — 오늘은 한 박자 쉬어라.'
+  },
+  bold: {
+    high: '오늘은 밀어붙여도 된다 — 한 걸음만 더 다가가라.',
+    mid: '반 걸음만 — 상대 반응을 보고 다음 수를 둬라.',
+    low: '직진 금지 — 지금 내뱉는 말은 대부분 후회로 돌아온다.'
+  }
+};
+
+var LOVE_TIER_LINES = {
+  solo: {
+    high: ['오늘은 혼자인 티를 내지 마라 — 웃는 얼굴에 누군가 눈길이 꽂힌다.', '누가 먼저 말을 걸어도 놀라지 마라. 오늘은 네 쪽으로 문이 열린다.'],
+    mid: ['솔로라고 오늘을 대충 넘기지 마라. 머리 한번 넘기고 나가면 기운이 달라진다.', '새 사람을 찾기보다 기분 좋은 자리 하나에 얼굴만 비치면 그걸로 이득이다.'],
+    low: ['오늘은 “연애 안 해요?”라는 말에 입 꾹 다물어라. 그 말 한 번에 기운이 샌다.', '솔로인 게 문제가 아니라 오늘은 조급한 얼굴이 문제다. 거울만 한번 보고 나가도 반은 먹고 간다.']
+  },
+  ssum: {
+    high: ['오늘은 답장이 빨리 온다. 먼저 보내도 분위기가 부드럽게 돌아온다.', '한 걸음만 더 다가가도 된다 — “오늘 뭐 해?” 한 줄이 썸의 온도를 올린다.'],
+    mid: ['애매하게 굴지 말고 오늘은 한 가지만 확실하게 해라. 약속 하나 잡는 정도면 충분하다.', '상대 반응을 재면서 말을 고르면 매력이 반으로 줄어든다. 있는 그대로의 톤으로 보내라.'],
+    low: ['오늘은 “우리 뭐야?”를 꺼낼 날이 아니다. 질문보다 가벼운 안부 한 줄이 낫다.', '답장이 늦어도 혼자 드라마 찍지 마라. 썸은 재는 사람이 지는 싸움이다.']
+  },
+  dating: {
+    high: ['오늘은 표현이 잘 먹힌다. 보고 싶다는 말 한 번쯤은 아끼지 마라.', '상대가 먼저 꺼낸 이야기에 오늘은 크게 반응해 줘라. 그게 제일 싸고 센 애정 표현이다.'],
+    mid: ['큰 이벤트보다 다정한 한 줄이 이긴다. “밥 챙겨 먹었어?”면 충분하다.', '서운함이 있으면 한 박자 낮춰 말해라. 오늘은 솔직함이 이긴다.'],
+    low: ['오늘은 따지지 마라. 이기려고 덤비면 잃는 건 분위기다.', '연락이 뜸해도 삐치지 마라. 한 템포 쉬어 가면 내일이 편하다.']
+  },
+  reunion: {
+    high: ['오늘은 오래된 연락에 답이 올 수 있는 날이다. 짧고 담백하게 보내라.', '용서와 재결합 중 하나를 꺼내도 되는 날 — 단, 과거는 다시 꺼내지 마라.'],
+    mid: ['연락 한 통이 궁금해도 한 번만 보내라. 두 번째는 재촉이다.', '상대 반응을 확인하고 싶으면 질문보다 “그때 미안했어” 한 줄이 먼저다.'],
+    low: ['오늘은 보내고 싶은 톡을 초안에만 남겨 둬라. 밤에 보낸 톡은 대부분 감정이다.', '재회를 재촉할수록 상대는 멀어진다. 오늘은 조용함이 가장 센 카드다.']
+  }
+};
+
+var LOVE_POKES = {
+  solo: [
+    '솔로인 이유를 남 탓으로 돌리기 전에, 연락 한 통 미뤄 둔 사람이 몇 명인지부터 세어 봐라.',
+    '“좋은 사람이 없어”가 아니라 “집에서 나가기 싫어”인 경우가 여덟 번 중 여덟 번이다.',
+    '마음에 드는 사람이 있으면 눈으로만 훔쳐보지 말고, 물 한 잔 건네는 척이라도 해라.',
+    '이상형을 적어 놓고 스펙표로 사람을 거르면, 정작 네 곁에 온 사람도 다 걸러진다.',
+    '혼자가 편한 건 맞는데, 그 편함이 언제부터 ‘포기’로 바뀌었는지는 모르는 척하지 마라.'
+  ],
+  ssum: [
+    '썸은 매달리는 건 질색이면서 안 매달려 주면 서운해하는 사람들이 모이는 곳이다.',
+    '“우리 뭐야?”를 묻고 싶은 날이면, 답보다 그 질문이 상대를 숨게 만든다는 걸 기억해라.',
+    '답장이 늦다는 건 좋아한다는 뜻이 아니라 최선순위는 아니라는 뜻이다. 오늘은 예외를 기대해 볼 수 있다.',
+    '상대가 먼저 보낸 톡에 “ㅋㅋ”만 누르지 마라. 그 한 글자에 멈춰 선 애정이 작다.',
+    '썸의 8할은 타이밍이고, 나머지 2할은 그 타이밍에 네가 용기를 냈는지다.'
+  ],
+  dating: [
+    '연애중이라고 상대가 알아서 해 줄 거라 믿으면, 그 믿음이 제일 먼저 식는다.',
+    '서운한 게 있으면서 “아니야” 하는 순간, 그 말은 나중에 훨씬 못된 말로 돌아온다.',
+    '기념일을 챙기는 건 과한 게 아니라, 챙기지 않은 날의 얼굴이 더 무섭다는 걸 잊지 마라.',
+    '오늘은 과거의 잘못을 다시 꺼내지 마라. 이미 이긴 싸움에 두 번 이기려 들면 전부 잃는다.',
+    '권태기는 사랑이 식은 게 아니라 둘 다 귀찮아진 시기다. 그 시기를 같이 넘긴 사람이 진짜다.'
+  ],
+  reunion: [
+    '전 애인이 보고 싶은 게 아니라, 그 사람 옆에 있던 내가 그리운 경우가 태반이다.',
+    '재회는 다시 만나는 게 아니라 달라진 나를 증명하는 일이다. 같은 나로 돌아가면 같은 이별이 반복된다.',
+    '연락 한 통을 하면서 “혹시 바빠?” 대신 “나 이렇게 달라졌어”를 준비해야 할 수도 있다.',
+    '상대가 새 사람을 만났을 가능성을 먼저 인정해야, 오늘의 결정이 집착이 아닌 마음으로 남는다.',
+    '그때 미안했으면 지금 말로 해라. 다만 오늘 욱해서 보내는 톡은 미안이 아니라 협박이다.'
+  ]
+};
+
+var LOVE_AVOID = {
+  solo: ['연애 안 해요?', '내가 왜 솔로인지 알아?', '이제 나이도 있는데', '아무나 만나야지'],
+  ssum: ['우리 뭐야?', '너 나 좋아해?', '답장 왜 늦어?', '다른 사람 만나?'],
+  dating: ['나 처음에 어땠어?', '됐어, 마음대로 해', '전에 그랬잖아', '넌 언제나 그렇더라'],
+  reunion: ['그때 네가 잘못했잖아', '다시는 안 그러지?', '네 없이 잘 지냈어', '새 사람 있잖아']
+};
+
+var LOVE_HOURS = [
+  { label: '오전 8~10시', tip: '아침 첫 톡은 하루 종일 상대 머릿속에 남는다.' },
+  { label: '점심 12~1시', tip: '밥 먹듯 가벼운 안부가 제일 잘 먹힌다.' },
+  { label: '오후 3~5시', tip: '나른한 오후, 짧은 농담 한 줄이 분위기를 살린다.' },
+  { label: '저녁 6~8시', tip: '퇴근길에 뜬 연락은 답장하기 제일 편한 타이밍이다.' },
+  { label: '밤 9~10시 30분', tip: '하루를 정리하며 마음이 느슨해지는 때 — 솔직한 말이 잘 통한다.' },
+  { label: '밤 11시~자정', tip: '밤이 깊을수록 고백이 세게 박힌다. 단, 너무 늦으면 혼자 상상만 커진다.' }
+];
+
+function hashSeed(str) {
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function levelOf(score) { return score >= 78 ? 'high' : score >= 58 ? 'mid' : 'low'; }
+
+function getLoveFortune(bd, situation, now) {
+  if (LOVE_SIT_LABEL[situation] === undefined) situation = 'solo';
+  var Y = now.getFullYear(), M = now.getMonth() + 1, D = now.getDate();
+  var today = getSaju(Y, M, D, 12);
+  var birthKey = bd ? [bd.y, bd.m, bd.d].join('-') : 'today';
+  var rng = mulberry32(hashSeed(birthKey + '|love|' + situation + '|' + Y + '-' + M + '-' + D));
+
+  var mod = 0, rels = [], noble = false;
+  if (bd) {
+    var s = getSaju(bd.y, bd.m, bd.d, null);
+    rels = branchRelations(s.dayBranch, today.day.branch);
+    noble = NOBLE[s.ilgan].indexOf(today.day.branch) >= 0;
+    var eUser = STEM_ELEM[s.ilgan], eToday = STEM_ELEM[today.day.stem];
+    if (rels.indexOf('육합') >= 0) mod += 12;
+    if (rels.indexOf('삼합') >= 0) mod += 9;
+    if (rels.indexOf('충') >= 0) mod -= 11;
+    if (rels.indexOf('원진') >= 0) mod -= 8;
+    if (noble) mod += 7;
+    if (eToday === (eUser + 1) % 5) mod += 5;
+    else if (eToday === (eUser + 4) % 5) mod += 4;
+    else if (eToday === eUser) mod += 2;
+    else if (eToday === (eUser + 2) % 5) mod -= 4;
+  }
+  var bias = LOVE_SIT_BIAS[situation] || 0;
+  var roll = Math.round((rng() - 0.5) * 32);
+  var total = clamp(Math.round(62 + mod + bias + roll), 22, 99);
+
+  var gA = Math.round((rng() - 0.5) * 30);
+  var gC = Math.round((rng() - 0.5) * 30);
+  var gB = Math.round((rng() - 0.5) * 30);
+  var attr = clamp(total + 2 + gA + (rels.indexOf('육합') >= 0 || rels.indexOf('삼합') >= 0 ? 6 : 0), 20, 99);
+  var contact = clamp(total + gC + (noble ? 5 : 0) - (rels.indexOf('충') >= 0 ? 6 : 0), 20, 99);
+  var bold = clamp(total - 2 + gB + (situation === 'ssum' || situation === 'reunion' ? 2 : 0), 20, 99);
+
+  var tier = LOVE_TIERS.find(function (x) { return total >= x.min; });
+  var sitLabel = LOVE_SIT_LABEL[situation];
+  var tLines = LOVE_TIER_LINES[situation][levelOf(total)];
+  var firstLine = tLines[Math.floor(rng() * tLines.length)];
+  var pokes = LOVE_POKES[situation];
+  var p1 = Math.floor(rng() * pokes.length);
+  var p2 = (p1 + 1 + Math.floor(rng() * (pokes.length - 1))) % pokes.length;
+  var lines = [firstLine, pokes[p1], pokes[p2]];
+  var hour = LOVE_HOURS[Math.floor(rng() * LOVE_HOURS.length)];
+  var avoidPool = LOVE_AVOID[situation];
+  var avoid = avoidPool[Math.floor(rng() * avoidPool.length)];
+
+  return {
+    total: total, tier: tier, situation: situation, sitLabel: sitLabel,
+    gauges: { attr: attr, contact: contact, bold: bold },
+    gaugeText: {
+      attr: LOVE_GAUGE_TEXT.attr[levelOf(attr)],
+      contact: LOVE_GAUGE_TEXT.contact[levelOf(contact)],
+      bold: LOVE_GAUGE_TEXT.bold[levelOf(bold)]
+    },
+    lines: lines, hour: hour, avoid: avoid,
+    rels: rels, noble: noble, today: today, usedBirth: !!bd
+  };
+}
+
+let loveSituation = 'solo';
+
+function setLoveSituation(sit) {
+  if (LOVE_SIT_LABEL[sit] === undefined) sit = 'solo';
+  loveSituation = sit;
+  const pills = document.querySelectorAll('.love-pill');
+  for (let i = 0; i < pills.length; i++) {
+    const on = pills[i].dataset.situation === sit;
+    pills[i].classList.toggle('is-active', on);
+    pills[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    pills[i].tabIndex = on ? 0 : -1;
+  }
+  renderLove();
+}
+
+function renderLove() {
+  const out = document.getElementById('love-result');
+  if (!out) return;
+  const dateEl = document.getElementById('love-date');
+  let bd = null;
+  if (dateEl && /^\d{4}-\d{2}-\d{2}$/.test(dateEl.value)) {
+    const p = dateEl.value.split('-').map(Number);
+    const dt = new Date(p[0], p[1] - 1, p[2]);
+    if (dt.getFullYear() === p[0] && dt.getMonth() === p[1] - 1 && dt.getDate() === p[2]) bd = { y: p[0], m: p[1], d: p[2] };
+  }
+  const f = getLoveFortune(bd, loveSituation, new Date());
+  const td = f.today.day;
+  const todayLabel = STEM_KO[td.stem] + BRANCH_KO[td.branch] + '(' + STEMS[td.stem] + BRANCHES[td.branch] + ')일';
+
+  const gauges = [
+    ['attr', '끌림'], ['contact', '연락'], ['bold', '직진']
+  ].map(function (g) {
+    const v = f.gauges[g[0]];
+    return '<div class="love-gauge">' +
+      '<div class="score-row"><span class="score-label">' + g[1] + '</span>' +
+      '<div class="score-track" role="img" aria-label="' + g[1] + ' ' + v + '점"><i class="score-fill love-fill" style="width:' + v + '%"></i></div>' +
+      '<span class="score-val">' + v + '</span></div>' +
+      '<p class="love-gauge-note">' + esc(f.gaugeText[g[0]]) + '</p>' +
+    '</div>';
+  }).join('');
+
+  out.innerHTML =
+    '<div class="grid">' +
+      '<section class="card span-2 score-card">' +
+        '<div class="score-top">' +
+          '<div class="score-ring" style="--p:' + f.total + '" role="img" aria-label="오늘의 연애운 ' + f.total + '점"><span class="score-num">' + f.total + '</span><span class="score-unit">점</span></div>' +
+          '<div class="score-meta"><p class="score-tier">오늘의 연애운 · ' + esc(f.sitLabel) + ' — ' + esc(f.tier.t) + '</p><p class="score-desc">' + esc(f.tier.d) + '</p></div>' +
+        '</div>' +
+        '<div class="score-rows love-gauges">' + gauges + '</div>' +
+      '</section>' +
+
+      '<section class="card span-2 quote-card" aria-label="월하할매 연애 팩폭">' +
+        '<div class="quote-head"><img src="avatar.png" alt="" width="44" height="44"><span class="quote-who">월하할매 팩폭 · ' + esc(f.sitLabel) + '</span></div>' +
+        '<ul class="love-lines">' + f.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+      '</section>' +
+
+      '<section class="card span-2 rel-card">' +
+        '<h2 class="card-title">오늘의 행운 시간대 · 피해야 할 말</h2>' +
+        '<div class="rel-row">' +
+          '<div class="rel-head"><span>행운의 시간대</span><b>' + esc(f.hour.label) + '</b></div>' +
+          '<p class="rel-desc">' + esc(f.hour.tip) + '</p>' +
+        '</div>' +
+        '<div class="rel-row">' +
+          '<div class="rel-head"><span>오늘 피해야 할 말</span><b>“' + esc(f.avoid) + '”</b></div>' +
+          '<p class="rel-desc">이 말은 오늘 상대의 마음에 거꾸로 꽂힌다. 같은 뜻이라도 한 박자 부드럽게 돌려 말해라.</p>' +
+        '</div>' +
+      '</section>' +
+
+      '<p class="tiny-note span-2" style="text-align:center">오늘은 ' + todayLabel + ' · ' + (bd ? bd.y + '년 ' + bd.m + '월 ' + bd.d + '일생 기준' : '생년월일 없이 오늘 날짜 기준') + ' · 같은 날 같은 상황이면 결과는 늘 같아요.</p>' +
+    '</div>';
+}
+
+/* =====================================================================
    6. 그리기 — 사주 탭
    ===================================================================== */
 function pillarShort(p) { return STEMS[p.stem] + BRANCHES[p.branch]; }
@@ -1520,17 +1820,11 @@ function elemRelationText(e, other) {
   return '소비·관리의 해';
 }
 
-function buildSajuLockLines(s, gender) {
-  const dw = computeDaewoon(s, gender);
-  const pil = dw.pillars.slice(0, 4).map(function (p, i) {
-    const age = (dw.startAge + i * 10).toFixed(1);
-    return age + '세 ' + STEMS[p.stem] + BRANCHES[p.branch];
-  }).join(' · ');
+function buildSajuLockLines(s) {
   const e = STEM_ELEM[s.ilgan];
   return [
-    { t: '대운 — ' + (dw.forward ? '순행' : '역행'), d: pil + ' · 이후 ' + STEMS[dw.pillars[4].stem] + BRANCHES[dw.pillars[4].branch] },
     { t: '2026 병오년 세운', d: '화(火) 기운이 내는 ' + elemRelationText(e, 1) + ' — 상반기보다 하반기에 결정을 미는 편이 좋아요.' },
-    { t: '2027 정미년 세운', d: '정화(丁火)가 내는 ' + elemRelationText(e, 1) + ', 미토(未土)가 만드는 ' + elemRelationText(e, 2) + '.' },
+    { t: '2028 무신년 세운', d: '무토(戊土)가 내는 ' + elemRelationText(e, 2) + ', 신금(申金)이 만드는 ' + elemRelationText(e, 3) + '.' },
     { t: '질문 맞춤 답변', d: '연애운 · 재물운 · 일/이직운 · 올해 조심할 달 3종' }
   ];
 }
@@ -1544,7 +1838,7 @@ function lockedCardHTML(lines) {
     '</ul>' +
     '<div class="locked-cta">' +
       '<button type="button" class="cta-btn" data-open-pay aria-haspopup="dialog" aria-controls="pay-modal">풀리포트 · 결제 방법 보기</button>' +
-      '<p class="cta-note">포스타입·크몽에서 대운 · 세운 · 질문 맞춤 답변 전체를 받아볼 수 있어요</p>' +
+      '<p class="cta-note">결제 방법을 누르면 복채 메뉴 확정 가격표가 열려요</p>' +
     '</div>' +
   '</section>';
 }
@@ -1558,16 +1852,13 @@ function renderSaju() {
   if (parts.length !== 3 || parts.some(isNaN)) { out.innerHTML = ''; return; }
   const y = parts[0], mo = parts[1], d = parts[2];
   const hour = hourEl.value === '' ? null : Number(hourEl.value);
-  const gEl = document.querySelector('input[name="saju-gender"]:checked');
-  const gender = gEl ? gEl.value : 'F';
   const s = getSaju(y, mo, d, hour);
   const il = ILGAN_DATA[s.ilgan];
   const totalChar = s.elemCounts.reduce(function (a, b) { return a + b; }, 0);
   const maxC = Math.max.apply(null, s.elemCounts);
   const preview = buildSajuPreview(s);
-  const lockLines = buildSajuLockLines(s, gender);
+  const lockLines = buildSajuLockLines(s);
   const hourText = (hour === null) ? '시간 모름' : pad2(hour) + '시';
-  const genderText = gender === 'M' ? '남성' : '여성';
 
   const elemsHTML = ELEMS.map(function (name, i) {
     const c = s.elemCounts[i];
@@ -1591,7 +1882,7 @@ function renderSaju() {
     '<div class="grid">' +
       '<section class="card span-2 pillars-card" aria-label="사주 팔자">' +
         '<h2 class="card-title">사주 팔자 — 여덟 글자</h2>' +
-        '<p class="card-sub">양력 ' + y + '년 ' + mo + '월 ' + d + '일 · ' + hourText + ' · ' + genderText + ' · 한국 표준시 기준</p>' +
+        '<p class="card-sub">양력 ' + y + '년 ' + mo + '월 ' + d + '일 · ' + hourText + ' · 한국 표준시 기준</p>' +
         '<div class="pillars">' +
           pillarCell('연주', s.year, ySub) +
           pillarCell('월주', s.month, mSub) +
@@ -1733,7 +2024,7 @@ function renderMatch() {
   const bMain = BRANCH_ANIMAL[b.yearBranch] + '띠 · ' + STEM_KO[b.day.stem] + BRANCH_KO[b.day.branch] + '일주';
 
   const lockLines = [
-    { t: '더 깊은 궁합 풀이', d: '두 사람의 대운 흐름이 겹치는 시기와 2026~2027년 사이의 관계 변곡점' },
+    { t: '더 깊은 궁합 풀이', d: '두 사람의 사주 흐름이 겹치는 시기와 2026~2028년 사이의 관계 변곡점' },
     { t: '질문 맞춤 답변', d: '연애 패턴 · 갈등 원인 · 결혼/장기 연애 적기 · 속궁합 디테일 3종' },
     { t: '월하할매 처방', d: '두 사람에게 맞는 소통 문장과 피해야 할 말투 5가지' }
   ];
@@ -1910,7 +2201,7 @@ function selectTab(name) {
     t.setAttribute('aria-selected', on ? 'true' : 'false');
     t.tabIndex = on ? 0 : -1;
   }
-  ['saju', 'match', 'kakao'].forEach(function (n) {
+  ['saju', 'match', 'love', 'kakao'].forEach(function (n) {
     const p = document.getElementById('panel-' + n);
     if (p) p.hidden = (n !== name);
   });
@@ -2003,6 +2294,32 @@ function init() {
     mForm.addEventListener('change', function () { renderMatch(); });
     renderMatch();
   }
+
+  /* 연애운 탭 */
+  const lForm = document.getElementById('love-form');
+  if (lForm) {
+    lForm.addEventListener('submit', function (e) { e.preventDefault(); renderLove(); });
+    lForm.addEventListener('change', function () { renderLove(); });
+  }
+  const lPills = document.getElementById('love-pills');
+  if (lPills) {
+    lPills.addEventListener('click', function (e) {
+      const pb = e.target && e.target.closest ? e.target.closest('.love-pill') : null;
+      if (pb) setLoveSituation(pb.dataset.situation);
+    });
+    lPills.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      const list = Array.prototype.slice.call(lPills.querySelectorAll('.love-pill'));
+      const idx = list.indexOf(document.activeElement);
+      if (idx < 0) return;
+      e.preventDefault();
+      const step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+      const next = list[(idx + step + list.length) % list.length];
+      next.focus();
+      setLoveSituation(next.dataset.situation);
+    });
+  }
+  renderLove();
 
   /* 카톡 탭 */
   const input = document.getElementById('kakao-file');
