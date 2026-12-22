@@ -959,6 +959,41 @@ body.pay-open { overflow: hidden; }
   #report-modal .rpt-sec, #report-modal .rpt-quote, #report-modal .rpt-hdr, #report-modal .rpt-strip { break-inside: avoid; page-break-inside: avoid; }
 }
 
+/* =====================================================================
+   추가: HH:MM 시간 입력 · 통합본 강조 · 번들 안내
+   ===================================================================== */
+input[type="time"] {
+  width: 100%; min-height: 48px; border-radius: 12px;
+  border: 1px solid rgba(226, 190, 118, 0.30); background: #10132b; color: var(--text);
+  padding: 0 12px; font-size: 16px; font-family: inherit; font-weight: 600;
+  color-scheme: dark; appearance: none; -webkit-appearance: none;
+}
+input[type="time"]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(226, 190, 118, 0.18); }
+input[type="time"]:disabled { opacity: 0.38; }
+input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.82) sepia(0.5) saturate(2.4) hue-rotate(355deg); opacity: 0.9; cursor: pointer; }
+.time-row { display: flex; align-items: stretch; gap: 8px; }
+.time-row input[type="time"] { flex: 1; min-width: 0; }
+.field label.time-unknown {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  min-height: 48px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid rgba(226, 190, 118, 0.30); background: #10132b;
+  color: var(--muted); font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.field label.time-unknown input { width: 18px; height: 18px; accent-color: #e2be76; margin: 0; }
+.time-note { font-size: 11.5px; line-height: 1.5; color: var(--dim); word-break: keep-all; }
+
+.pay-save-badge {
+  align-self: flex-start; display: inline-block; font-size: 11.5px; font-weight: 800; color: #1c1305;
+  background: linear-gradient(135deg, #f3d693, #d7ab60); border-radius: 999px; padding: 2px 9px; letter-spacing: 0.01em;
+}
+.pay-option.is-bundle { border-color: rgba(226, 190, 118, 0.62); }
+.pay-option.is-bundle .pay-option-title { color: #fff4dd; }
+
+.bundle-note { margin: 2px 0 0; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.5; color: #ffe9b8; word-break: keep-all; }
+.lk-bundle { border-color: rgba(226, 190, 118, 0.5); background: rgba(226, 190, 118, 0.07); }
+.lk-bundle-note { margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.5; color: #ffe9b8; word-break: keep-all; }
+.lk-bundle-note b { color: #fff; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -992,12 +1027,16 @@ body.pay-open { overflow: hidden; }
           <input id="saju-date" name="saju-date" type="date" value="1998-05-15" min="1900-01-01" max="2100-12-31" required>
         </div>
         <div class="field field-full">
-          <label for="saju-hour">태어난 시간</label>
-          <select id="saju-hour" name="saju-hour"></select>
+          <label for="saju-time">태어난 시간 <span class="hint">한국 표준시(KST) · HH:MM</span></label>
+          <div class="time-row">
+            <input id="saju-time" name="saju-time" type="time" step="60" value="12:00" disabled>
+            <label class="time-unknown" for="saju-time-unknown"><input type="checkbox" id="saju-time-unknown" name="saju-time-unknown" checked> 시간 모름</label>
+          </div>
+          <p class="time-note">동경 135° 한국 표준시(KST) 기준 · 서울 진태양시 보정(약 −32분)은 적용하지 않아요 · 23:00~00:59는 자시(다음 날 일주)</p>
         </div>
       </div>
       <button type="submit" class="btn-primary">달빛 아래 사주 풀기</button>
-      <p class="form-note">※ 예시 값(1998-05-15 · 시간 모름)으로 먼저 풀어 두었어요. 생년월일을 바꾸면 바로 다시 계산돼요. 시간은 한국 표준시(KST), 23:00~00:59는 자시로 봐요.</p>
+      <p class="form-note">※ 예시 값(1998-05-15 · 시간 모름)으로 먼저 풀어 두었어요. 생년월일을 바꾸면 바로 다시 계산돼요. 시간은 분(HH:MM)까지 반영해 계산해요. 한국 표준시(KST · 동경 135°) 기준이며 서울 진태양시 보정(약 −32분)은 적용하지 않아요. 23:00~00:59는 자시(다음 날 일주)로 봐요.</p>
     </form>
     <div id="saju-result" class="result" aria-live="polite"></div>
   </section>
@@ -1013,8 +1052,11 @@ body.pay-open { overflow: hidden; }
             <input id="me-date" name="me-date" type="date" value="1998-05-15" min="1900-01-01" max="2100-12-31" required>
           </div>
           <div class="field">
-            <label for="me-hour">태어난 시간</label>
-            <select id="me-hour" name="me-hour"></select>
+            <label for="me-time">태어난 시간 <span class="hint">KST · HH:MM</span></label>
+            <div class="time-row">
+              <input id="me-time" name="me-time" type="time" step="60" value="12:00" disabled>
+              <label class="time-unknown" for="me-time-unknown"><input type="checkbox" id="me-time-unknown" name="me-time-unknown" checked> 시간 모름</label>
+            </div>
           </div>
         </div>
         <div class="person-card" role="group" aria-labelledby="you-label">
@@ -1024,13 +1066,16 @@ body.pay-open { overflow: hidden; }
             <input id="you-date" name="you-date" type="date" value="1996-11-08" min="1900-01-01" max="2100-12-31" required>
           </div>
           <div class="field">
-            <label for="you-hour">태어난 시간</label>
-            <select id="you-hour" name="you-hour"></select>
+            <label for="you-time">태어난 시간 <span class="hint">KST · HH:MM</span></label>
+            <div class="time-row">
+              <input id="you-time" name="you-time" type="time" step="60" value="12:00" disabled>
+              <label class="time-unknown" for="you-time-unknown"><input type="checkbox" id="you-time-unknown" name="you-time-unknown" checked> 시간 모름</label>
+            </div>
           </div>
         </div>
       </div>
       <button type="submit" class="btn-primary">별자리 × 사주로 궁합 보기</button>
-      <p class="form-note">※ 예시 값(1998-05-15 · 1996-11-08)으로 먼저 풀어 두었어요. 바꾸면 바로 다시 계산돼요. 시간을 모르면 연·월·일 세 기둥으로 보고, 시간을 넣으면 다른 기둥의 천을귀인까지 함께 봐요.</p>
+      <p class="form-note">※ 예시 값(1998-05-15 · 1996-11-08)으로 먼저 풀어 두었어요. 바꾸면 바로 다시 계산돼요. 시간을 모르면 연·월·일 세 기둥과 태양 하우스 기준으로 보고, 시간(HH:MM)을 넣으면 시주·천을귀인·별자리 하우스(상승궁 ASC)까지 함께 계산해요. 시간은 한국 표준시(KST · 동경 135°) 기준이에요.</p>
     </form>
     <div id="match-result" class="result" aria-live="polite"></div>
   </section>
@@ -1060,12 +1105,8 @@ body.pay-open { overflow: hidden; }
 
 
   <footer class="disclaimer">
-    <p>재미와 자기점검을 위한 참고용이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.</p>
-    <div class="biz-info">
-      <p>상호: 월하 · 대표: 심예원 · 사업자등록번호: 465-02-03998</p>
-      <p>업종: 점술 및 유사 서비스업 (간이과세자) · 소재지: 강원특별자치도 속초시</p>
-      <p class="biz-note">※ 본 서비스는 재미·참고용 디지털 콘텐츠입니다.</p>
-    </div>
+    <p>상호: 월하 · 사업자등록번호: 465-02-03998</p>
+    <p class="biz-note">※ 본 서비스는 재미·참고용 디지털 콘텐츠입니다.</p>
   </footer>
 </main>
 
@@ -1076,7 +1117,7 @@ body.pay-open { overflow: hidden; }
     <div class="pay-head">
       <div>
         <h2 class="pay-title" id="pay-title">복채 메뉴 · 확정 가격표</h2>
-        <p class="pay-desc" id="pay-desc">네 가지 메뉴 모두 지금 바로 결제할 수 있어요. 버튼을 누르면 안전결제 페이지로 넘어가요.</p>
+        <p class="pay-desc" id="pay-desc">두 가지 메뉴 모두 지금 바로 결제할 수 있어요. 버튼을 누르면 안전결제 페이지로 넘어가요.</p>
       </div>
       <button type="button" class="pay-close" id="pay-close" data-pay-close aria-label="결제 선택 팝업 닫기">✕</button>
     </div>
@@ -1089,24 +1130,11 @@ body.pay-open { overflow: hidden; }
         </span>
         <span class="pay-go" aria-hidden="true">›</span>
       </a>
-      <a class="pay-option" href="https://www.payapp.kr/L/z4qxb4" target="_blank" rel="noopener">
+      <a class="pay-option is-bundle" href="https://www.payapp.kr/L/z4qxb4" target="_blank" rel="noopener">
         <span class="pay-option-body">
-          <span class="pay-option-title">💞 별자리+사주 궁합 점수표 — <span class="pay-price">3,990원</span> <span class="pay-status">(바로 결제)</span></span>
-          <span class="pay-option-sub">별자리 원소 + 사주 일지로 뽑는 4가지 궁합 점수표</span>
-        </span>
-        <span class="pay-go" aria-hidden="true">›</span>
-      </a>
-      <a class="pay-option" href="https://www.payapp.kr/L/z4qxdC" target="_blank" rel="noopener">
-        <span class="pay-option-body">
-          <span class="pay-option-title">🌟 별자리 궁합 — <span class="pay-price">2,990원</span> <span class="pay-status">(바로 결제)</span></span>
-          <span class="pay-option-sub">태양 별자리 원소로 보는 두 사람의 끌림·소통·속궁합</span>
-        </span>
-        <span class="pay-go" aria-hidden="true">›</span>
-      </a>
-      <a class="pay-option" href="https://www.payapp.kr/L/z4qxe4" target="_blank" rel="noopener">
-        <span class="pay-option-body">
-          <span class="pay-option-title">🔮 사주 궁합 — <span class="pay-price">2,990원</span> <span class="pay-status">(바로 결제)</span></span>
-          <span class="pay-option-sub">일지·띠 관계, 천을귀인, 일간 합까지 사주로 보는 궁합</span>
+          <span class="pay-option-title">💞 별자리 + 사주 통합 궁합 — <span class="pay-price">3,990원</span> <span class="pay-status">(바로 결제)</span></span>
+          <span class="pay-save-badge">★ 별자리·사주·하우스 전부 포함!</span>
+          <span class="pay-option-sub">상승궁(ASC) + 1·2·4·5·7·8하우스 + 속궁합 · 밀당/권태기 · 결혼 안정성 + 일간·일지·띠·오행 보완 + 잘 맞는 포인트 3 · 지뢰 3 · 싸움 방지 규칙 3 전부 통합 초상세!</span>
         </span>
         <span class="pay-go" aria-hidden="true">›</span>
       </a>
@@ -2948,6 +2976,138 @@ var WH_REPORT = (function () {
     ]
   };
 
+  /* ───── 별자리 하우스 (ASC · Whole Sign · 태양 하우스 · 시나스트리 각도) ───── */
+  var SIGN_ELEM = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3];
+  var HOUSE_TITLE = {
+    1: '1하우스 — 첫인상 · 끌림의 겉모습',
+    2: '2하우스 — 돈 감각 · 현실 가치관 · 소비 스타일',
+    4: '4하우스 — 집·가정·생활 리듬·동거/결혼 후 분위기',
+    5: '5하우스 — 설렘 · 연애 온도 · 데이트 스타일',
+    7: '7하우스 — 배우자 · 장기 파트너십 · 결혼 결속',
+    8: '8하우스 — 속궁합 · 감정 밀착 · 집착/신뢰 깊이'
+  };
+  var HOUSE_TEXT = {
+    1: [
+      '첫인상부터 밝고 추진력 있게 다가가 "이 사람 재밌다"는 호감을 빨리 사.',
+      '첫인상은 차분하고 꾸밈없이 편안한 인상 — 시간이 갈수록 신뢰로 바뀌어.',
+      '첫인상은 말이 재치 있고 가벼워 보여 — 대화가 통하는 사람에게 마음이 열려.',
+      '첫인상은 조용하고 부드러워 — 눈빛과 분위기로 감정을 읽는 신비로운 인상이야.'
+    ],
+    2: [
+      '돈도 기세로 쓰는 편 — 좋아하는 사람에게 아낌없이 쓰지만 즉흥 결제는 조심해야 해.',
+      '돈 감각이 현실적이고 알뜰해 — 큰 지출은 미리 계획하고 모으는 타입이야.',
+      '돈은 관계와 경험에 쓰는 편 — 계산은 빠르지만 취향 지출이 잦아.',
+      '돈은 마음이 가는 곳에 쓰는 편 — 감정 기복에 지출이 흔들리니 한도가 필요해.'
+    ],
+    4: [
+      '집은 북적이고 활기찬 곳이어야 해 — 둘만의 공간에도 밝은 에너지가 필요해.',
+      '집은 아늑하고 안정된 곳이어야 해 — 살림·정리·생활 규칙이 몸에 밴 타입이야.',
+      '집은 자유롭고 조금 어질러져 있어도 숨 쉴 곳 — 혼자만의 코너가 꼭 필요해.',
+      '집은 정서적으로 따뜻하고 감정이 통하는 곳 — 분위기가 식으면 마음도 금세 식어.'
+    ],
+    5: [
+      '설렘도 뜨거워 — 좋으면 확실하게 표현하고 즉흥 데이트를 좋아해.',
+      '설렘은 천천히 오래 — 요란한 이벤트보다 맛집·산책 같은 꾸준한 데이트가 맞아.',
+      '설렘은 대화와 새로운 경험에서 — 재밌는 데이트가 관계의 연료야.',
+      '설렘은 분위기와 감정 교감에서 — 친밀한 순간이 길게 남아.'
+    ],
+    7: [
+      '결혼 상대는 함께 앞으로 달려갈 수 있는 기운 좋은 사람이어야 해 — 주도권 다툼은 양보로 풀어.',
+      '결혼 상대는 든든하고 변치 않는 사람이어야 해 — 약속을 지키는 게 사랑의 증거야.',
+      '결혼 상대는 친구처럼 대화가 통하는 사람이어야 해 — 지루함이 곧 위기야.',
+      '결혼 상대는 정서적으로 깊이 통하는 사람이어야 해 — 감정 표현을 아끼면 불안해져.'
+    ],
+    8: [
+      '밀착은 빠르고 뜨거워 — 소유욕이 강해서 서로의 공간을 인정해 주는 게 중요해.',
+      '밀착은 천천히 깊어져 — 한번 신뢰하면 끝까지 가지만 배신에는 단호해.',
+      '밀착보다 대화로 이어지는 친밀감 — 너무 붙으면 숨 막혀 하니 적당한 거리가 약이야.',
+      '밀착이 감정 그 자체 — 상대의 작은 변화도 다 느껴서 기대와 불안이 함께 커져.'
+    ]
+  };
+  var HOUSE_PAIR = {
+    '0-2': '공기가 불을 키우는 조합 — 서로의 기세를 북돋아 주고 함께 있으면 신나.',
+    '1-3': '물이 땅을 적시고 땅이 물을 담는 조합 — 이 하우스는 서로에게 편안한 안식처가 돼.',
+    '0-3': '끌림과 충돌이 동시에 — 한 걸음 물러서는 쪽이 이 하우스를 살려.',
+    '0-1': '빠른 불과 느린 땅 — 기다려 주는 쪽이 관계를 잡아 줘.',
+    '1-2': '하늘의 공기와 땅 — 말과 현실의 균형을 맞추면 서로의 빈 곳이 채워져.',
+    '2-3': '머리와 감정 — 한쪽은 논리로, 한쪽은 마음으로 말하니 번역이 필요해.'
+  };
+
+  /* 간이 상승궁(ASC) — 한국 표준시 · 서울(37.57°N, 126.98°E) 근사치 */
+  function calcASC(s) {
+    var d = s.jd - 2451545.0;
+    var T = d / 36525.0;
+    var gmst = 280.46061837 + 360.98564736629 * d + 0.000387933 * T * T - T * T * T / 38710000;
+    var lst = ((gmst % 360) + 360) % 360;
+    lst = ((lst + 126.98) % 360 + 360) % 360;
+    var eps = 23.4393 * Math.PI / 180;
+    var phi = 37.57 * Math.PI / 180;
+    var th = lst * Math.PI / 180;
+    var y = Math.cos(th);
+    var x = -(Math.sin(th) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps));
+    var asc = Math.atan2(y, x) * 180 / Math.PI;
+    asc = ((asc % 360) + 360) % 360;
+    var si = Math.floor(asc / 30);
+    return { lon: asc, signIdx: si, deg: asc - si * 30 };
+  }
+
+  function sunAspect(lonA, lonB) {
+    var diff = Math.abs((((lonA - lonB) % 360) + 360) % 360);
+    if (diff > 180) diff = 360 - diff;
+    var name, orb, line;
+    if (diff <= 8) { name = '합(0°)'; orb = diff; line = '두 태양이 같은 자리에 겹친 합 — 처음부터 같은 방향을 보고 끌리는 자기장 같은 인연이야.'; }
+    else if (Math.abs(diff - 60) <= 5) { name = '육합(60°)'; orb = Math.abs(diff - 60); line = '가볍게 통하는 호의의 각 — 대화와 협력이 잘 맞아 친구에서 연인으로 자연스럽게 이어지기 좋은 결이야.'; }
+    else if (Math.abs(diff - 90) <= 6) { name = '사각(90°)'; orb = Math.abs(diff - 90); line = '끌림과 마찰이 함께 오는 긴장의 각 — 서로 다른 걸 배우게 하지만 말 한마디가 칼이 되기도 해.'; }
+    else if (Math.abs(diff - 120) <= 6) { name = '삼합(120°)'; orb = Math.abs(diff - 120); line = '노력 없이도 편안하게 흐르는 좋은 각 — 같이 있으면 기운이 차분히 차오르는 인연이야.'; }
+    else if (Math.abs(diff - 180) <= 8) { name = '대립(180°)'; orb = Math.abs(diff - 180); line = '정반대의 각 — 끌리지만 서로에게 없는 걸 보게 되는 관계. 균형을 잡으면 최고의 짝이 돼.'; }
+    else { name = '무각'; orb = null; line = '주요 각도 밖의 독립적인 결 — 서로의 결이 달라 신선하지만 맞춰 갈 부분은 말로 정해야 해.'; }
+    return { name: name, orb: orb, line: line, diff: diff };
+  }
+
+  function houseDeep(a, b) {
+    var aTime = !!a.hourKnown, bTime = !!b.hourKnown;
+    var ascA = aTime ? calcASC(a) : null;
+    var ascB = bTime ? calcASC(b) : null;
+    var baseA = aTime ? ascA.signIdx : a.zodiac.idx;
+    var baseB = bTime ? ascB.signIdx : b.zodiac.idx;
+    var hA = [], hB = [];
+    for (var h = 1; h <= 12; h++) {
+      hA[h] = (baseA + h - 1) % 12;
+      hB[h] = (baseB + h - 1) % 12;
+    }
+    var sunHouseA = ((a.zodiac.idx - baseA + 12) % 12) + 1;
+    var sunHouseB = ((b.zodiac.idx - baseB + 12) % 12) + 1;
+    var asp = sunAspect(a.lon, b.lon);
+
+    var method = '이 하우스 풀이는 ' + (aTime ? '나의 출생시간(' + fmtHourMin(a.input.hour) + ')' : '나의 출생시간 없음') + '·' + (bTime ? '상대의 출생시간(' + fmtHourMin(b.input.hour) + ')' : '상대의 출생시간 없음') + ' 기준이야. ' +
+      (aTime ? '나는 상승궁(ASC) ' + SIGN_INFO[ascA.signIdx].name + ' ' + ascA.deg.toFixed(1) + '°(한국 표준시·서울 기준 근사치)를 1하우스로 시작하는 Whole Sign 하우스를 적용했어.' : '나는 시간을 몰라 태양 별자리인 ' + a.zodiac.name + '를 1하우스로 놓는 태양 하우스(Solar House) 기준으로 봤어.') + ' ' +
+      (bTime ? '상대는 상승궁 ' + SIGN_INFO[ascB.signIdx].name + ' ' + ascB.deg.toFixed(1) + '°(근사치) 기준 Whole Sign 하우스야.' : '상대 역시 태양 별자리 ' + b.zodiac.name + '를 1하우스로 놓은 태양 하우스 기준이야.') +
+      ' 시간을 넣으면 상승궁이 실제 하우스로 바뀌어 더 정확해져 — 대략 2시간마다 상승궁이 한 별자리씩 움직여.';
+
+    function placeLine(prefix, hs, sunH) {
+      var arr = [];
+      for (var i = 1; i <= 12; i++) arr.push(i + ' ' + SIGN_INFO[hs[i]].name);
+      return prefix + ' 12하우스 배치(1→12): ' + arr.join(' · ') + ' — 태양은 ' + sunH + '하우스에 있어.';
+    }
+    var placementA = placeLine('나의', hA, sunHouseA);
+    var placementB = placeLine('상대의', hB, sunHouseB);
+    var aspectTxt = '두 사람 태양의 시나스트리 각도는 ' + asp.name + (asp.orb !== null ? ' · 오브 ' + asp.orb.toFixed(1) + '°' : '') + ' — ' + asp.line + ' 태양이 만드는 각은 두 사람이 "처음 끌리는 결"과 "부딪히는 결"을 동시에 보여 줘 — 아래 6개 하우스 해석과 함께 읽으면 훨씬 정확해져.';
+
+    var reads = [];
+    var core = [1, 2, 4, 5, 7, 8];
+    for (var c = 0; c < core.length; c++) {
+      var hn = core[c];
+      var sa = hA[hn], sb = hB[hn];
+      var ea = SIGN_ELEM[sa], eb = SIGN_ELEM[sb];
+      var pair = (ea === eb) ? '두 사람 모두 ' + ZELEMS[ea] + ' 기운으로 이 하우스가 겹쳐 — 같은 결이라 편하게 통하지만 같은 약점도 함께 나와.' : (HOUSE_PAIR[[ea, eb].sort().join('-')] || '');
+      reads.push({
+        t: HOUSE_TITLE[hn] + ':',
+        d: '나의 ' + hn + '하우스는 ' + SIGN_INFO[sa].name + '(' + ZELEMS[ea] + ') — ' + HOUSE_TEXT[hn][ea] + ' 상대는 ' + SIGN_INFO[sb].name + '(' + ZELEMS[eb] + ') — ' + HOUSE_TEXT[hn][eb] + ' ' + pair
+      });
+    }
+    return { method: method, placementA: placementA, placementB: placementB, aspect: aspectTxt, reads: reads, ascA: ascA, ascB: ascB, aTime: aTime, bTime: bTime, aspectName: asp.name, sunHouseA: sunHouseA, sunHouseB: sunHouseB };
+  }
+
   /* ───── 작은 도우미 ───── */
   function sumArr(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
   function pctOf(c, tot) { return tot ? Math.round(c / tot * 100) : 0; }
@@ -3014,6 +3174,12 @@ var WH_REPORT = (function () {
     return { t: label, d: parts.join(' ') };
   }
   function elemNamesIdx(list) { return list.map(function (i) { return KO[i] + '(' + SHORTROLE[i] + ')'; }).join('·'); }
+  function fmtHourMin(h) {
+    if (h === null || h === undefined || isNaN(h)) return '시간 모름';
+    var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+    if (mm === 60) { hh = (hh + 1) % 24; mm = 0; }
+    return pad2(hh) + ':' + pad2(mm);
+  }
   function fmtDay(ts) {
     var dt = new Date(ts);
     return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일';
@@ -3064,6 +3230,68 @@ var WH_REPORT = (function () {
     '일지 충': '일지 충 — 살면서 부딪힐 일이 잦아. 말 한 번 쉬어 가는 게 필수야.',
     '일지 원진': '일지 원진 — 가까울수록 서운함이 잘 생기는 띠야.'
   };
+  var ANIMAL_CONTEXT = {
+    '육합': '연인·배우자라면 편안한 정이 오래 가고, 직장 동료로 만나면 손발이 척척 맞아 같이 일하기 좋은 사이야.',
+    '천을귀인': '연인이라면 힘들 때 기댈 곳이 되어 주는 쪽이고, 직장 선후배로 만나면 조언을 아끼지 않는 귀인이야.',
+    '삼합': '친구·동업으로 만나면 큰일을 같이 벌일 수 있는 사이 — 연인이라면 같은 목표를 볼 때 가장 강해.',
+    '일지 육합': '가까워질수록 몸과 마음이 편해지는 사이 — 연인·배우자로 만나면 더 깊은 인연으로 이어져.',
+    '일지 삼합': '생활의 리듬이 맞아 동거·결혼으로 이어지기 좋은 사이야.',
+    '충': '처음엔 끌려도 일상에서는 서로의 방식을 부딪혀 — 연애라면 말투만 부드럽게 해도 관계가 살아.',
+    '원진': '가까울수록 서운함이 생기기 쉬워 — 연인·동료 모두 돈·시간 같은 현실 약속을 말로 정해 두면 편해져.',
+    '형': '서로 답답함을 느끼기 쉬워 — 가족·연인 모두 적당한 거리를 두고 만나면 오히려 좋은 사이가 돼.',
+    '일지 충': '연애·결혼에서는 생활 방식이 부딪히기 쉽고, 동료로 만나면 경쟁이 심해질 수 있어.',
+    '일지 원진': '가까이할수록 말이 꼬이기 쉬우니 중요한 일은 글로 정리해서 전하는 게 좋아.'
+  };
+
+  /* 성격 팩폭 생활 예시 */
+  var EX_SELF = [
+    '예를 들어 회의에서 좋은 아이디어가 떠올라도 "나중에 말하지 뭐" 하고 넘기다 남이 같은 말을 하면 속으로만 답답해하는 일이 잦아. 시작 버튼만 눌러 주는 사람 한 명, 또는 마감 하나만 정해 두면 갑자기 일이 풀려.',
+    '예를 들어 좋아하는 마음을 아껴 두고 "알아서 눈치채겠지" 기대하다가 상대가 무심하면 혼자 서운해하는 밤이 많아. 먼저 한 마디만 꺼내도 관계의 온도가 두 배로 올라가.',
+    '예를 들어 기분 좋을 때는 주변에 다 퍼 주다가, 지칠 때는 말 한마디에 방을 얼려 버려서 스스로도 "왜 이랬지" 하고 후회해. 흥분이 올라오면 3초만 숨을 고르는 습관이 너를 지켜.',
+    '예를 들어 상대의 한마디를 밤새 곱씹다가 하루 종일 기운이 빠져 있는 일이 잦아. 그 생각이 진짜인지 확인하는 문자 한 통이 밤새 상상보다 백 배 빨라.',
+    '예를 들어 "나 알아서 할게"라고 다 떠안고 나서 정작 힘들다는 말은 끝까지 못 해 주변 사람은 영문을 모르고 너만 조용히 지쳐. 한 번은 손을 내밀어 봐.',
+    '예를 들어 서운한 걸 참고 참다가 엉뚱한 일로 화를 내서 상대가 영문을 몰라 하는 일이 있어. 참는 게 미덕이 아니라 말로 꺼내야 미덕이 되는 사람이야.',
+    '예를 들어 할 말을 다 해 놓고 시원해하는 건 너뿐이고 상대는 밤새 그 말에 상처받아. "어떻게 들릴까"를 3초만 머릿속에 재생하고 말해.',
+    '예를 들어 자존심 때문에 먼저 연락 못 하고 "쟤가 왜 안 하지" 하다가 끝난 관계가 하나쯤 있어. 손해 보는 것 같은 한 마디가 관계를 살려.',
+    '예를 들어 계획만 거창하게 세우고 막상 시작은 흐지부지돼서 주변 사람이 대신 불안해해. 오늘 안에 끝낼 수 있는 크기로 계획을 반으로 줄여.',
+    '예를 들어 별일 아닌 말에도 의미를 붙이다가 먼저 지쳐 버려. "그냥 그런 말일 수도 있어" 하고 넘기는 연습이 필요해.'
+  ];
+  var MARRIAGE = [
+    '결혼하면 앞장서서 가족을 이끌려는 편이라, 배우자가 조용히 뒤를 받쳐 주면 오래 가고 — 배우자가 앞에서 나서려 하면 주도권 다툼이 생겨.',
+    '결혼하면 말보다 행동으로 챙기는 사람이라 늘 곁을 지키고 기다리는 배우자와 잘 맞아 — 바쁘단 핑계로 연락을 끊으면 금세 서운해져.',
+    '결혼하면 집안에도 활기를 불어넣지만 화가 급해 부부싸움이 잦을 수 있어 — 한 사람이 진화 담당을 정해 두면 오히려 잘 굴러가.',
+    '결혼하면 배우자의 감정 변화를 누구보다 빨리 알아채 섬세하게 챙기지만, 자기도 말 안 해서 서로 서운한 날이 생겨 — 하루 한 번 마음 확인이 필수야.',
+    '결혼하면 책임감 하나로 가정을 묵묵히 지탱하는 편이라 든든한 배우자로는 최고지만, 표현이 없어 가족이 "혹시 화났나?" 오해할 수 있어 — 말로 고마움을 꼭 꺼내.',
+    '결혼하면 살림과 생활 규칙을 묵묵히 챙기고 배우자를 품는 쪽이야 — 다만 다 떠안고 속에 삭이니, 배우자에게 구체적으로 도움을 요청하는 게 결혼생활의 핵심이야.',
+    '결혼하면 이유와 기준이 분명해서 가계와 일정을 깔끔하게 정리하는 편 — 다만 배우자 말도 끝까지 듣고 부드럽게 돌려 말해야 부부가 편해.',
+    '결혼하면 생활의 질에 예민해서 디테일을 챙기지만 작은 흠도 오래 기억하니 — 배우자가 노력한 부분을 먼저 찾아 칭찬해 주면 금세 녹아.',
+    '결혼하면 틀에 매이기보다 자유롭게 굴고 싶어 해서 배우자에게 공간을 요구해 — 그만큼 배우자에게 큰 틀을 맡기고 신뢰를 보여 주면 편안한 부부가 돼.',
+    '결혼하면 배우자 감정에 깊이 스며들어 챙기지만 혼자 상상이 커져 불안해질 수 있어 — 확인 질문 한 줄이 결혼생활의 안정제야.'
+  ];
+  var MONEY_HABIT = [
+    '돈이 들어오면 일단 써 보고 나중에 계산하는 타입이라 통장 잔고가 생각보다 빨리 바닥나. 특히 "이 정도면 되겠지" 하고 충동적으로 결제하는 순간이 많으니 카드 한도부터 낮춰 두는 게 현실적이야.',
+    '돈을 모으려면 "내기 전에 10분 두고 보기" 룰이 최고야. 눈에 잘 안 띄는 통장에 수입의 일부를 먼저 넣고 남은 돈으로 사는 순서로 바꾸면 한 달 만에 차이가 나.',
+    '돈을 사람과 관계에 쓰는 악사가 있어 — 기분 좋을 때는 과장되게 쓰고, 지칠 때는 급하게 써 버려. 결제 전에 "이거 오늘 꼭 필요해?" 한 번 거르는 습관이 약이야.',
+    '돈은 마음이 흔들릴 때 가장 새기 쉬워 — 사람 때문에, 분위기 때문에 쓰는 지출이 기복을 만들기 때문에 "쓴 뒤 후회하는 것" 목록을 적어 두면 해결이 보여.',
+    '돈을 쓰면 책임감 있게 덮어 두는 편이라 큰 지출은 늦게 후회하고, 새는 흐름은 "남 보느라 쓴 돈"에서 생겨. 한 달에 한 번 가계부 제목만이라도 세어 보면 구멍이 보일 거야.',
+    '돈이 새는 구멍은 "참다가 보상 심리로 쓰는 지출" — 나를 챙겼다고 생각한 작은 지출이 반복돼 계획에 없던 지출이 되니, 월급 받는 날 정해진 자동이체를 먼저 넣고 나머지로 사는 순서가 맞아.',
+    '돈을 관리하는 기본은 "버는 만큼이 아니라 남는 만큼"이야. 큰 금액은 숫자로 비교하고, 비교가 안 되면 사지 않는 룰 하나를 스스로에게 정해 두면 재물이 쌓여.',
+    '돈은 숫자로 따져야 편해지는 타입이라 가계부와 비교표를 정리해 두는 게 진짜 스펙이야. 다만 비교하다 결정을 너무 미루면 기회를 놓치니 시간을 정해 두고 결론 내.',
+    '돈이 내리꽂히는 해라 크게 쓰는 쪽이면 크게 벌기 위한 투자로 바꿔 봐. 다만 검증되지 않은 지름길에는 큰 금액을 넣지 않는 게 규칙이야.',
+    '돈은 감정과 분리하는 연습이 필요해 — 기분이 좋을 때도, 나쁠 때도 같은 기준으로 쓰는 사람이 결국 모아. 고정비를 먼저 숫자로 둔 다음 나머지로 계획을 세워.'
+  ];
+  var WORK_STYLE = [
+    '일할 때는 기획·교육·브랜딩·콘텐츠처럼 "새로 시작해서 키우는" 일에서 재능을 발휘해. 반대로 반복 업무만 주어지면 금세 지쳐 — 내가 판을 짜는 자리 하나쯤은 꼭 맡아 봐.',
+    '일할 때는 섬세함과 친화력이 무기라 상담·서비스·디자인·문서 같은 "사람과 디테일" 사이 작업에 강해. 거친 말을 많이 듣는 자리는 오래 버티기 어려워.',
+    '일할 때는 발표·영업·홍보처럼 사람 앞에 서는 일에서 빛나. 다만 즉흥적인 말이 발목을 잡으니, 중요 계약은 메모 한 장 남기고 말하기.',
+    '일할 때는 분석·기획·품질·콘텐츠처럼 "깊이 파고드는" 일에서 힘을 발휘해. 지시받는 자리보다 전문 자격증이나 자격 기반 직무가 더 안정적이야.',
+    '일할 때는 운영·관리·회계·총무처럼 "판을 유지하는" 일에서 강해. 책임은 잘 지지만 변화가 없는 자리에서 답답해지니, 일 년에 한 번은 새 과제를 스스로 만들어 봐.',
+    '일할 때는 실무·운영·총무·스케줄 관리 같은 "신뢰로 굴러가는" 일에서 강해 — 맡은 일은 끝까지 하니 주변이 믿고, 다만 부당한 요청은 "안 돼요"를 한 번은 말해.',
+    '일할 때는 품질·법무·재무·점검처럼 기준이 분명한 일에서 빛나. 말이 세서 상사·동료와 부딪히지 않도록 "정확하게, 부드럽게"를 슬로건으로 해.',
+    '일할 때는 디테일과 미적 감각이 강점이라 편집·디자인·문서·품질 같은 "완성도" 있는 일에서 강해. 남의 피드백에 상처받지 않도록 피드백을 일로만 받아들이는 연습이 필요해.',
+    '일할 때는 기획·마케팅·콘텐츠·영업처럼 아이디어로 움직이는 일에서 강해. 마감이 없으면 늘어지니 중간 점검 날을 스스로 정해 두는 게 관건이야.',
+    '일할 때는 분석·리서치·행정처럼 꼼꼼하게 파고드는 일에서 강해. 감정 소모가 큰 직장에서 특히 지치니, 일과 감정을 구분하는 선을 그어 두면 오래 가.'
+  ];
 
   function animalLuck(s) {
     var yb = s.yearBranch, db = s.dayBranch, ilgan = s.ilgan;
@@ -3097,13 +3325,13 @@ var WH_REPORT = (function () {
     for (var i = 0; i < cands.length && good.length < 5; i++) {
       if (used[cands[i].b]) continue;
       used[cands[i].b] = true;
-      good.push({ branch: cands[i].b, animal: BRANCH_ANIMAL[cands[i].b], han: BRANCHES[cands[i].b], kind: cands[i].kind, why: ANIMAL_WHY[cands[i].kind] });
+      good.push({ branch: cands[i].b, animal: BRANCH_ANIMAL[cands[i].b], han: BRANCHES[cands[i].b], kind: cands[i].kind, why: ANIMAL_WHY[cands[i].kind], ctx: ANIMAL_CONTEXT[cands[i].kind] });
     }
     var bad = [];
     function tryBad(kind, b2) {
       if (b2 === yb || used[b2]) return;
       used[b2] = true;
-      bad.push({ branch: b2, animal: BRANCH_ANIMAL[b2], han: BRANCHES[b2], kind: kind, why: ANIMAL_WHY[kind] });
+      bad.push({ branch: b2, animal: BRANCH_ANIMAL[b2], han: BRANCHES[b2], kind: kind, why: ANIMAL_WHY[kind], ctx: ANIMAL_CONTEXT[kind] });
     }
     for (var c1 = 0; c1 < 12; c1++) if (hasPair(CHUNG, yb, c1)) tryBad('충', c1);
     if (db !== yb) for (var c2 = 0; c2 < 12; c2++) if (hasPair(CHUNG, db, c2)) tryBad('일지 충', c2);
@@ -3126,7 +3354,7 @@ var WH_REPORT = (function () {
     var iljuHan = STEMS[d.stem] + BRANCHES[d.branch];
     var iljuKo = STEM_KO[d.stem] + BRANCH_KO[d.branch] + '일주';
     var birth = s.input.y + '-' + pad2(s.input.m) + '-' + pad2(s.input.d);
-    var hourTxt = s.hourKnown ? ' ' + pad2(s.input.hour) + '시' : '';
+    var hourTxt = s.hourKnown ? ' ' + fmtHourMin(s.input.hour) : '';
     var pIdx = (e + 4) % 5, cIdx = (e + 1) % 5, kIdx = (e + 2) % 5, wIdx = (e + 3) % 5;
     var support = c[e] + c[pIdx];
     var drain = c[cIdx] + c[wIdx] + c[kIdx];
@@ -3156,8 +3384,9 @@ var WH_REPORT = (function () {
       p3 = '나를 키워 주는 ' + FULL[pIdx] + ' ' + c[pIdx] + '개와 같은 편 ' + FULL[e] + ' ' + c[e] + '개를 합치면 ' + support + '개, 반면 나를 갉아먹는 기운은 ' + drain + '개야. 받쳐 주는 기운이 아직 얇은 신약(身弱) 사주라 주변 환경과 사람에게 영향을 많이 받아. 욕심내기보다 내 편이 되어 주는 사람·장소·습관을 가까이 두는 게 운을 올리는 가장 빠른 길이야. 혼자 다 해내려 하지 말고, 기댈 곳을 미리 정해 두는 게 이 사주를 쓰는 지혜야.';
     }
     var p4 = il.desc + ' 그래서 네 장점인 ' + il.keys.join('·') + '을 살리되, 반대쪽 약점이 나올 때는 "지금 내가 어느 쪽으로 치우쳤나"만 한 번 확인해도 절반은 막아. 이 기질은 어린 시절부터 반복돼 온 거라 고치기보다 쓰는 법을 배우는 게 빠르고, 그 첫걸음은 내가 언제 무너지는지 아는 것이야.';
+    var p5 = EX_SELF[s.ilgan];
 
-    /* ----- 02. 연애 패턴 · 속마음 구조 ----- */
+    /* ----- 02. 연애 · 결혼 패턴 ----- */
     var l1 = iljuKo + ' + ' + s.zodiac.name + ' 조합은 ' + LOVE_PATTERN[s.ilgan] + '.';
     var l2 = '혼자 머릿속으로 수십 번 시뮬레이션 돌리다 갑자기 정이 식기 전에, 오늘부터 ' + LOVE_FIX[s.ilgan] + '.';
     var zLove = [
@@ -3186,8 +3415,25 @@ var WH_REPORT = (function () {
       ? '끊어야 할 때 못 끊고 "조금 더 지켜보자"를 반복하다 지칠 때가 많아 — 세 번 기다려 보고 안 바뀌면 그때는 네가 기준을 말해.'
       : '할 말이 떠오르면 그 자리에서 다 해 버리고 나서 후회할 때가 있어 — 한 박자 쉬고 "어떻게 들릴까"를 먼저 통과시켜.') + ' 관계에서 이기는 사람은 말을 잘하는 사람이 아니라, 기다릴 줄 아는 사람이야. 그리고 네가 상대에게 바라는 걸 먼저 말해 주지 않으면서 기대만 하지 않았는지도 한 번 돌아봐 — 말하지 않은 기대는 상대가 맞힐 수 없어.';
     var l6 = '연락 템포를 보면, ' + (s.zodiac.elem === 0 ? '불의 별자리답게 연락도 뜨거울 때 몰아 치는 편이라 상대가 힘들 수 있어 — 하루 한 번 짧게라도 일정한 템포를 지켜 주면 훨씬 안정돼.' : s.zodiac.elem === 1 ? '땅의 별자리답게 연락이 느려도 한번 정한 리듬은 꾸준히 지키는 편이야 — 상대가 초조해하면 "나는 원래 천천히 답하는 편이야"라고 먼저 말해 줘.' : s.zodiac.elem === 2 ? '공기의 별자리답게 말은 빠른데 마음 얘기는 자주 건너뛰어 — 하루에 한 번은 감정을 한 문장으로 말해 봐.' : '물의 별자리답게 상대 말에 다 흔들리니, 답장이 늦을 땐 추측 대신 한 번만 물어봐 — 물어보는 한 줄이 상상 열 줄을 이겨.') + ' 연애도 결국 리듬이야 — 좋아하는 크기보다 같은 박자로 걸어가는 연습이 오래 가.';
+    var l7 = '결혼을 생각한다면 — ' + MARRIAGE[s.ilgan];
 
-    /* ----- 03. 사주 개운법 (행운 색·방위·숫자·습관·피할 행동) ----- */
+    /* ----- 03. 재물 · 돈 관리 버릇 ----- */
+    var wc = c[wIdx];
+    var moneyText;
+    if (wc === 0) moneyText = '재물 기운 ' + FULL[wIdx] + '이 0개 — 들어온 돈이 손에 안 남기 쉬운 구조야. 수입의 10%는 눈에 안 보이는 통장으로 자동이체해 두는 게 제일 강한 처방이고, 큰 지출은 결제 전 하루 자고 결정해.';
+    else if (wc === 1) moneyText = '재물 기운 ' + FULL[wIdx] + '이 1개 — 돈이 아예 없는 건 아니지만 새어 나가기 쉬워. 월 한도와 고정비를 숫자로 적어 두고, 사람에게 돈을 빌려주는 건 한 번은 거절해 보기.';
+    else moneyText = '재물 기운 ' + FULL[wIdx] + '이 ' + wc + '개로 넉넉해 — 버는 힘도 있지만 씀씀이도 커질 수 있어. 큰 수익 제안일수록 총비용과 조건을 숫자로 계산한 뒤 움직여.';
+    var leakText = '돈이 새는 구멍은 주로 ' + FULL[wIdx] + '의 자리에서 생겨 — ' + (wc === 0 ? '벌어도 그 자리에 주저앉지 않고 빠져나가니, "들어오는 돈의 10%부터 떼어 둔다"가 1순위야.' : wc === 1 ? '기회는 오지만 한 번에 다 쓸 수 있어, "큰 지출 전날 하루 자고 결정"이 이 구멍을 막아.' : '벌 줄도 알지만 씀씀이도 커질 수 있어, "큰 금액은 숫자로 비교하고, 비교가 안 되면 사지 않기"를 룰로 두면 좋아.');
+    var saveRuleText = '돈을 모으는 룰은 셋이야. ① 수입이 들어오면 그날 자동이체로 10% 먼저 빼고 ② 카드·구독 결제는 달마다 목록으로 점검하고 ③ 5만 원이 넘는 지출은 하루 자고 결정하기. 이 셋만 지켜도 3개월 뒤 통장 잔고가 달라져.';
+
+    /* ----- 04. 일 · 직장 · 적성 흐름 ----- */
+    var workText = '일로 보면 표현·재능을 맡는 ' + FULL[cIdx] + '가 ' + c[cIdx] + '개, 책임·직장을 맡는 ' + FULL[kIdx] + '가 ' + c[kIdx] + '개야. ' +
+      (c[cIdx] >= 1 ? '재능을 밖으로 드러내는 일(글·기획·발표)이 잘 맞고, ' : '재능을 말로 꺼내는 연습부터 깔아 두고, ') +
+      (c[kIdx] >= 1 ? '책임이 주어지면 오래 버티는 편이라 조직 안에서도 신뢰를 얻어.' : '혼자 책임을 떠안기보다 루틴과 체크리스트로 나를 관리해야 오래 가.');
+    var workOffice = c[kIdx] >= 2 ? '직장 처세는 "책임감으로 신뢰를 쌓는" 쪽 — 상사가 맡긴 일은 끝까지 해내 신임을 얻지만, 모든 일을 떠안지는 마. 거절할 때는 "일정상 지금은 어렵습니다"처럼 근거를 붙여 말해.' : c[kIdx] === 1 ? '직장 처세는 "묵묵히 맡은 일을 해내는" 쪽 — 말을 많이 얹기보다 결과로 보여 주는 게 통하고, 바쁠 때는 "지금 우선순위가 뭐예요?" 한 줄을 묻는 게 지혜야.' : '직장 처세는 "내 일은 내가 챙긴다"는 태도가 중요해 — 책임자가 없으면 일이 늘어지니, 스스로 중간 점검 날을 정하고 위로는 진행 상황을 짧게 공유해.';
+    var workChange = '일의 변화는 ' + (c[cIdx] >= 1 ? '재능을 밖으로 드러내는 시기(실무가 늘고 평가받는 자리)' : '실무를 다지는 시기') + '를 거쳐 ' + (c[kIdx] >= 1 ? '책임이 커지는 시기(승진·직책)' : '내 방식으로 일하는 시기(프리랜서·전문직)') + '로 넘어가. 큰 이직이나 직업 전환은 2026년 하반기 이후에 도전하는 게 유리해 — 준비 기간을 6개월 잡고, 자격증·포트폴리오처럼 눈에 보이는 결과물을 하나 만들어 둬.';
+
+    /* ----- 05. 사주 개운법 (행운 색·방위·숫자·습관·피할 행동) ----- */
     var targetIdx = [];
     st.missing.forEach(function (i) { if (targetIdx.indexOf(i) < 0) targetIdx.push(i); });
     var lowSorted = [0, 1, 2, 3, 4].filter(function (i) { return c[i] <= 1 && targetIdx.indexOf(i) < 0; })
@@ -3205,24 +3451,24 @@ var WH_REPORT = (function () {
       { k: '피할 행동', v: AVOID_ACT[sIdx], d: '강한 ' + FULL[sIdx] + ' 기운이 과열될 때의 패턴' }
     ];
 
-    /* ----- 04. 잘 맞는 띠 · 조심해야 할 띠 ----- */
+    /* ----- 06. 잘 맞는 띠 · 조심해야 할 띠 ----- */
     var al = animalLuck(s);
     var animalIntro = '태어난 해 띠(' + BRANCH_ANIMAL[al.yb] + '띠)와 일간 ' + STEMS[s.ilgan] + ', 일지 ' + BRANCHES[al.db] + '을 기준으로 12개 띠를 모두 계산한 결과야. 잘 맞는 띠는 ' + al.good.length + '개, 조심할 띠는 ' + al.bad.length + '개, 나머지 ' + al.neutral + '개는 무난한 편이야. 잘 맞는다고 무조건 가까이하라는 뜻은 아니고, 조심할 띠도 서로의 말투만 알면 편하게 지낼 수 있어.';
     var animalGoodBullets = al.good.map(function (g) {
-      return { t: '잘 맞는 띠 · ' + g.animal + '(' + g.han + ') — ' + g.kind + ':', d: g.why };
+      return { t: '잘 맞는 띠 · ' + g.animal + '(' + g.han + ') — ' + g.kind + ':', d: g.why + ' ' + g.ctx };
     });
     var animalBadBullets = al.bad.map(function (b) {
-      return { t: '조심할 띠 · ' + b.animal + '(' + b.han + ') — ' + b.kind + ':', d: b.why };
+      return { t: '조심할 띠 · ' + b.animal + '(' + b.han + ') — ' + b.kind + ':', d: b.why + ' ' + b.ctx };
     });
     if (!animalGoodBullets.length) animalGoodBullets.push({ t: '잘 맞는 띠:', d: '이번 생 기준으로 특별히 강한 합·귀인 띠는 적어 — 내가 직접 만들어 가는 인연이 더 중요해.' });
 
-    /* ----- 05. 부족한 오행 보완 실전 처방 ----- */
+    /* ----- 07. 부족한 오행 보완 실전 처방 ----- */
     var prescBullets = targetIdx.slice(0, 3).map(function (i) {
       return { t: KO[i] + '(' + SHORTROLE[i] + '):', d: PRESC[i] };
     });
     prescBullets.push({ t: '오행 균형 루틴:', d: '부족한 기운은 하루 10분짜리 루틴으로만 채우는 게 오래 가. 욕심내서 한꺼번에 다 하면 사흘을 못 넘겨.' });
 
-    /* ----- 06. 2026 병오년 & 2028 무신년 흐름 + 조심할 타이밍 3곳 ----- */
+    /* ----- 08. 2026 병오년 & 2028 무신년 흐름 + 조심할 타이밍 3곳 ----- */
     var rt26 = relType(e, 1);
     var b26 = { t: '2026 병오년(화 강함):', d: '나(' + STEMS[s.ilgan] + KO[e] + ') 기준 ' + rt26 + '의 해 — ' + Y2026[rt26] };
     var b28 = { t: '2028 무신년(토+금):', d: Y2028[e] };
@@ -3231,19 +3477,6 @@ var WH_REPORT = (function () {
     var cau1 = { t: '① ' + QUARTER[sIdx] + ' — ' + FULL[sIdx] + ' 기운이 과열되는 때:', d: CAUTION_OWN[sIdx] };
     var cau2 = { t: '② ' + QUARTER[kIdx] + ' — 나를 누르는 ' + FULL[kIdx] + ' 기운이 도는 때:', d: CAUTION_CTRL[kIdx] };
     var cau3 = { t: '③ ' + QUARTER[wIdx2] + ' — 부족한 ' + FULL[wIdx2] + eJosa(wIdx2, '이/가') + ' 드러나는 때:', d: CAUTION_WEAK[wIdx2] };
-
-    /* ----- 07. 재물 · 일 · 감정 관리 팁 ----- */
-    var wc = c[wIdx];
-    var moneyText;
-    if (wc === 0) moneyText = '재물 기운 ' + FULL[wIdx] + '이 0개 — 들어온 돈이 손에 안 남기 쉬운 구조야. 수입의 10%는 눈에 안 보이는 통장으로 자동이체해 두는 게 제일 강한 처방이고, 큰 지출은 결제 전 하루 자고 결정해.';
-    else if (wc === 1) moneyText = '재물 기운 ' + FULL[wIdx] + '이 1개 — 돈이 아예 없는 건 아니지만 새어 나가기 쉬워. 월 한도와 고정비를 숫자로 적어 두고, 사람에게 돈을 빌려주는 건 한 번은 거절해 보기.';
-    else moneyText = '재물 기운 ' + FULL[wIdx] + '이 ' + wc + '개로 넉넉해 — 버는 힘도 있지만 씀씀이도 커질 수 있어. 큰 수익 제안일수록 총비용과 조건을 숫자로 계산한 뒤 움직여.';
-    var workText = '일로 보면 표현·재능을 맡는 ' + FULL[cIdx] + '가 ' + c[cIdx] + '개, 책임·직장을 맡는 ' + FULL[kIdx] + '가 ' + c[kIdx] + '개야. ' +
-      (c[cIdx] >= 1 ? '재능을 밖으로 드러내는 일(글·기획·발표)이 잘 맞고, ' : '재능을 말로 꺼내는 연습부터 깔아 두고, ') +
-      (c[kIdx] >= 1 ? '책임이 주어지면 오래 버티는 편이라 조직 안에서도 신뢰를 얻어.' : '혼자 책임을 떠안기보다 루틴과 체크리스트로 나를 관리해야 오래 가.');
-    var mindText = '감정은 ' + FULL[4] + ' ' + c[4] + '개(순환), ' + FULL[1] + ' ' + c[1] + '개(표현)로 돌아가. ' +
-      (c[4] === 0 ? '삭힌 감정을 밖으로 빼는 루틴이 없으면 몸이 먼저 신호를 보내니, 하루 10분 산책·샤워·세 줄 일기로 비우는 습관이 필수야.' : '감정 순환은 원활한 편이니, 밤에 혼자 생각이 꼬일 때는 글쓰기·산책으로 흘려보내.') +
-      (c[1] === 0 ? ' 좋은 감정도 입 밖으로 꺼내는 연습을 꼭 해.' : ' 기분 좋은 말은 바로 표현해 상대의 반응을 확인해.');
 
     var quote = '“' + CORE_QUOTE[s.ilgan] + '”';
 
@@ -3263,15 +3496,18 @@ var WH_REPORT = (function () {
       quoteTitle: '★ 월하할매 핵심 팩폭 총평',
       quote: quote,
       sections: [
-        { n: '01', title: '타고난 성향 · 성격 팩폭', badge: elemSummary(c, tot), paras: [p1, p2, p3, p4], bullets: [] },
-        { n: '02', title: '연애 패턴 · 속마음 구조', badge: '핵심 처방', paras: [l1, l2, zLove, l3 + ' ' + l4, l5, l6], bullets: [] },
-        { n: '03', title: '사주 개운법 — 행운 색 · 방위 · 숫자 · 습관', badge: 'LUCKY', paras: [fortIntro], bullets: [], fortune: fortune },
-        { n: '04', title: '잘 맞는 띠 · 조심해야 할 띠', badge: BRANCH_ANIMAL[al.yb] + '띠 기준', paras: [animalIntro], bullets: animalGoodBullets.concat(animalBadBullets) },
-        { n: '05', title: '부족한 ' + targetIdx.slice(0, 3).map(function (i) { return KO[i]; }).join('·') + ' 보완 실전 처방', badge: 'DAILY', paras: [], bullets: prescBullets },
-        { n: '06', title: '2026 병오년 & 2028 무신년 흐름 + 조심할 타이밍 3곳', badge: '2026–2028', paras: [], bullets: [b26, b26b, b28, cau1, cau2, cau3] },
-        { n: '07', title: '재물 · 일 · 감정 관리 팁', badge: '생존 처방', paras: [], bullets: [
-          { t: '재물운:', d: moneyText }, { t: '일·커리어:', d: workText }, { t: '감정 관리:', d: mindText }
-        ] }
+        { n: '01', title: '타고난 성향 · 성격 팩폭', badge: elemSummary(c, tot), paras: [p1, p2, p3, p4, p5], bullets: [] },
+        { n: '02', title: '연애 · 결혼 패턴', badge: '핵심 처방', paras: [l1, l2, zLove, l3 + ' ' + l4, l5, l6, l7], bullets: [] },
+        { n: '03', title: '재물 · 돈 관리 버릇', badge: '돈 그릇', paras: [MONEY_HABIT[e]], bullets: [
+          { t: '재물운:', d: moneyText }, { t: '새는 구멍:', d: leakText }, { t: '모으는 룰:', d: saveRuleText }
+        ] },
+        { n: '04', title: '일 · 직장 · 적성 흐름', badge: '커리어', paras: [workText], bullets: [
+          { t: '잘 맞는 일:', d: WORK_STYLE[e] }, { t: '직장 처세:', d: workOffice }, { t: '이직 · 변화:', d: workChange }
+        ] },
+        { n: '05', title: '사주 개운법 — 행운 색 · 방위 · 숫자 · 습관', badge: 'LUCKY', paras: [fortIntro], bullets: [], fortune: fortune },
+        { n: '06', title: '잘 맞는 띠 · 조심해야 할 띠', badge: BRANCH_ANIMAL[al.yb] + '띠 기준', paras: [animalIntro], bullets: animalGoodBullets.concat(animalBadBullets) },
+        { n: '07', title: '부족한 ' + targetIdx.slice(0, 3).map(function (i) { return KO[i]; }).join('·') + ' 보완 실전 처방', badge: 'DAILY', paras: [], bullets: prescBullets },
+        { n: '08', title: '2026 병오년 & 2028 무신년 흐름 + 조심할 타이밍 3곳', badge: '2026–2028', paras: [], bullets: [b26, b26b, b28, cau1, cau2, cau3] }
       ]
     };
     return report;
@@ -3454,12 +3690,29 @@ var WH_REPORT = (function () {
       : sc.total >= 70 ? '두 사람은 반은 타고났고 반은 만들어 가야 하는 조합이야. 잘 맞는 부분은 자랑하고, 부딪히는 부분은 규칙으로 막아 두면 충분히 오래 가. 서로의 다름을 고치려 들면 지치고, 다름을 번역해 주면 관계가 깊어져.'
       : '끌림과 충돌이 함께 오는 조합은 편하지 않은 대신 배울 게 많아. 서운함을 참는 걸 사랑으로 착각하지 말고, 매번 말로 확인하는 연습이 쌓이면 어느새 편안한 사이가 돼 있을 거야. 잘 맞는 것보다 같이 맞춰 가는 쪽이 오래 가는 법이야.';
 
+    /* 통합본(3,990원) = 통합 6섹션 + 별자리 궁합 심층(ASC·하우스) + 사주 궁합 심층 한 번에 */
+    var zrB = zodiacReport(a, b);
+    var smB = sajuMatchReport(a, b, m);
+    var unified = [
+      { title: '속궁합 · 스킨십 온도', badge: sc.attr + '점 · 일지 ' + BRANCHES[a.dayBranch] + '×' + BRANCHES[b.dayBranch], paras: [sp1, sp2, sp3], bullets: [] },
+      { title: '밀당 · 권태기 패턴', badge: '누가 먼저 식나', paras: [mp1, mp2, mp3], bullets: [] },
+      { title: '결혼 · 장기 안정성', badge: '현실 · 돈 · 생활 리듬', paras: [mar1, mar2, mar3], bullets: [] },
+      { title: '잘 맞는 포인트 3가지', badge: '강점', paras: [], bullets: pos.map(function (t, i) { return { t: ['①', '②', '③'][i] + ' ', d: t }; }) },
+      { title: '자주 싸우는 지뢰 3가지 & 갈등 화법 차이', badge: '주의', paras: [cf1], bullets: mines.map(function (t, i) { return { t: ['지뢰 ' + ['①', '②', '③'][i]] + ' ', d: t }; }) },
+      { title: '싸움 방지 규칙 3개', badge: '약속', paras: [closeLogo], bullets: rules.map(function (t, i) { return { t: ['①', '②', '③'][i] + ' ', d: t }; }) }
+    ];
+    var bundle = unified.slice();
+    zrB.sections.forEach(function (sc) { bundle.push({ title: '[별자리 궁합] ' + sc.title, badge: sc.badge, paras: sc.paras || [], bullets: sc.bullets || [] }); });
+    smB.sections.forEach(function (sc) { bundle.push({ title: '[사주 궁합] ' + sc.title, badge: sc.badge, paras: sc.paras || [], bullets: sc.bullets || [] }); });
+    bundle = bundle.map(function (sc, i2) { sc.n = (i2 + 1 < 10 ? '0' : '') + (i2 + 1); return sc; });
+    var bundleIntro = '이 리포트는 별자리 + 사주 통합 궁합 풀리포트(3,990원)이야 — 통합 6섹션 + 별자리 궁합 심층(상승궁 ASC·1~12하우스·1·2·4·5·7·8하우스) + 사주 궁합 심층(일간·일지·띠·오행 보완)까지 한 번에 전부 들어 있어. 별자리와 사주를 따로 볼 필요 없이, 이 리포트 하나로 궁합을 끝까지 풀어 놨으니 천천히 읽어 봐.';
+
     return {
       kind: 'match', price: '3,990원',
-      pill: '✓ 결제 완료 · 별자리+사주 궁합 점수표 (3,990원)',
-      kicker: '별자리 × 사주 정밀 궁합',
-      title: '월하할매 궁합 정밀 리포트',
-      sub: a.zodiac.name + ' × ' + b.zodiac.name + ' · ' + STEM_KO[a.day.stem] + BRANCH_KO[a.day.branch] + '일주 × ' + STEM_KO[b.day.stem] + BRANCH_KO[b.day.branch] + '일주',
+      pill: '✓ 결제 완료 · 별자리 + 사주 통합 궁합 풀리포트 (3,990원)',
+      kicker: '별자리 + 사주 통합 궁합 풀리포트',
+      title: '월하할매 별자리 + 사주 통합 궁합 풀리포트',
+      sub: a.zodiac.name + ' × ' + b.zodiac.name + ' · ' + STEM_KO[a.day.stem] + BRANCH_KO[a.day.branch] + '일주 × ' + STEM_KO[b.day.stem] + BRANCH_KO[b.day.branch] + '일주 · ' + (bundle.length + 1) + '섹션 · 별자리·사주·하우스 전부 포함',
       badge: m.tier,
       stats: [
         { label: '종합 궁합', main: sc.total + '점', sub: m.tier, accent: true },
@@ -3476,14 +3729,7 @@ var WH_REPORT = (function () {
         { label: '장기 안정성', pct: longTerm, val: longTerm + '점' }
       ],
       gaugeNote: '끌림 = 별자리 원소 점수와 속궁합을 합친 값 · 장기 안정성 = 현실 점수와 인연 흐름을 합친 값',
-      sections: [
-        { n: '01', title: '속궁합 · 스킨십 온도', badge: sc.attr + '점 · 일지 ' + BRANCHES[a.dayBranch] + '×' + BRANCHES[b.dayBranch], paras: [sp1, sp2, sp3], bullets: [] },
-        { n: '02', title: '밀당 · 권태기 패턴', badge: '누가 먼저 식나', paras: [mp1, mp2, mp3], bullets: [] },
-        { n: '03', title: '결혼 · 장기 안정성', badge: '현실 · 돈 · 생활 리듬', paras: [mar1, mar2, mar3], bullets: [] },
-        { n: '04', title: '잘 맞는 포인트 3가지', badge: '강점', paras: [], bullets: pos.map(function (t, i) { return { t: ['①', '②', '③'][i] + ' ', d: t }; }) },
-        { n: '05', title: '자주 싸우는 지뢰 3가지 & 갈등 화법 차이', badge: '주의', paras: [cf1], bullets: mines.map(function (t, i) { return { t: ['지뢰 ' + ['①', '②', '③'][i]] + ' ', d: t }; }) },
-        { n: '06', title: '싸움 방지 규칙 3개', badge: '약속', paras: [closeLogo], bullets: rules.map(function (t, i) { return { t: ['①', '②', '③'][i] + ' ', d: t }; }) }
-      ],
+      sections: [{ n: '00', title: '통합 궁합 리포트 구성 안내', badge: '3,990원 · 전부 포함', paras: [bundleIntro], bullets: [] }].concat(bundle),
       footerNote: '재미와 자기점검을 위한 참고용 디지털 콘텐츠이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.'
     };
   }
@@ -3521,12 +3767,14 @@ var WH_REPORT = (function () {
     tips.push('다툰 뒤에는 ' + (zScore >= 75 ? '"그날 안에" 풀기 규칙을 정해 — 미루면 서로의 상상이 커져.' : '"한 박자 쉬고" 말하기 — 화가 식기 전에 뱉은 말은 이 조합에서 제일 오래 남아.'));
     tips.push('상대의 장점 하나를 매주 다른 방식으로 칭찬해 보기 — ' + sB.name + '는 ' + sB.express + ' 쪽이니, 네가 먼저 그 언어로 말해 주면 마음이 확 열려. 칭찬은 "좋아" 한 마디보다 "어제 네가 ~해 준 거 진짜 좋았어"처럼 구체적으로 할수록 오래 남아.');
 
+    var hd = houseDeep(a, b);
+
     return {
       kind: 'zodiac', price: '2,990원',
       pill: '✓ 결제 완료 · 별자리 궁합 정밀 리포트 (2,990원)',
-      kicker: '태양 별자리 원소 정밀 궁합',
+      kicker: '별자리 원소 + 1~12하우스 정밀 궁합',
       title: '월하할매 별자리 궁합 리포트',
-      sub: a.zodiac.name + ' × ' + b.zodiac.name + ' · ' + ZELEMS[zA] + ' × ' + ZELEMS[zB],
+      sub: a.zodiac.name + ' × ' + b.zodiac.name + ' · ' + ZELEMS[zA] + ' × ' + ZELEMS[zB] + ' · ' + ((hd.aTime || hd.bTime) ? '상승궁 ASC 기준' : '태양 하우스 기준'),
       badge: zScore + '점 · ' + scoreWord,
       stats: [
         { label: '내 별자리', main: a.zodiac.name, sub: ZELEMS[zA] + ' · ' + sA.express },
@@ -3538,10 +3786,12 @@ var WH_REPORT = (function () {
       quote: quote,
       sections: [
         { n: '01', title: '두 별자리 성향 조합 심층', badge: ZELEMS[zA] + ' · ' + ZELEMS[zB], paras: [p1, p2, p3], bullets: [] },
-        { n: '02', title: '데이트 · 연락 리듬', badge: '템포 비교', paras: [dateLine, rhythmLine], bullets: [] },
-        { n: '03', title: '감정 표현 차이', badge: '표현 언어', paras: [exprLine], bullets: [] },
-        { n: '04', title: '갈등 화법 비교', badge: '싸울 때', paras: [conflictLine], bullets: [] },
-        { n: '05', title: '맞춤 팁 3개', badge: '실전', paras: [], bullets: tips.map(function (t, i) { return { t: ['①', '②', '③'][i] + ' ', d: t }; }) }
+        { n: '02', title: '1~12하우스 배치 · 태양 시나스트리 각도', badge: (hd.aTime || hd.bTime) ? 'ASC 근사치 · Whole Sign' : '태양 하우스 · Solar House', paras: [hd.method, hd.placementA, hd.placementB, hd.aspect], bullets: [] },
+        { n: '03', title: '핵심 6하우스 심층 해석 — 1 · 2 · 4 · 5 · 7 · 8하우스', badge: '하우스 해부', paras: [], bullets: hd.reads },
+        { n: '04', title: '데이트 · 연락 리듬', badge: '템포 비교', paras: [dateLine, rhythmLine], bullets: [] },
+        { n: '05', title: '감정 표현 차이', badge: '표현 언어', paras: [exprLine], bullets: [] },
+        { n: '06', title: '갈등 화법 비교', badge: '싸울 때', paras: [conflictLine], bullets: [] },
+        { n: '07', title: '맞춤 팁 3개', badge: '실전', paras: [], bullets: tips.map(function (t, i) { return { t: ['①', '②', '③'][i] + ' ', d: t }; }) }
       ],
       footerNote: '재미와 자기점검을 위한 참고용 디지털 콘텐츠이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.'
     };
@@ -4064,21 +4314,21 @@ var WH_REPORT = (function () {
     else pk3 = '③ 진짜 위험 신호: 이모티콘이 줄어든 것보다 "알겠어", "그래" 같은 단답형 종료가 3일 연속 이어질 때가 진짜 점검 타이밍이야.';
     var quickPokes = [pk1, pk2, pk3];
 
-    /* 깊은 해설 5단락 (1,800자+) */
+    /* 깊은 해설 5단락 (2,000자+ — 각 3~5문장) */
     var meName = me, youName = you || '상대';
     var longestTxt = longest ? fmtGap(longest.min) : '한참';
     var longestWho = longest ? fmtDate(msgs[longest.j].ts) + ' 무렵, ' + msgs[longest.i].name + ' 다음에 ' + msgs[longest.j].name + '이 먼저 다시 말을 걸었다' : '시간 정보 없음';
     var d1 = (replyYou.length
-      ? '상대의 답장 간격은 중간값 ' + fmtGap(youMed) + '이고, 5분 안에 끝내는 빠른 답장이 ' + youFastPct + '%, 한 시간을 넘기는 답장이 ' + youSlowPct + '%야. 빠를 땐 거의 즉답이고 느릴 땐 ' + longestTxt + '까지 벌어지는 널뛰는 리듬이라, 이건 마음이 식어서라기보다 기분과 집중 상태에 따라 속도가 달라지는 회피형 템포에 가깝다. '
+      ? '상대의 답장 간격은 중간값 ' + fmtGap(youMed) + '이고, 5분 안에 끝내는 빠른 답장이 ' + youFastPct + '%, 한 시간을 넘기는 답장이 ' + youSlowPct + '%야. 빠를 땐 거의 즉답이고 느릴 땐 ' + longestTxt + '까지 벌어지는 널뛰는 리듬이라, 이건 마음이 식어서라기보다 기분과 집중 상태에 따라 속도가 달라지는 회피형 템포에 가깝다. 예를 들어 밥을 먹거나 일에 몰입했을 때는 한 시간이고, 심심하거나 생각이 날 때는 몇 분 만에 답하는 식이야 — 그래서 "오늘은 왜 늦지?"를 마음의 문제로만 읽으면 오해가 커진다. '
       : '시간 정보가 적어 답장 간격을 정밀하게 잴 수는 없었지만, 메시지의 길이와 반응 패턴은 읽을 수 있어. 대화가 짧아도 메시지 길이의 변화와 질문 빈도는 답장 템포보다 더 정직하게 마음을 보여 줘 — 이 리포트의 다른 지표를 함께 봐. ')
       + '가장 길게 잠수 탔던 기록은 ' + longestTxt + '(' + longestWho + ')이고, 2시간 이상 공백은 모두 ' + longGapCount + '번이었어. '
       + '이 숫자가 말하는 건 두 가지야. 첫째, 상대는 연락을 "해야 하는 일"보다 "기분 날 때 하는 일"로 보는 타입이라 속도가 하루에도 몇 번씩 바뀐다. 둘째, 그래도 완전히 사라지지는 않는다 — 가장 긴 공백 뒤에도 먼저 다시 말을 건 쪽이 있다는 건 관계의 끈이 아직 살아 있다는 뜻이야. '
       + '네가 답장 텀만 보고 불안해할 필요는 없지만, ' + (youSlowPct >= 25 ? '오랜 시간을 기다리는 구간이 꽤 길다는 건 네가 그만큼 기다리는 데 익숙해졌다는 뜻이니, 기대치를 조금 내려놓고 자기 일에 집중하는 편이 낫다.' : '대체로 빠르게 받아 주는 편이니, 늦을 땐 혼자 상상하지 말고 "바빴어?" 한 줄만 물어봐.')
       + ' 다음에 답장이 늦을 때는 "또 늦네"를 세는 대신 "지금 바쁜가 보다"로 한 번만 바꿔 생각해 보고, 정말 중요한 이야기라면 답장 텀 대신 짧은 통화 한 번을 잡아 봐. 하루 중 어느 시간대에 연락이 잘 통하는지(아래 세부 습관 지표)도 같이 기억해 두면, 같은 말도 훨씬 잘 먹힌다.' + (replyYou.length ? '' : ' (정확한 답장 텀·시간대 통계는 시간이 찍힌 카톡 내보내기 파일에서 더 잘 나와.)');
     var d2 = '상대는 ' + exprStyle + ' — ' + exprDesc + ' 상대 메시지 ' + youCount + '개 중 사랑·좋아·보고싶 계열이 ' + (stYou ? stYou.loveMsg : 0) + '건(' + youAffPct + '%), ㅋㅋ·ㅎㅎ와 이모티콘은 ' + (stYou ? (stYou.laugh + stYou.emoji) : 0) + '건, 물음표 질문은 ' + (stYou ? stYou.qMsg : 0) + '건이었어. ' +
-      (exprStyle === '생활형' ? '겉으로 세게 표현하지 않아서 "날 좋아하나?" 헷갈릴 수 있지만, 생활 속 안부가 꾸준히 이어진다는 건 오히려 오래 가는 관계의 신호야. 상대가 스스로 먼저 애정 표현을 꺼내게 하려면, 네가 먼저 고마웠던 순간을 구체적으로 말해 주는 게 효과적이야. '
-        : exprStyle === '직진형' ? '좋아하는 마음을 말로 확실히 꺼내는 타입이라 지금의 표현이 곧 진심이야. 다만 표현이 클수록 기복도 커서, 기분이 가라앉은 날의 조용함을 "식었다"로 오해하지 않도록 평소에 서로의 저전력 상태를 말로 정해 둬. '
-        : exprStyle === '말없는형' ? '표현이 거의 없는 쪽이라 네가 마음의 크기를 가늠하기 어려울 수 있어. 이런 타입은 "좋아?"라고 묻기보다, 네가 먼저 좋아하는 마음을 말해 주고 상대의 행동(약속 지키기, 먼저 도착하기)을 읽어 주는 게 훨씬 잘 통해. '
+      (exprStyle === '생활형' ? '겉으로 세게 표현하지 않아서 "날 좋아하나?" 헷갈릴 수 있지만, 생활 속 안부가 꾸준히 이어진다는 건 오히려 오래 가는 관계의 신호야. 예를 들어 "밥 먹었어?", "조심해", "잘 자" 같은 짧은 말도 꾸준히 이어지면 그게 그 사람의 사랑 언어인 거야. 상대가 스스로 먼저 애정 표현을 꺼내게 하려면, 네가 먼저 고마웠던 순간을 구체적으로 말해 주는 게 효과적이야. '
+        : exprStyle === '직진형' ? '좋아하는 마음을 말로 확실히 꺼내는 타입이라 지금의 표현이 곧 진심이야. 다만 표현이 클수록 기복도 커서, 기분이 가라앉은 날의 조용함을 "식었다"로 오해하지 않도록 평소에 서로의 저전력 상태를 말로 정해 둬. 예를 들어 "나 원래 피곤하면 말수가 줄어, 너 때문이 아니야"라고 한 번 말해 두면 불필요한 오해가 반으로 줄어. '
+        : exprStyle === '말없는형' ? '표현이 거의 없는 쪽이라 네가 마음의 크기를 가늠하기 어려울 수 있어. 이런 타입은 "좋아?"라고 묻기보다, 네가 먼저 좋아하는 마음을 말해 주고 상대의 행동(약속 지키기, 먼저 도착하기, 챙겨 주기)을 읽어 주는 게 훨씬 잘 통해. 표현이 없다고 마음이 없는 건 아니야 — 다만 말로 확인하고 싶다면 질문을 예쁘게 바꿔서("요즘 나한테 어떤 마음이야?") 물어봐. '
         : '표현 스타일을 가릴 만큼의 메시지가 아직 적어 — 대화가 더 쌓이면 이 해설이 훨씬 정확해진다. 상대 메시지 수가 늘면 직진형·생활형·말없는형 중 하나로 자동 분류되니, 나중에 파일을 한 번 더 올려 봐. ')
       + '여기서 놓치기 쉬운 건, 표현의 양보다 표현이 향하는 방향이야. 상대가 어떤 말을 했을 때 답장이 빨라지는지(기분, 일, 너)를 기억해 둬 — 그 주제가 상대의 마음 문 손잡이야. '
       + '장기적으로는 큰 단어보다 "네가 말했을 때 상대가 어떻게 반응했는지"를 기억해 두는 게 표현의 크기를 맞추는 지름길이고, 상대의 표현을 네 언어로 번역해서 "그거 나는 좋았어"라고 말해 주면 같은 말도 두 배로 오래 남아.';
@@ -4087,12 +4337,12 @@ var WH_REPORT = (function () {
         : '즉 상대가 대화를 이끌고 있고 네가 따라가는 구조야 — 지금은 편해도 오래 두면 네가 "나는 뭔데?" 싶어지는 순간이 온다. ')
       + '이 구조 자체가 나쁜 건 아니지만, 한쪽이 계속 기다리고 다른 쪽이 반응만 하면 서운함이 쌓이기 마련이야. 특히 기울기가 큰 쪽은 "네가 좋아서 하는 거지"라고 스스로를 달래다 어느 날 갑자기 문을 닫아 버리는 패턴이 가장 흔해. '
       + '그래서 처방은 단순해 — ' + (domMe ? '일주일만 먼저 보내는 횟수를 두 번 줄여 봐. 상대가 먼저 안부를 묻는 빈도가 네 진짜 위치를 말해 준다.' : '상대가 머물고 싶어 하는 지점을 말로 물어봐 — "너는 내가 어떤 때 편해?" 한 줄이 기울기를 다시 맞추는 첫 단추가 돼.') + ' 주도권은 빼앗는 게 아니라 나눠 갖는 거야. 네가 먼저 한 걸음 물러서면 상대가 한 걸음 걸어오는지, 그게 이 관계의 진짜 체력을 알려 줘. 반대로 네가 계속 걸어오는 쪽이라면, 멈춰 서는 용기 한 번이 관계의 방향을 바꿀 수 있어.';
-    var d4 = '상대의 대화 속에서 안전 신호와 위험 신호를 갈라 보면 이래. [안전 신호] ' + safe.map(function (x, i2) { return (i2 + 1) + '. ' + x; }).join(' ') + ' [위험 신호] ' + risk.map(function (x, i2) { return (i2 + 1) + '. ' + x; }).join(' ') + ' 안전 신호가 2개 이상이고 위험 신호가 1개 이하라면 지금은 "확인만 하면 되는" 구간이고, 위험 신호가 2개 이상 겹치면 한 주 정도 간격을 두고 상대가 먼저 연락하는지 지켜보는 게 좋아. 다만 이 신호들은 네가 상대를 시험하라는 뜻이 아니야 — 무엇을 말로 물어봐야 할지 알려 주는 지도일 뿐이야. 안전 신호는 감사로 받아 주고, 위험 신호는 추궁 대신 "요즘 이런 게 나를 서운하게 해"라는 한 문장으로 바꿔 말해 봐. 신호는 점수가 아니라 대화의 재료니까.';
+    var d4 = '상대의 대화 속에서 안전 신호와 위험 신호를 갈라 보면 이래. [안전 신호] ' + safe.map(function (x, i2) { return (i2 + 1) + '. ' + x; }).join(' ') + ' [위험 신호] ' + risk.map(function (x, i2) { return (i2 + 1) + '. ' + x; }).join(' ') + ' 안전 신호가 2개 이상이고 위험 신호가 1개 이하라면 지금은 "확인만 하면 되는" 구간이고, 위험 신호가 2개 이상 겹치면 한 주 정도 간격을 두고 상대가 먼저 연락하는지 지켜보는 게 좋아. 다만 이 신호들은 네가 상대를 시험하라는 뜻이 아니야 — 무엇을 말로 물어봐야 할지 알려 주는 지도일 뿐이야. 안전 신호는 감사로 받아 주고, 위험 신호는 추궁 대신 "요즘 이런 게 나를 서운하게 해"라는 한 문장으로 바꿔 말해 봐. 예를 들어 답장이 느린 게 걸린다면 "왜 늦어?"가 아니라 "답장이 없으면 나는 혼자 상상을 해"라고 말하는 거야. 신호는 점수가 아니라 대화의 재료니까.';
     var trendWord = diffTemp >= 8 ? '서서히 올라가는 흐름' : diffTemp <= -8 ? '조금씩 식어 가는 흐름' : '잔잔하게 유지되는 흐름';
     var d5 = '대화 온도 추이(전반 ' + t1 + ' → 중반 ' + t2 + ' → 후반 ' + t3 + ')와 선톡 ' + (initMe != null ? initMe + '%' : '–') + ', 답장 텀 ' + fmtGap(youMed) + '을 겹쳐 보면 다음 2주는 ' + trendWord + '이야. '
       + (diffTemp <= -8 ? '후반으로 갈수록 표현과 반응이 줄었으니 첫 주는 추궁보다 관찰 — 네가 선톡을 조금 줄이고 상대가 먼저 안부를 묻는지 지켜봐. ' : '온도가 떨어지지 않고 있으니 첫 주는 지금의 리듬을 그대로 가져가되, 서운함이 생기면 그날 안에 한 문장으로 말해. ')
-      + '첫 주에 볼 것은 단 하나야 — 상대가 먼저 보낸 연락의 횟수. 기대했던 것보다 적다면 실망하기 전에 그 숫자를 "지금 상대의 여유"로 읽어. '
-      + '둘째 주에는 ' + (domMe ? '"나도 이번 주는 바빠서 연락이 뜸할 수 있어"처럼 먼저 기대를 조절해 알려 주고, 상대가 머물러 주는지 확인해 봐. ' : '상대가 먼저 보낸 연락에 질문 한 개를 붙여 답해 봐 — 대화가 이어지는 쪽이 결국 마음도 이어 가. ')
+      + '첫 주에 볼 것은 단 하나야 — 상대가 먼저 보낸 연락의 횟수. 기대했던 것보다 적다면 실망하기 전에 그 숫자를 "지금 상대의 여유"로 읽어. 예를 들어 상대가 야근이 잦은 주라면 연락이 줄어드는 게 당연하고, 그 주에 네가 추궁하면 상대는 더 숨게 돼. '
+      + '둘째 주에는 ' + (domMe ? '"나도 이번 주는 바빠서 연락이 뜸할 수 있어"처럼 먼저 기대를 조절해 알려 주고, 상대가 머물러 주는지 확인해 봐.' : '상대가 먼저 보낸 연락에 질문 한 개를 붙여 답해 봐 — 대화가 이어지는 쪽이 결국 마음도 이어 가. ')
       + '이 흐름은 단정이 아니라 예보야 — 비가 와도 우산만 챙기면 되는 것처럼, 서운함이 오면 잠깐 쉬었다가 다시 말하면 돼. 2주 뒤에도 온도가 그대로라면, 그때는 결론을 내리지 말고 "요즘 우리 대화 어떠니?"처럼 관계 자체를 가볍게 물어봐. 숫자는 네 편이지만, 결국 관계를 움직이는 건 숫자가 아니라 한 번의 진심 어린 물음이야. 2주 동안 작은 변화를 하나만 정해 봐 — 예를 들어 "서운함은 그날 말하고, 먼저 연락하는 횟수는 세지 않기". 그 하나를 지켰는지 스스로 점검하는 것만으로도 관계의 온도는 네 손 안에서 조금씩 올라가.';
 
     var deep = [
@@ -4103,13 +4353,13 @@ var WH_REPORT = (function () {
       { n: '⑤', t: '다음 2주간 관계가 흐를 현실 전망', p: d5 }
     ];
 
-    /* 복붙 멘트 5종 */
+    /* 복붙 멘트 5종 (상황 + 이유 설명 포함) */
     var phrases = [
-      { t: '서운할 때:', d: '"나 혼자 생각 많았던 것 같아서 말해, 아까 그 말에 살짝 속상했어" → 탓하지 말고 내 감정만 짧게.' },
-      { t: '연락 뜸할 때:', d: '"오늘 많이 바빴지? 시간 될 때 5분만 통화할래" → 긴 장문으로 추궁 금지! 이 한 줄이면 방어벽이 확 내려가.' + (youMed != null ? ' (상대 평소 답장 텀 ' + fmtGap(youMed) + ' 기준)' : '') },
-      { t: '약속 잡을 때:', d: '"이번 주 토요일 저녁 어때? 안 되면 일요일로 맞춰 줄게" → 두 선택지를 주면 부담이 절반으로 줄어.' },
-      { t: '다툰 직후:', d: '"화난 게 아니라 네가 어떻게 생각하는지 궁금했어. 이따 차분히 얘기하자" → 30분 뒤에 보내기.' },
-      { t: '밀당 없이 진심 확인할 때:', d: '"나 너랑 이렇게 애매하게 지내는 게 힘들어. 나는 마음이 커, 너는 어때?" → 답을 재촉하지 않되, 질문은 분명하게.' }
+      { t: '서운할 때:', d: '"나 혼자 생각 많았던 것 같아서 말해, 아까 그 말에 살짝 속상했어" → 탓하지 말고 내 감정만 짧게. 이유: 남의 행동을 지적하면 상대는 변명부터 찾지만, "내가 속상했다"로 말하면 미안함이 먼저 떠올라 — 싸움 대신 대화로 끝날 확률이 높아.' },
+      { t: '연락 뜸할 때:', d: '"오늘 많이 바빴지? 시간 될 때 5분만 통화할래" → 긴 장문으로 추궁 금지! 이유: "왜 연락 안 해?"는 심문처럼 들려 상대를 더 숨게 만들고, 짧은 통화 제안은 부담을 낮춰 답장을 부르는 쪽으로 기울여.' + (youMed != null ? ' (상대 평소 답장 텀 ' + fmtGap(youMed) + ' 기준)' : '') },
+      { t: '약속 잡을 때:', d: '"이번 주 토요일 저녁 어때? 안 되면 일요일로 맞춰 줄게" → 두 선택지를 주면 부담이 절반으로 줄어. 이유: 선택지가 하나면 "싫다"는 거절처럼 느껴지고, 둘이면 상대도 고르는 기분이 들어 수락률이 올라가.' },
+      { t: '다툰 직후:', d: '"화난 게 아니라 네가 어떻게 생각하는지 궁금했어. 이따 차분히 얘기하자" → 30분 뒤에 보내기. 이유: 화가 난 직후엔 누구든 감정이 꼭대기라 말이 날카로워져 — 30분만 두면 같은 말도 훨씬 부드럽게 나와.' },
+      { t: '밀당 없이 진심 확인할 때:', d: '"나 너랑 이렇게 애매하게 지내는 게 힘들어. 나는 마음이 커, 너는 어때?" → 답을 재촉하지 않되 질문은 분명하게. 이유: 애매한 표현은 상대도 눈치만 보게 만들어 — 내 마음을 분명히 말하면 상대도 솔직해질 수밖에 없어.' }
     ];
 
     /* 세부 습관 */
@@ -4223,7 +4473,10 @@ var WH_REPORT = (function () {
     countChars: countChars,
     _elemState: elemState,
     _relsPlus: relsPlus,
-    _branchHyeong: branchHyeong
+    _branchHyeong: branchHyeong,
+    houseDeep: houseDeep,
+    calcASC: calcASC,
+    sunAspect: sunAspect
   };
 })();
 
@@ -4246,6 +4499,41 @@ function rptAvatar() {
   return '<img class="rpt-avatar" src="avatar.png" alt="" width="64" height="64">';
 }
 
+/* ── HH:MM 시간 입력 도우미 (한국 표준시 기준) ── */
+function whParseTime(v) {
+  if (!v || !/^\d{1,2}:\d{2}$/.test(v)) return null;
+  var p = v.split(':');
+  var hh = Number(p[0]), mm = Number(p[1]);
+  if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+  return hh + mm / 60;
+}
+function whReadHour(timeId, checkId) {
+  var chk = document.getElementById(checkId);
+  if (chk && chk.checked) return null;
+  var inp = document.getElementById(timeId);
+  if (!inp) return null;
+  return whParseTime(inp.value);
+}
+function whFmtTime(h) {
+  if (h === null || h === undefined || isNaN(h)) return '시간 모름';
+  var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  if (mm === 60) { hh = (hh + 1) % 24; mm = 0; }
+  return pad2(hh) + ':' + pad2(mm);
+}
+function whWrapHourText(h) {
+  if (h === null) return '시간 모름';
+  var br = Math.floor(((h + 1) % 24) / 2);
+  return whFmtTime(h) + ' (' + BRANCH_KO[br] + '시)';
+}
+function whSyncTimeToggles() {
+  [['saju-time', 'saju-time-unknown'], ['me-time', 'me-time-unknown'], ['you-time', 'you-time-unknown']].forEach(function (p) {
+    var inp = document.getElementById(p[0]), chk = document.getElementById(p[1]);
+    if (!inp || !chk) return;
+    inp.disabled = chk.checked;
+    if (!chk.checked && !inp.value) inp.value = '12:00';
+  });
+}
+
 function rptActionsHTML() {
   return '<div class="rpt-actions">' +
     '<button type="button" class="rpt-btn" data-rpt-print>🖨 PDF로 저장하기</button>' +
@@ -4255,9 +4543,8 @@ function rptActionsHTML() {
 
 function rptFooterHTML() {
   return '<div class="rpt-foot">' +
-    '<p>재미와 자기점검을 위한 참고용 디지털 콘텐츠이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.</p>' +
-    '<p>상호: 월하 · 대표: 심예원 · 사업자등록번호: 465-02-03998</p>' +
-    '<p>업종: 점술 및 유사 서비스업 (간이과세자) · 소재지: 강원특별자치도 속초시</p>' +
+    '<p>상호: 월하 · 사업자등록번호: 465-02-03998</p>' +
+    '<p>※ 본 서비스는 재미·참고용 디지털 콘텐츠입니다.</p>' +
   '</div>';
 }
 
@@ -4584,7 +4871,7 @@ function sajuLockedCardHTML(s) {
       '<p class="lk-blur blurred" aria-hidden="true">' + esc(l.hook) + '</p></li>';
   }
   return '<section class="card locked span-2" aria-label="잠긴 정밀 풀리포트">' +
-    '<div class="locked-head"><span class="locked-badge">' + LOCK_SVG + '잠긴 정밀 풀리포트</span><span class="locked-hint">7섹션 · 약 ' + lk.chars.toLocaleString() + '자</span></div>' +
+    '<div class="locked-head"><span class="locked-badge">' + LOCK_SVG + '잠긴 정밀 풀리포트</span><span class="locked-hint">8섹션 · 약 ' + lk.chars.toLocaleString() + '자</span></div>' +
     '<p class="lk-cliff">' + esc(lk.cliff) + '</p>' +
     '<ul class="lk-locks">' + locksHTML + '</ul>' +
     '<div class="locked-cta">' +
@@ -4592,31 +4879,40 @@ function sajuLockedCardHTML(s) {
       whDemoLink('saju', '결제 후 전체 화면 미리보기', '결제 후 전체 화면 미리보기 · 현재 입력값') +
     '</div>' +
     '<p class="cta-note">' + (whIsDemo()
-      ? '검수 데모 모드 — 지금 입력한 생년월일 그대로 전체 리포트(7섹션 약 ' + lk.chars.toLocaleString() + '자)가 열려요.'
-      : '결제하면 위 7섹션 전체(약 ' + lk.chars.toLocaleString() + '자)를 이 화면에서 열람해요. 예시는 1999-06-06 샘플 기준이에요.') + '</p>' +
+      ? '검수 데모 모드 — 지금 입력한 생년월일 그대로 전체 리포트(8섹션 약 ' + lk.chars.toLocaleString() + '자)가 열려요.'
+      : '결제하면 위 8섹션 전체(약 ' + lk.chars.toLocaleString() + '자)를 이 화면에서 열람해요. 예시는 1999-06-06 샘플 기준이에요.') + '</p>' +
   '</section>';
 }
 
 function matchLockedCardHTML(a, b, m) {
   var rp = WH_REPORT.matchReport(a, b, m);
   var locksHTML = '';
+  var unifiedCount = 0;
   for (var i = 0; i < rp.sections.length; i++) {
     var sc = rp.sections[i];
+    if (sc.n === '00') continue;
+    if (sc.title.indexOf('[') === 0) continue;
+    if (unifiedCount >= 6) break;
+    unifiedCount++;
     var hook = sc.paras && sc.paras.length ? sc.paras[0] : (sc.bullets && sc.bullets.length ? sc.bullets[0].t + ' ' + sc.bullets[0].d : '');
     locksHTML += '<li class="lk-lock"><p class="lk-lock-t"><span class="lk-num">' + esc(sc.n) + '</span>' + esc(sc.title) + '<span class="lk-badge">' + esc(sc.badge) + '</span></p><p class="lk-blur blurred" aria-hidden="true">' + esc(hook) + '</p></li>';
   }
+  var restSections = 0;
+  for (var j = 0; j < rp.sections.length; j++) if (rp.sections[j].title.indexOf('[') === 0) restSections++;
+  locksHTML += '<li class="lk-lock lk-bundle"><p class="lk-lock-t"><span class="lk-num">＋</span>통합본에 추가로 포함<span class="lk-badge">' + restSections + '섹션 더</span></p>' +
+    '<p class="lk-blur blurred" aria-hidden="true">별자리 궁합 심층(ASC·1~12하우스·1·2·4·5·7·8하우스) + 사주 궁합 심층(일간·일지·띠·오행 보완) + 오래 가는 조건 + 주의할 시기</p>' +
+    '<p class="lk-bundle-note">★ <b>별자리 궁합 + 사주 궁합 + 하우스</b>까지 한 번에 — 통합 초상세 풀리포트</p></li>';
   return '<section class="card locked span-2" aria-label="잠긴 궁합 풀리포트">' +
-    '<div class="locked-head"><span class="locked-badge">' + LOCK_SVG + '잠긴 궁합 풀리포트</span><span class="locked-hint">6섹션 · 약 ' + WH_REPORT.countChars('match', rp).toLocaleString() + '자</span></div>' +
+    '<div class="locked-head"><span class="locked-badge">' + LOCK_SVG + '잠긴 궁합 풀리포트</span><span class="locked-hint">통합 ' + rp.sections.length + '섹션 · 약 ' + WH_REPORT.countChars('match', rp).toLocaleString() + '자</span></div>' +
+    '<p class="lk-cliff">여기까지 무료 — 점수 밑으로는 별자리 궁합 + 사주 궁합 + 하우스 분석이 전부 이어져.</p>' +
     '<ul class="lk-locks">' + locksHTML + '</ul>' +
     '<div class="locked-cta">' +
       '<button type="button" class="cta-btn" data-open-pay aria-haspopup="dialog" aria-controls="pay-modal">풀리포트 · 결제 방법 보기</button>' +
       '<div class="demo-links">' +
-        '<button type="button" class="demo-link" data-open-report="match">' + (whIsDemo() ? '🔓 별자리+사주 궁합 점수표 (3,990원) 전체 미리보기 · 현재 입력값' : '🔒 별자리+사주 궁합 점수표 (3,990원) 전체 미리보기 (예시)') + '</button>' +
-        '<button type="button" class="demo-link" data-open-report="zodiac">' + (whIsDemo() ? '🔓 별자리 궁합 (2,990원) 미리보기 · 현재 입력값' : '🔒 별자리 궁합 (2,990원) 미리보기 (예시)') + '</button>' +
-        '<button type="button" class="demo-link" data-open-report="saju_match">' + (whIsDemo() ? '🔓 사주 궁합 (2,990원) 미리보기 · 현재 입력값' : '🔒 사주 궁합 (2,990원) 미리보기 (예시)') + '</button>' +
+        '<button type="button" class="demo-link" data-open-report="match">' + (whIsDemo() ? '🔓 별자리 + 사주 통합 궁합 (3,990원) 전체 미리보기 · 현재 입력값' : '🔒 별자리 + 사주 통합 궁합 (3,990원) 전체 미리보기 (예시)') + '</button>' +
       '</div>' +
     '</div>' +
-    '<p class="cta-note">' + (whIsDemo() ? '검수 데모 모드 — 지금 입력한 두 사람의 생년월일로 각 리포트가 열려요.' : '결제 후 열리는 3종 리포트의 전체 화면을 예시 데이터로 미리 볼 수 있어요.') + '</p>' +
+    '<p class="cta-note">' + (whIsDemo() ? '검수 데모 모드 — 지금 입력한 두 사람의 생년월일·시간으로 각 리포트가 열려요.' : '결제 후 열리는 리포트의 전체 화면을 예시 데이터로 미리 볼 수 있어요.') + '</p>' +
   '</section>';
 }
 
@@ -4664,18 +4960,17 @@ function kakaoLockedCardHTML(rp) {
 /* ───────── 덮어쓰기: 사주 탭 렌더 ───────── */
 function renderSaju() {
   var dateEl = document.getElementById('saju-date');
-  var hourEl = document.getElementById('saju-hour');
   var out = document.getElementById('saju-result');
   if (!dateEl || !out) return;
   var parts = dateEl.value.split('-').map(Number);
   if (parts.length !== 3 || parts.some(isNaN)) { out.innerHTML = ''; return; }
   var y = parts[0], mo = parts[1], d = parts[2];
-  var hour = hourEl.value === '' ? null : Number(hourEl.value);
+  var hour = whReadHour('saju-time', 'saju-time-unknown');
   var s = getSaju(y, mo, d, hour);
   var il = ILGAN_DATA[s.ilgan];
   var totalChar = s.elemCounts.reduce(function (a, b) { return a + b; }, 0);
   var maxC = Math.max.apply(null, s.elemCounts);
-  var hourText = (hour === null) ? '시간 모름' : pad2(hour) + '시';
+  var hourText = whWrapHourText(hour);
 
   var elemsHTML = ELEMS.map(function (name, i) {
     var c = s.elemCounts[i];
@@ -4722,13 +5017,12 @@ function renderSaju() {
 /* ───────── 덮어쓰기: 궁합 탭 렌더 ───────── */
 function renderMatch() {
   var meEl = document.getElementById('me-date'), youEl = document.getElementById('you-date');
-  var meH = document.getElementById('me-hour'), youH = document.getElementById('you-hour');
   var out = document.getElementById('match-result');
   if (!meEl || !youEl || !out) return;
   var pa = meEl.value.split('-').map(Number), pb = youEl.value.split('-').map(Number);
   if (pa.length !== 3 || pb.length !== 3 || pa.some(isNaN) || pb.some(isNaN)) { out.innerHTML = ''; return; }
-  var a = getSaju(pa[0], pa[1], pa[2], meH.value === '' ? null : Number(meH.value));
-  var b = getSaju(pb[0], pb[1], pb[2], youH.value === '' ? null : Number(youH.value));
+  var a = getSaju(pa[0], pa[1], pa[2], whReadHour('me-time', 'me-time-unknown'));
+  var b = getSaju(pb[0], pb[1], pb[2], whReadHour('you-time', 'you-time-unknown'));
   var m = analyzeMatch(a, b);
   var sc = m.scores;
 
@@ -4834,10 +5128,10 @@ function whBuildReport(kind) {
   if (kind === 'saju') {
     var s;
     if (demo) {
-      var dEl = document.getElementById('saju-date'), hEl = document.getElementById('saju-hour');
+      var dEl = document.getElementById('saju-date');
       var parts = (dEl && dEl.value) ? dEl.value.split('-').map(Number) : [1999, 6, 6];
       if (parts.length !== 3 || parts.some(isNaN)) parts = [1999, 6, 6];
-      s = getSaju(parts[0], parts[1], parts[2], (hEl && hEl.value !== '') ? Number(hEl.value) : null);
+      s = getSaju(parts[0], parts[1], parts[2], whReadHour('saju-time', 'saju-time-unknown'));
     } else {
       s = whSampleSaju();
     }
@@ -4847,12 +5141,11 @@ function whBuildReport(kind) {
     var a, b;
     if (demo) {
       var meD = document.getElementById('me-date'), youD = document.getElementById('you-date');
-      var meH = document.getElementById('me-hour'), youH = document.getElementById('you-hour');
       var pa = meD.value.split('-').map(Number), pb = youD.value.split('-').map(Number);
       if (pa.length !== 3 || pa.some(isNaN)) pa = [1998, 5, 15];
       if (pb.length !== 3 || pb.some(isNaN)) pb = [1996, 11, 8];
-      a = getSaju(pa[0], pa[1], pa[2], (meH && meH.value !== '') ? Number(meH.value) : null);
-      b = getSaju(pb[0], pb[1], pb[2], (youH && youH.value !== '') ? Number(youH.value) : null);
+      a = getSaju(pa[0], pa[1], pa[2], whReadHour('me-time', 'me-time-unknown'));
+      b = getSaju(pb[0], pb[1], pb[2], whReadHour('you-time', 'you-time-unknown'));
     } else {
       a = getSaju(1998, 5, 15, null);
       b = getSaju(1996, 11, 8, null);
@@ -4917,6 +5210,15 @@ function closeReportModal() {
 
 function initReportModal() {
   if (typeof document === 'undefined') return;
+  whSyncTimeToggles();
+  [['saju-time', 'saju-time-unknown'], ['me-time', 'me-time-unknown'], ['you-time', 'you-time-unknown']].forEach(function (p) {
+    var inp = document.getElementById(p[0]), chk = document.getElementById(p[1]);
+    if (!chk) return;
+    chk.addEventListener('change', function () {
+      whSyncTimeToggles();
+      if (inp && !inp.disabled) { try { inp.focus(); } catch (e0) {} }
+    });
+  });
   if (whIsDemo()) {
     var wrap = document.querySelector('.wrap');
     if (wrap && !document.getElementById('wh-demo-banner')) {
