@@ -4880,7 +4880,7 @@ function sajuLockedCardHTML(s) {
     '</div>' +
     '<p class="cta-note">' + (whIsDemo()
       ? '검수 데모 모드 — 지금 입력한 생년월일 그대로 전체 리포트(8섹션 약 ' + lk.chars.toLocaleString() + '자)가 열려요.'
-      : '결제하면 위 8섹션 전체(약 ' + lk.chars.toLocaleString() + '자)를 이 화면에서 열람해요. 예시는 1999-06-06 샘플 기준이에요.') + '</p>' +
+      : '결제하면 위 8섹션 전체(약 ' + lk.chars.toLocaleString() + '자)를 이 화면에서 열람해요. 예시는 1998-05-15 샘플 기준이에요.') + '</p>' +
   '</section>';
 }
 
@@ -5120,7 +5120,7 @@ function showKakaoResult(text, sourceName) {
 
 /* ───────── 풀리포트 모달 ───────── */
 function whSampleSaju() {
-  return getSaju(1999, 6, 6, null);
+  return getSaju(1998, 5, 15, null);
 }
 
 function whBuildReport(kind) {
@@ -5129,8 +5129,8 @@ function whBuildReport(kind) {
     var s;
     if (demo) {
       var dEl = document.getElementById('saju-date');
-      var parts = (dEl && dEl.value) ? dEl.value.split('-').map(Number) : [1999, 6, 6];
-      if (parts.length !== 3 || parts.some(isNaN)) parts = [1999, 6, 6];
+      var parts = (dEl && dEl.value) ? dEl.value.split('-').map(Number) : [1998, 5, 15];
+      if (parts.length !== 3 || parts.some(isNaN)) parts = [1998, 5, 15];
       s = getSaju(parts[0], parts[1], parts[2], whReadHour('saju-time', 'saju-time-unknown'));
     } else {
       s = whSampleSaju();
