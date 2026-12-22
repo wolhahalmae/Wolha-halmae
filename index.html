@@ -532,6 +532,13 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.82) sep
   margin-top: 4px; padding: 14px 10px 4px; border-top: 1px solid var(--line-soft);
   font-size: 12.5px; line-height: 1.6; color: var(--dim); text-align: center; word-break: keep-all;
 }
+.biz-info {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-soft);
+  display: flex; flex-direction: column; gap: 3px;
+  font-size: 12px; line-height: 1.55; color: var(--dim);
+}
+.biz-info p { margin: 0; }
+.biz-info .biz-note { color: var(--muted); font-weight: 700; }
 
 /* ── 결제 방법 선택 모달 ── */
 body.pay-open { overflow: hidden; }
@@ -583,6 +590,12 @@ body.pay-open { overflow: hidden; }
 }
 .pay-desc {
   margin-top: 5px; font-size: 13.5px; line-height: 1.55; color: var(--muted); word-break: keep-all;
+}
+.pay-safe {
+  margin: 0 0 12px; padding: 10px 12px; border-radius: 12px;
+  background: rgba(226, 190, 118, 0.12); border: 1px solid rgba(226, 190, 118, 0.34);
+  font-size: 12.5px; font-weight: 700; line-height: 1.55; color: var(--gold-soft);
+  text-align: center; word-break: keep-all;
 }
 .pay-close {
   flex: 0 0 44px; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
@@ -773,7 +786,12 @@ body.pay-open { overflow: hidden; }
   </section>
 
   <footer class="disclaimer">
-    재미와 자기점검을 위한 참고용이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.
+    <p>재미와 자기점검을 위한 참고용이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.</p>
+    <div class="biz-info">
+      <p>상호: 월하 · 대표: 심예원 · 사업자등록번호: 465-02-03998</p>
+      <p>업종: 점술 및 유사 서비스업 (간이과세자) · 소재지: 강원특별자치도 속초시</p>
+      <p class="biz-note">※ 본 서비스는 재미·참고용 디지털 콘텐츠입니다.</p>
+    </div>
   </footer>
 </main>
 
@@ -788,6 +806,7 @@ body.pay-open { overflow: hidden; }
       </div>
       <button type="button" class="pay-close" id="pay-close" data-pay-close aria-label="결제 선택 팝업 닫기">✕</button>
     </div>
+    <p class="pay-safe">결제창의 휴대폰 번호는 영수증 문자 발송용이며, 광고·스팸 연락은 절대 없습니다.</p>
     <div class="pay-list">
       <a class="pay-option is-featured" href="https://www.payapp.kr/L/z4qwPD" target="_blank" rel="noopener">
         <span class="pay-option-body">
