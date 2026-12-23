@@ -648,6 +648,55 @@ body.pay-open { overflow: hidden; }
   font-size: 12.5px; line-height: 1.55; color: #d6ecd9; text-align: center; word-break: keep-all;
 }
 .pay-disclaimer { font-size: 12px; line-height: 1.55; color: var(--dim); text-align: center; word-break: keep-all; }
+button.pay-option { width: 100%; font: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; }
+#pay-modal .pay-list[hidden], #pay-modal .pay-foot[hidden] { display: none !important; }
+
+/* ── 자동 잠금해제: 휴대폰 번호 스텝 · 결제 확인 안내 ── */
+.pay-step { display: flex; flex-direction: column; gap: 10px; }
+.pay-step[hidden] { display: none !important; }
+.pay-step-card {
+  padding: 14px; border-radius: 16px;
+  border: 1px solid rgba(226, 190, 118, 0.5);
+  background: linear-gradient(180deg, rgba(34, 39, 76, 0.96), rgba(20, 24, 48, 0.96));
+}
+.pay-step-product {
+  font-family: 'Hahmlet', 'Pretendard', serif; font-size: 16px; font-weight: 800;
+  line-height: 1.4; color: #fff1d6; word-break: keep-all;
+}
+.pay-step-price { color: var(--gold); font-weight: 800; white-space: nowrap; }
+.pay-step-label { display: block; margin-top: 12px; font-size: 13px; font-weight: 800; color: var(--gold-soft); line-height: 1.45; }
+.pay-step-label small { font-weight: 600; color: var(--muted); }
+.pay-phone-input {
+  margin-top: 7px; width: 100%; height: 50px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid rgba(226, 190, 118, 0.5); background: rgba(11, 14, 30, 0.72);
+  color: #fff1d6; font-size: 18px; font-weight: 800; letter-spacing: 0.03em;
+}
+.pay-phone-input::placeholder { color: rgba(201, 207, 230, 0.45); font-weight: 600; }
+.pay-phone-input:focus { outline: 2px solid rgba(226, 190, 118, 0.85); outline-offset: 1px; }
+.pay-step-note { font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.pay-step-err { min-height: 16px; font-size: 12.5px; font-weight: 700; line-height: 1.45; color: #ffb4b4; word-break: keep-all; }
+.pay-step-err:empty { display: none; }
+.pay-step-btns { display: flex; gap: 8px; }
+.pay-step-btn {
+  flex: 1; min-height: 50px; padding: 8px 10px; border-radius: 12px;
+  border: 1px solid rgba(226, 190, 118, 0.5); background: rgba(226, 190, 118, 0.14);
+  color: var(--gold-soft); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  transition: transform 0.1s, filter 0.15s;
+}
+.pay-step-btn:active { transform: scale(0.985); }
+.pay-step-btn.is-primary { background: linear-gradient(180deg, #f0d493, #d2a650); color: #24190a; border-color: #f0d493; }
+.pay-step-btn[disabled] { opacity: 0.55; cursor: default; }
+.wh-notice {
+  margin: 10px 0 0; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid rgba(226, 190, 118, 0.45); background: rgba(226, 190, 118, 0.12);
+  color: #fff1d6; font-size: 13px; font-weight: 700; line-height: 1.55; text-align: center; word-break: keep-all;
+}
+.wh-notice-btn {
+  margin-left: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(226, 190, 118, 0.6);
+  background: rgba(11, 14, 30, 0.5); color: var(--gold-soft); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.demo-link.is-paid { border-style: solid; border-color: rgba(143, 214, 164, 0.65); background: rgba(143, 214, 164, 0.12); color: #b9ecc6; }
+.rpt-mode.is-paid { background: rgba(143, 214, 164, 0.14); border-color: rgba(143, 214, 164, 0.45); color: #b9ecc6; }
 
 @media (min-width: 740px) {
   .wrap { padding-left: 22px; padding-right: 22px; }
@@ -1147,35 +1196,51 @@ input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.82) sep
     <div class="pay-head">
       <div>
         <h2 class="pay-title" id="pay-title">복채 메뉴 · 확정 가격표</h2>
-        <p class="pay-desc" id="pay-desc">세 가지 메뉴 모두 지금 바로 결제할 수 있어요. 버튼을 누르면 안전결제 페이지로 넘어가요.</p>
+        <p class="pay-desc" id="pay-desc">세 가지 메뉴 모두 지금 바로 결제할 수 있어요. 메뉴를 고르고 휴대폰 번호를 넣으면 안전결제 페이지로 넘어가요.</p>
       </div>
       <button type="button" class="pay-close" id="pay-close" data-pay-close aria-label="결제 선택 팝업 닫기">✕</button>
     </div>
     <p class="pay-safe">결제창의 휴대폰 번호는 영수증 문자 발송용이며, 광고·스팸 연락은 절대 없습니다.</p>
     <p style="margin:-4px 0 10px;font-size:11.5px;line-height:1.45;color:rgba(245,237,224,.72);text-align:center;">※ 디지털 콘텐츠 특성상 열람 시작 후 단순 변심 환불은 어렵습니다. (오류·중복 결제는 100% 환불)</p>
     <div class="pay-list">
-      <a class="pay-option is-featured" href="https://www.payapp.kr/L/z4qxiA" target="_blank" rel="noopener">
+      <button type="button" class="pay-option is-featured" data-pay-product="saju">
         <span class="pay-option-body">
           <span class="pay-option-title">🔮 내 사주 정밀 분석 — <span class="pay-price">1,990원</span> <span class="pay-status">(바로 결제)</span></span>
           <span class="pay-option-sub">성향 팩폭 · 연애·재물·적성 · 개운법 · 잘 맞는/조심할 띠 · 2026/2028 흐름 (8섹션 초상세)</span>
         </span>
         <span class="pay-go" aria-hidden="true">›</span>
-      </a>
-      <a class="pay-option is-bundle" href="https://www.payapp.kr/L/z4qxb4" target="_blank" rel="noopener">
+      </button>
+      <button type="button" class="pay-option is-bundle" data-pay-product="match">
         <span class="pay-option-body">
           <span class="pay-option-title">💞 별자리 + 사주 통합 궁합 — <span class="pay-price">4,990원</span> <span class="pay-status">(바로 결제)</span></span>
           <span class="pay-save-badge">★ 별자리·사주·하우스 전부 포함!</span>
           <span class="pay-option-sub">상승궁(ASC) + 1·2·4·5·7·8하우스 + 속궁합 · 밀당/권태기 · 결혼 안정성 + 일간·일지·띠·오행 보완 + 잘 맞는 포인트 3 · 지뢰 3 · 싸움 방지 규칙 3 전부 통합 초상세!</span>
         </span>
         <span class="pay-go" aria-hidden="true">›</span>
-      </a>
-      <a class="pay-option" href="https://www.payapp.kr/L/z4qwPD" target="_blank" rel="noopener">
+      </button>
+      <button type="button" class="pay-option" data-pay-product="kakao">
         <span class="pay-option-body">
           <span class="pay-option-title">💬 카톡 심리 분석 — <span class="pay-price">3,990원</span> <span class="pay-status">(바로 결제)</span></span>
           <span class="pay-option-sub">대화 .txt만 올리면 답장 텀·주도권·속마음까지 읽어 주는 리포트</span>
         </span>
         <span class="pay-go" aria-hidden="true">›</span>
-      </a>
+      </button>
+    </div>
+
+    <!-- 휴대폰 번호 입력 스텝 (결제 요청 → 페이앱 이동) -->
+    <div class="pay-step" id="pay-step" hidden>
+      <div class="pay-step-card">
+        <p class="pay-step-product"><span id="pay-step-name"></span> — <span class="pay-step-price" id="pay-step-price"></span></p>
+        <label class="pay-step-label" for="pay-phone">📱 휴대폰 번호 <small>(영수증 발송 · 결제 확인용, 광고 연락 없음)</small></label>
+        <input class="pay-phone-input" id="pay-phone" name="pay-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
+        <p class="pay-step-note">입력한 번호는 영수증 발송·결제 확인에만 쓰여요. 광고·스팸 연락은 절대 없어요.</p>
+      </div>
+      <p class="pay-step-err" id="pay-step-err" role="alert"></p>
+      <div class="pay-step-btns">
+        <button type="button" class="pay-step-btn" id="pay-step-back">← 다른 메뉴</button>
+        <button type="button" class="pay-step-btn is-primary" id="pay-step-go">결제 진행 →</button>
+      </div>
+      <p class="pay-step-note" style="text-align:center">결제가 끝나면 이 화면으로 자동으로 돌아와 리포트가 바로 열려요.</p>
     </div>
     <div class="pay-foot">
       <p class="pay-notice">무료로 계속 보는 분석 — 내 사주 정밀 미리보기 · 별자리×사주 궁합 미리보기 · 카톡 샘플</p>
@@ -1192,6 +1257,11 @@ input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.82) sep
 
 <script>
 'use strict';
+
+/* ── 자동 잠금해제 백엔드 (Cloudflare Worker) ── */
+var WH_WORKER = 'https://wolha-unlock-backend.wolha-unlock.workers.dev';
+var WH_PAID_KEY = 'wh-paid-v1';
+var WH_KAKAO_LOCAL_KEY = 'wh-kakao-chat-v1';
 
 /* =====================================================================
    1. 사주 상수 · 천간/지지 · 오행
@@ -2595,7 +2665,9 @@ function readFileText(file) {
 /* ── 결제 방법 선택 모달 ── */
 let payLastFocus = null;
 function payFocusables(root) {
-  return Array.prototype.slice.call(root.querySelectorAll('a[href], button:not([disabled])'));
+  return Array.prototype.slice.call(root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')).filter(function (el) {
+    return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+  });
 }
 function openPayModal(trigger) {
   const modal = document.getElementById('pay-modal');
@@ -2605,6 +2677,7 @@ function openPayModal(trigger) {
   document.body.classList.add('pay-open');
   const sheet = document.getElementById('pay-sheet');
   if (sheet) sheet.scrollTop = 0;
+  whShowPayList();
   const closeBtn = document.getElementById('pay-close');
   if (closeBtn) closeBtn.focus();
 }
@@ -2615,6 +2688,112 @@ function closePayModal() {
   document.body.classList.remove('pay-open');
   if (payLastFocus && typeof payLastFocus.focus === 'function') payLastFocus.focus();
   payLastFocus = null;
+}
+
+/* ── 결제 흐름 (메뉴 선택 → 휴대폰 번호 1줄 → /api/create-payment → payurl) ── */
+var WH_PAY_META = {
+  saju: { name: '🔮 내 사주 정밀 분석', price: '1,990원' },
+  match: { name: '💞 별자리 + 사주 통합 궁합', price: '4,990원' },
+  kakao: { name: '💬 카톡 심리 분석', price: '3,990원' }
+};
+var whPayChosen = null;
+
+function whShowPayList() {
+  var step = document.getElementById('pay-step');
+  var list = document.querySelector('#pay-modal .pay-list');
+  var foot = document.querySelector('#pay-modal .pay-foot');
+  var err = document.getElementById('pay-step-err');
+  var go = document.getElementById('pay-step-go');
+  whPayChosen = null;
+  if (step) step.hidden = true;
+  if (list) list.hidden = false;
+  if (foot) foot.hidden = false;
+  if (err) err.textContent = '';
+  if (go) { go.disabled = false; go.textContent = '결제 진행 →'; }
+}
+
+function whShowPayStep(product) {
+  if (!WH_PAY_META[product]) return;
+  whPayChosen = product;
+  var step = document.getElementById('pay-step');
+  var list = document.querySelector('#pay-modal .pay-list');
+  var foot = document.querySelector('#pay-modal .pay-foot');
+  var nameEl = document.getElementById('pay-step-name');
+  var priceEl = document.getElementById('pay-step-price');
+  var err = document.getElementById('pay-step-err');
+  var go = document.getElementById('pay-step-go');
+  var phone = document.getElementById('pay-phone');
+  if (nameEl) nameEl.textContent = WH_PAY_META[product].name;
+  if (priceEl) priceEl.textContent = WH_PAY_META[product].price;
+  if (err) err.textContent = '';
+  if (go) { go.disabled = false; go.textContent = '결제 진행 →'; }
+  if (list) list.hidden = true;
+  if (foot) foot.hidden = true;
+  if (step) step.hidden = false;
+  var sheet = document.getElementById('pay-sheet');
+  if (sheet) sheet.scrollTop = 0;
+  if (phone) { try { phone.focus(); } catch (e) {} }
+}
+
+function whDigits(s) { return String(s || '').replace(/\D/g, ''); }
+function whValidPhone(raw) {
+  var d = whDigits(raw);
+  if (d.indexOf('82') === 0) d = '0' + d.slice(2);
+  return /^01[016789]\d{7,8}$/.test(d);
+}
+
+/* 현재 탭의 입력값 중 짧은 값(생년월일·시간)만 서버로 보낸다. 카톡 원문은 서버로 절대 보내지 않는다. */
+function whCollectInputs(product) {
+  var o = {};
+  function addDate(k, id) {
+    var el = document.getElementById(id);
+    if (el && /^\d{4}-\d{2}-\d{2}$/.test(el.value || '')) o[k] = el.value;
+  }
+  function addTime(k, timeId, chkId) {
+    var h = whReadHour(timeId, chkId);
+    if (h !== null) o[k] = whFmtTime(h);
+  }
+  if (product === 'saju') {
+    addDate('birthDate', 'saju-date');
+    addTime('birthTime', 'saju-time', 'saju-time-unknown');
+  } else if (product === 'match') {
+    addDate('meDate', 'me-date');
+    addTime('meTime', 'me-time', 'me-time-unknown');
+    addDate('youDate', 'you-date');
+    addTime('youTime', 'you-time', 'you-time-unknown');
+  }
+  return o;
+}
+
+function whStartPayment() {
+  var product = whPayChosen;
+  if (!product) return;
+  var errEl = document.getElementById('pay-step-err');
+  var go = document.getElementById('pay-step-go');
+  var phoneIn = document.getElementById('pay-phone');
+  var phone = whDigits(phoneIn ? phoneIn.value : '');
+  if (!whValidPhone(phone)) {
+    if (errEl) errEl.textContent = '휴대폰 번호(010… 11자리)를 정확히 입력해 주세요.';
+    if (phoneIn) { try { phoneIn.focus(); } catch (e) {} }
+    return;
+  }
+  if (errEl) errEl.textContent = '';
+  if (go) { go.disabled = true; go.textContent = '결제창 준비 중…'; }
+  var payload = { product: product, recvphone: phone, inputs: whCollectInputs(product) };
+  fetch(WH_WORKER + '/api/create-payment', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function (r) {
+    return r.json().catch(function () { return {}; });
+  }).then(function (d) {
+    if (d && d.ok && d.payurl) { window.location.href = d.payurl; return; }
+    var msg = (d && d.message) ? d.message : '결제 요청을 준비하지 못했어요.';
+    throw new Error(msg);
+  }).catch(function (e) {
+    if (go) { go.disabled = false; go.textContent = '결제 진행 →'; }
+    if (errEl) errEl.textContent = (e && e.message ? e.message : '네트워크 오류') + ' 잠시 후 다시 시도해 주세요.';
+  });
 }
 
 function init() {
@@ -2715,6 +2894,8 @@ function init() {
       input.value = '';
       resultEl.hidden = true; resultEl.innerHTML = '';
       errEl.hidden = true; fileEl.hidden = true;
+      WH_STATE.lastKakao = null;
+      whClearKakaoLocal();
       const dz = document.querySelector('.dropzone');
       if (dz && dz.scrollIntoView) dz.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -2746,7 +2927,24 @@ function init() {
         }
       }
     });
+    document.addEventListener('click', function (e) {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const prod = t.closest('[data-pay-product]');
+      if (prod && payModal.contains(prod)) { e.preventDefault(); whShowPayStep(prod.getAttribute('data-pay-product')); return; }
+      if (t.closest('#pay-step-back')) { e.preventDefault(); whShowPayList(); return; }
+      if (t.closest('#pay-step-go')) { e.preventDefault(); whStartPayment(); return; }
+    });
+    const payPhoneEl = document.getElementById('pay-phone');
+    if (payPhoneEl) {
+      payPhoneEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); whStartPayment(); }
+      });
+    }
   }
+
+  /* 결제 후 복귀(?order_id=wh_…) 확인 + 저장된 결제 입력값 복원 */
+  whInitPaidState();
 }
 
 function showKakaoResult(text, sourceName) {
@@ -4521,7 +4719,7 @@ var WH_REPORT = (function () {
 /* =====================================================================
    WH REPORT UI — 잠금 카드 · 풀리포트 모달 · 5종 렌더러 · 무료/유료 경계
    ===================================================================== */
-var WH_STATE = { lastKakao: null, lastFocus: null };
+var WH_STATE = { lastKakao: null, lastFocus: null, paidView: false };
 
 function whIsDemo() {
   if (typeof location === 'undefined') return false;
@@ -4529,8 +4727,183 @@ function whIsDemo() {
   return /[?&]demo=unlocked(&|$)/.test(q) || /[?&]unlocked=1(&|$)/.test(q);
 }
 
+/* ── 결제 완료 열람 권한 (서버 검증 후에만 localStorage에 저장) ── */
+function whPaidStore() {
+  try {
+    var raw = localStorage.getItem(WH_PAID_KEY);
+    var o = raw ? JSON.parse(raw) : {};
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  } catch (e) { return {}; }
+}
+function whSavePaid(rec) {
+  if (!rec || !rec.product) return;
+  try {
+    var s = whPaidStore();
+    s[rec.product] = rec;
+    localStorage.setItem(WH_PAID_KEY, JSON.stringify(s));
+  } catch (e) {}
+}
+function whPaidFor(kind) {
+  var k = (kind === 'zodiac' || kind === 'saju_match') ? 'match' : kind;
+  var s = whPaidStore();
+  return s[k] || null;
+}
+function whHasPaidFor(kind) { return !!whPaidFor(kind); }
+function whIsUnlocked(kind) { return whIsDemo() || whHasPaidFor(kind); }
+
+function whLoadKakaoLocal() {
+  try {
+    var raw = localStorage.getItem(WH_KAKAO_LOCAL_KEY);
+    var o = raw ? JSON.parse(raw) : null;
+    return (o && typeof o.text === 'string' && o.text) ? o : null;
+  } catch (e) { return null; }
+}
+function whSaveKakaoLocal(text, name) {
+  if (typeof text !== 'string' || !text) return;
+  try {
+    localStorage.setItem(WH_KAKAO_LOCAL_KEY, JSON.stringify({ name: name || 'KakaoTalk.txt', text: text }));
+  } catch (e) {}
+}
+function whClearKakaoLocal() {
+  try { localStorage.removeItem(WH_KAKAO_LOCAL_KEY); } catch (e) {}
+}
+
+function whRestoreInputs(product, inputs) {
+  inputs = inputs || {};
+  function setDate(id, v) {
+    var el = document.getElementById(id);
+    if (el && /^\d{4}-\d{2}-\d{2}$/.test(v || '')) el.value = v;
+  }
+  function setTime(timeId, chkId, v) {
+    var s = document.getElementById(timeId), c = document.getElementById(chkId);
+    if (!c) return;
+    if (v && /^\d{1,2}:\d{2}$/.test(v)) {
+      c.checked = false;
+      if (s) s.value = (v.length === 4 ? '0' + v : v);
+    } else {
+      c.checked = true;
+      if (s) s.value = '12:00';
+    }
+  }
+  if (product === 'saju') {
+    setDate('saju-date', inputs.birthDate);
+    setTime('saju-time', 'saju-time-unknown', inputs.birthTime);
+  } else if (product === 'match') {
+    setDate('me-date', inputs.meDate);
+    setTime('me-time', 'me-time-unknown', inputs.meTime);
+    setDate('you-date', inputs.youDate);
+    setTime('you-time', 'you-time-unknown', inputs.youTime);
+  }
+  if (typeof whSyncTimeToggles === 'function') whSyncTimeToggles();
+}
+
+function whShowNotice(html) {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap) return null;
+  var el = document.getElementById('wh-pay-notice');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'wh-pay-notice';
+    el.className = 'wh-notice';
+    el.setAttribute('role', 'status');
+    wrap.insertBefore(el, wrap.children[1] || null);
+  }
+  el.innerHTML = html;
+  return el;
+}
+function whRemoveNotice() {
+  var el = document.getElementById('wh-pay-notice');
+  if (el && el.parentNode) el.parentNode.removeChild(el);
+}
+
+function whCheckOrderOnce(orderId) {
+  return fetch(WH_WORKER + '/api/check-order?order_id=' + encodeURIComponent(orderId), { method: 'GET' })
+    .then(function (r) { return r.json().catch(function () { return {}; }); });
+}
+/* 결제 직후 feedbackurl 지연 대비: 0초 → 3초 → 3초 → 4초 (최대 약 10초) */
+function whAwaitPaid(orderId, delays) {
+  return new Promise(function (resolve) {
+    var i = 0;
+    function next() {
+      whCheckOrderOnce(orderId).then(function (d) {
+        if (d && (d.paid === true || d.status === 'CANCELED' || d.status === 'CANCELED_REQ' || d.status === 'NOT_FOUND' || d.error)) { resolve(d); return; }
+        i++;
+        if (i >= delays.length) { resolve(d || null); return; }
+        setTimeout(next, delays[i]);
+      }).catch(function () {
+        i++;
+        if (i >= delays.length) { resolve(null); return; }
+        setTimeout(next, delays[i]);
+      });
+    }
+    next();
+  });
+}
+
+function whOpenPaidReport(product) {
+  if (product === 'kakao') {
+    var k = whLoadKakaoLocal();
+    if (k && k.text) { try { showKakaoResult(k.text, k.name || 'KakaoTalk.txt'); } catch (e) {} }
+    try { selectTab('kakao'); } catch (e) {}
+  } else if (product === 'match') {
+    try { renderMatch(); } catch (e) {}
+    try { selectTab('match'); } catch (e) {}
+  } else {
+    try { renderSaju(); } catch (e) {}
+    try { selectTab('saju'); } catch (e) {}
+  }
+  openReport(product === 'kakao' ? 'kakao' : product, null);
+}
+
+function whInitPaidState() {
+  /* 재방문·새로고침: 이미 결제한 상품의 입력값 복원 */
+  ['saju', 'match'].forEach(function (p) {
+    var rec = whPaidFor(p);
+    if (rec && rec.inputs) whRestoreInputs(p, rec.inputs);
+  });
+  try { renderSaju(); } catch (e) {}
+  try { renderMatch(); } catch (e) {}
+  if (whPaidFor('kakao')) {
+    var k = whLoadKakaoLocal();
+    if (k && k.text) { try { showKakaoResult(k.text, k.name || 'KakaoTalk.txt'); } catch (e) {} }
+  }
+  /* 페이앱 결제 후 복귀: ?paid=1&order_id=wh_… → 서버로 결제 확인 → 잠금 해제 */
+  var q = (typeof location !== 'undefined' && location.search) ? location.search : '';
+  var m = /[?&](?:order_id|paid_order|paid_order_id)=(wh_[0-9a-f]{32})/.exec(q);
+  if (!m) return;
+  var orderId = m[1];
+  whShowNotice('⏳ 결제를 확인하고 있어요… 잠시만 기다려 주세요.');
+  whAwaitPaid(orderId, [0, 3000, 3000, 4000]).then(function (d) {
+    if (d && d.paid === true) {
+      var product = (d.product === 'match' || d.product === 'kakao' || d.product === 'saju') ? d.product : 'saju';
+      whSavePaid({
+        order_id: orderId,
+        product: product,
+        amount: d.amount || null,
+        paid_at: d.paid_at || null,
+        inputs: d.inputs || {},
+        saved_at: Date.now()
+      });
+      whRestoreInputs(product, d.inputs || {});
+      whRemoveNotice();
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      whOpenPaidReport(product);
+      return;
+    }
+    var st = d && d.status;
+    var msg = (st === 'CANCELED' || st === 'CANCELED_REQ') ? '결제가 취소된 건이에요.'
+      : (st === 'NOT_FOUND') ? '결제 기록을 찾지 못했어요. 결제를 마쳤다면 잠시 후 새로고침해 주세요.'
+      : '결제 승인이 아직 확인되지 않았어요. 결제를 마쳤다면 몇 초 뒤 새로고침해 주세요.';
+    whShowNotice('⚠️ ' + msg + ' <button type="button" class="wh-notice-btn" id="wh-retry-check">다시 확인</button>');
+    var rb = document.getElementById('wh-retry-check');
+    if (rb) rb.addEventListener('click', function () { try { location.reload(); } catch (e) {} });
+  });
+}
+
 function whModeChip() {
-  return whIsDemo() ? '<span class="rpt-mode is-demo">검수 데모 · 현재 입력값</span>' : '<span class="rpt-mode">예시 데이터</span>';
+  if (whIsDemo()) return '<span class="rpt-mode is-demo">검수 데모 · 현재 입력값</span>';
+  if (WH_STATE.paidView) return '<span class="rpt-mode is-paid">✓ 결제 완료 · 내 입력값</span>';
+  return '<span class="rpt-mode">예시 데이터</span>';
 }
 
 function rptAvatar() {
@@ -4895,6 +5268,9 @@ function kakaoFullHTML(rp) {
 var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"></rect><path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path></svg>';
 
 function whDemoLink(kind, labelSample, labelDemo) {
+  if (whHasPaidFor(kind) && !whIsDemo()) {
+    return '<button type="button" class="demo-link is-paid" data-open-report="' + kind + '">🔓 결제 완료 — 풀리포트 다시 열기 · 내 입력값</button>';
+  }
   return '<button type="button" class="demo-link" data-open-report="' + kind + '">' +
     (whIsDemo() ? ('🔓 ' + labelDemo + ' (검수 데모)') : ('🔒 ' + labelSample + ' (예시)')) + '</button>';
 }
@@ -4947,7 +5323,7 @@ function matchLockedCardHTML(a, b, m) {
     '<div class="locked-cta">' +
       '<button type="button" class="cta-btn" data-open-pay aria-haspopup="dialog" aria-controls="pay-modal">풀리포트 · 결제 방법 보기</button>' +
       '<div class="demo-links">' +
-        '<button type="button" class="demo-link" data-open-report="match">' + (whIsDemo() ? '🔓 별자리 + 사주 통합 궁합 (4,990원) 전체 미리보기 · 현재 입력값' : '🔒 별자리 + 사주 통합 궁합 (4,990원) 전체 미리보기 (예시)') + '</button>' +
+        '<button type="button" class="demo-link' + (whHasPaidFor('match') && !whIsDemo() ? ' is-paid' : '') + '" data-open-report="match">' + (whHasPaidFor('match') && !whIsDemo() ? '🔓 결제 완료 — 별자리 + 사주 통합 궁합 (4,990원) 풀리포트 다시 열기 · 내 입력값' : (whIsDemo() ? '🔓 별자리 + 사주 통합 궁합 (4,990원) 전체 미리보기 · 현재 입력값' : '🔒 별자리 + 사주 통합 궁합 (4,990원) 전체 미리보기 (예시)')) + '</button>' +
       '</div>' +
     '</div>' +
     '<p class="cta-note">' + (whIsDemo() ? '검수 데모 모드 — 지금 입력한 두 사람의 생년월일·시간으로 각 리포트가 열려요.' : '결제 후 열리는 리포트의 전체 화면을 예시 데이터로 미리 볼 수 있어요.') + '</p>' +
@@ -5152,6 +5528,8 @@ function showKakaoResult(text, sourceName) {
     return;
   }
   if (errEl) errEl.hidden = true;
+  /* 카톡 원문은 서버로 보내지 않고 이 기기(localStorage)에만 보관 — 결제 후 복귀 시 복원용 */
+  if (sourceName !== '샘플 대화') whSaveKakaoLocal(text, sourceName || 'KakaoTalk.txt');
   out.innerHTML = buildKakaoHTML(res, sourceName, text);
   out.hidden = false;
 }
@@ -5163,9 +5541,12 @@ function whSampleSaju() {
 
 function whBuildReport(kind) {
   var demo = whIsDemo();
+  var paid = whHasPaidFor(kind);
+  var live = demo || paid;
+  WH_STATE.paidView = paid && !demo && (kind !== 'kakao' || !!(WH_STATE.lastKakao && WH_STATE.lastKakao.rp));
   if (kind === 'saju') {
     var s;
-    if (demo) {
+    if (live) {
       var dEl = document.getElementById('saju-date');
       var parts = (dEl && dEl.value) ? dEl.value.split('-').map(Number) : [1998, 5, 15];
       if (parts.length !== 3 || parts.some(isNaN)) parts = [1998, 5, 15];
@@ -5177,7 +5558,7 @@ function whBuildReport(kind) {
   }
   if (kind === 'match' || kind === 'zodiac' || kind === 'saju_match') {
     var a, b;
-    if (demo) {
+    if (live) {
       var meD = document.getElementById('me-date'), youD = document.getElementById('you-date');
       var pa = meD.value.split('-').map(Number), pb = youD.value.split('-').map(Number);
       if (pa.length !== 3 || pa.some(isNaN)) pa = [1998, 5, 15];
@@ -5212,7 +5593,7 @@ function whBuildReport(kind) {
     return { type: 'generic', rp: WH_REPORT.loveReport(f, bd, sit, now) };
   }
   if (kind === 'kakao') {
-    if (demo && WH_STATE.lastKakao && WH_STATE.lastKakao.rp) {
+    if (live && WH_STATE.lastKakao && WH_STATE.lastKakao.rp) {
       return { type: 'kakao', rp: WH_STATE.lastKakao.rp };
     }
     var r = analyzeKakao(KAKAO_SAMPLE);
