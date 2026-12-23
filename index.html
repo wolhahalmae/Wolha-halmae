@@ -1010,6 +1010,24 @@ button.pay-option { width: 100%; font: inherit; text-align: left; cursor: pointe
   #report-modal .rpt-ovl-why, #report-modal .rpt-ovl-note, #report-modal .rpt-ovl-cap { color: #444 !important; }
   #report-modal .rpt-tldr-k, #report-modal .rpt-ovl-tag { background: #f3ead6 !important; color: #6b4e12 !important; }
   #report-modal .rpt-ovl-card { border-color: #b8904e !important; }
+  #report-modal .rpt-score-banner, #report-modal .rpt-hmap, #report-modal .rpt-hmap-cell, #report-modal .rpt-details,
+  #report-modal .rpt-sipsin-card, #report-modal .rpt-ovl-praise {
+    background: #fff !important; border-color: #bbb !important; box-shadow: none !important;
+  }
+  #report-modal .rpt-hmap-cell.is-pin-ab { background: #fff4d6 !important; border-color: #b8904e !important; }
+  #report-modal .rpt-hmap-cell.is-pin-ba { background: #ffe3ec !important; border-color: #b8507a !important; }
+  #report-modal .rpt-hmap-cell.is-pin-ab.is-pin-ba { background: #fff0dc !important; }
+  #report-modal .rpt-hmap-h, #report-modal .rpt-hmap-nick, #report-modal .rpt-hmap-n, #report-modal .rpt-score-num,
+  #report-modal .rpt-score-of, #report-modal .rpt-score-praise, #report-modal .rpt-ovl-praise,
+  #report-modal .rpt-details > summary, #report-modal .rpt-sipsin-who, #report-modal .rpt-sipsin-pos,
+  #report-modal .rpt-sipsin-pos b, #report-modal .rpt-schip, #report-modal .rpt-schip small,
+  #report-modal .rpt-score-badge { color: #111 !important; }
+  #report-modal .rpt-score-k { color: #6b4e12 !important; }
+  #report-modal .rpt-score-track { background: #e6e6e6 !important; border: 1px solid #bbb; }
+  #report-modal .rpt-schip.is-on { background: #f3ead6 !important; color: #111 !important; }
+  #report-modal .rpt-schip.is-spouse { background: #fde6ee !important; color: #111 !important; }
+  #report-modal .rpt-score-banner, #report-modal .rpt-hmap, #report-modal .rpt-hmap-cell, #report-modal .rpt-details,
+  #report-modal .rpt-sipsin-card { break-inside: avoid; page-break-inside: avoid; }
   #report-modal .rpt-kicker, #report-modal .rpt-sub, #report-modal .rpt-cell-l, #report-modal .rpt-cell-s,
   #report-modal .rpt-note, #report-modal .rpt-legend, #report-modal .rpt-foot p, #report-modal .rpt-duo-row,
   #report-modal .rpt-fact span, #report-modal .rpt-fact small, #report-modal .rpt-part span { color: #444 !important; }
@@ -1172,6 +1190,82 @@ input.place-input:focus { outline: none; border-color: var(--gold); box-shadow: 
   .rpt-finale-cheer { font-size: 15px; }
 }
 
+/* ===== 대업그레이드: 성별 세그먼트 · 전체 궁합 점수 · 12칸 방 지도 핀 · 접기(details) · 칭찬 · 십신 ===== */
+.seg-radio.seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gender-note { font-size: 11.5px; color: var(--dim); line-height: 1.5; word-break: keep-all; }
+
+.rpt-score-banner {
+  border: 1px solid rgba(226, 190, 118, 0.65); border-radius: 18px;
+  background: linear-gradient(160deg, rgba(86, 24, 47, 0.85), rgba(24, 21, 44, 0.96));
+  padding: 15px 16px 14px; margin-bottom: 12px; text-align: center;
+}
+.rpt-score-k { font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: 0.03em; }
+.rpt-score-big { margin-top: 4px; display: flex; align-items: baseline; justify-content: center; gap: 5px; }
+.rpt-score-num { font-family: 'Hahmlet', 'Pretendard', serif; font-size: 46px; font-weight: 800; color: #ffe9b8; line-height: 1.05; }
+.rpt-score-of { font-size: 14px; font-weight: 800; color: var(--gold-soft); }
+.rpt-score-track { height: 13px; border-radius: 8px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin: 9px 2px 10px; }
+.rpt-score-track i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #e2be76, #f4dfb0, #ff9db8); }
+.rpt-score-meta { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
+.rpt-score-badge {
+  font-family: 'Hahmlet', 'Pretendard', serif; font-size: 15px; font-weight: 800; color: #1c1305;
+  background: linear-gradient(135deg, #f3d693, #d7ab60); border-radius: 999px; padding: 3px 12px;
+}
+.rpt-score-praise { font-size: 13px; font-weight: 800; color: #ffe9b8; line-height: 1.5; word-break: keep-all; }
+
+.rpt-hmap { border: 1px solid rgba(226, 190, 118, 0.5); border-radius: 16px; padding: 12px 12px 10px; margin: 4px 0 12px; background: rgba(11, 14, 30, 0.55); }
+.rpt-hmap-h { font-family: 'Hahmlet', 'Pretendard', serif; font-size: 14.5px; font-weight: 800; color: #fff4dd; line-height: 1.45; margin: 0 0 9px; word-break: keep-all; }
+.rpt-hmap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.rpt-hmap-cell {
+  position: relative; border: 1px solid rgba(226, 190, 118, 0.22); border-radius: 12px;
+  background: rgba(26, 30, 58, 0.9); padding: 9px 4px 8px; text-align: center; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.rpt-hmap-n { position: absolute; top: 4px; left: 6px; font-size: 9.5px; font-weight: 800; color: var(--gold-deep); }
+.rpt-hmap-ico { font-size: 19px; line-height: 1.15; }
+.rpt-hmap-nick { font-size: 11.5px; font-weight: 800; color: #e6e9f5; line-height: 1.3; word-break: keep-all; }
+.rpt-hmap-cell.is-pin-ab { border-color: #f0c66b; background: linear-gradient(180deg, rgba(226, 190, 118, 0.28), rgba(26, 30, 58, 0.92)); box-shadow: 0 0 0 1px rgba(240, 198, 107, 0.55), 0 4px 14px rgba(240, 198, 107, 0.2); }
+.rpt-hmap-cell.is-pin-ba { border-color: #ff8fb0; background: linear-gradient(180deg, rgba(255, 143, 176, 0.26), rgba(26, 30, 58, 0.92)); box-shadow: 0 0 0 1px rgba(255, 143, 176, 0.55), 0 4px 14px rgba(255, 143, 176, 0.18); }
+.rpt-hmap-cell.is-pin-ab.is-pin-ba { border-color: #ffb3c8; background: linear-gradient(135deg, rgba(226, 190, 118, 0.32), rgba(255, 143, 176, 0.32)); box-shadow: 0 0 0 1px rgba(255, 200, 140, 0.6); }
+.rpt-hmap-pins { display: flex; gap: 3px; margin-top: 3px; flex-wrap: wrap; justify-content: center; }
+.rpt-pin { font-size: 9.5px; font-weight: 800; border-radius: 999px; padding: 1px 5px; line-height: 1.5; white-space: nowrap; }
+.rpt-pin-ab { background: linear-gradient(135deg, #f3d693, #d7ab60); color: #241503; }
+.rpt-pin-ba { background: linear-gradient(135deg, #ff9db8, #e07094); color: #2a0713; }
+.rpt-hmap-leg { font-size: 11px; color: var(--dim); line-height: 1.5; margin: 8px 0 0; word-break: keep-all; }
+.rpt-hmap-leg .rpt-dot-ab { color: #f0c66b; font-weight: 800; }
+.rpt-hmap-leg .rpt-dot-ba { color: #ff8fb0; font-weight: 800; }
+
+.rpt-ovl-praise {
+  margin-top: 7px; padding: 7px 10px; border-radius: 10px;
+  background: rgba(226, 190, 118, 0.14); border: 1px solid rgba(226, 190, 118, 0.4);
+  font-size: 13.5px; font-weight: 800; color: #ffe9b8; line-height: 1.6; word-break: keep-all;
+}
+
+.rpt-details { margin: 12px 0 4px; border: 1px solid rgba(226, 190, 118, 0.35); border-radius: 14px; background: rgba(11, 14, 30, 0.45); overflow: hidden; }
+.rpt-details > summary { cursor: pointer; list-style: none; padding: 11px 13px; font-size: 13px; font-weight: 800; color: var(--gold-soft); line-height: 1.45; word-break: keep-all; }
+.rpt-details > summary::-webkit-details-marker { display: none; }
+.rpt-details[open] > summary { border-bottom: 1px solid rgba(226, 190, 118, 0.25); }
+.rpt-details-b { padding: 12px 13px 4px; }
+.rpt-details .rpt-subh:first-child { margin-top: 0; }
+
+.rpt-sipsin-wrap { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 8px 0 6px; }
+.rpt-sipsin-card { border: 1px solid var(--line-soft); border-radius: 12px; padding: 9px 10px; background: rgba(11, 14, 30, 0.45); }
+.rpt-sipsin-who { font-size: 12.5px; font-weight: 800; color: var(--gold-soft); margin-bottom: 5px; line-height: 1.45; word-break: keep-all; }
+.rpt-sipsin-pos { font-size: 11.5px; color: #e6e9f5; line-height: 1.7; word-break: keep-all; }
+.rpt-sipsin-pos b { color: #fff4dd; }
+.rpt-sipsin-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.rpt-schip { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(226, 190, 118, 0.25); background: rgba(226, 190, 118, 0.08); color: #aeb3c8; white-space: nowrap; }
+.rpt-schip.is-on { border-color: rgba(226, 190, 118, 0.65); background: rgba(226, 190, 118, 0.2); color: #fff4dd; }
+.rpt-schip.is-spouse { border-color: #ffb3c8; background: rgba(255, 143, 176, 0.22); color: #ffe1ea; }
+.rpt-schip small { font-size: 9.5px; opacity: 0.9; margin-left: 2px; }
+
+@media (max-width: 420px) {
+  .rpt-hmap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .rpt-hmap-cell { padding: 8px 3px 7px; }
+  .rpt-hmap-nick { font-size: 11px; }
+  .rpt-score-num { font-size: 38px; }
+  .rpt-details > summary { font-size: 12.5px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -1205,6 +1299,15 @@ input.place-input:focus { outline: none; border-color: var(--gold); box-shadow: 
           <input id="saju-date" name="saju-date" type="date" value="1998-05-15" min="1900-01-01" max="2100-12-31" required>
         </div>
         <div class="field field-full">
+          <label class="label-like" id="saju-gender-label">성별 <span class="hint">배우자 글자(남=재성 · 여=관성)와 십신 풀이에 반영</span></label>
+          <div class="seg-radio seg-3" role="radiogroup" aria-labelledby="saju-gender-label">
+            <label><input type="radio" name="saju-gender" value="" checked><span>선택 안 함</span></label>
+            <label><input type="radio" name="saju-gender" value="F"><span>여성</span></label>
+            <label><input type="radio" name="saju-gender" value="M"><span>남성</span></label>
+          </div>
+          <p class="gender-note">고르면 내 사주 풀리포트의 배우자 글자(남성=재성 정재·편재 / 여성=관성 정관·편관)와 십신 10종 해설이 성별에 맞게 바뀌어요.</p>
+        </div>
+        <div class="field field-full">
           <label for="saju-time">태어난 시간 <span class="hint">한국 표준시(KST) · HH:MM</span></label>
           <div class="time-row">
             <input id="saju-time" name="saju-time" type="time" step="60" value="12:00" disabled>
@@ -1228,6 +1331,14 @@ input.place-input:focus { outline: none; border-color: var(--gold); box-shadow: 
           <div class="field">
             <label for="me-date">생년월일 <span class="hint">양력</span></label>
             <input id="me-date" name="me-date" type="date" value="1998-05-15" min="1900-01-01" max="2100-12-31" required>
+          </div>
+          <div class="field gender-field">
+            <label class="label-like" id="me-gender-label">성별 <span class="hint">배우자 글자 풀이</span></label>
+            <div class="seg-radio seg-3" role="radiogroup" aria-labelledby="me-gender-label">
+              <label><input type="radio" name="me-gender" value="" checked><span>선택 안 함</span></label>
+              <label><input type="radio" name="me-gender" value="F"><span>여성</span></label>
+              <label><input type="radio" name="me-gender" value="M"><span>남성</span></label>
+            </div>
           </div>
           <div class="field">
             <label for="me-time">태어난 시간 <span class="hint">KST · HH:MM</span></label>
@@ -1292,6 +1403,14 @@ input.place-input:focus { outline: none; border-color: var(--gold); box-shadow: 
           <div class="field">
             <label for="you-date">생년월일 <span class="hint">양력</span></label>
             <input id="you-date" name="you-date" type="date" value="1996-11-08" min="1900-01-01" max="2100-12-31" required>
+          </div>
+          <div class="field gender-field">
+            <label class="label-like" id="you-gender-label">성별 <span class="hint">배우자 글자 풀이</span></label>
+            <div class="seg-radio seg-3" role="radiogroup" aria-labelledby="you-gender-label">
+              <label><input type="radio" name="you-gender" value="" checked><span>선택 안 함</span></label>
+              <label><input type="radio" name="you-gender" value="F"><span>여성</span></label>
+              <label><input type="radio" name="you-gender" value="M"><span>남성</span></label>
+            </div>
           </div>
           <div class="field">
             <label for="you-time">태어난 시간 <span class="hint">KST · HH:MM</span></label>
@@ -1436,7 +1555,7 @@ input.place-input:focus { outline: none; border-color: var(--gold); box-shadow: 
       <button type="button" class="pay-option is-featured" data-pay-product="saju">
         <span class="pay-option-body">
           <span class="pay-option-title">🔮 내 사주 정밀 분석 — <span class="pay-price">1,990원</span> <span class="pay-status">(바로 결제)</span></span>
-          <span class="pay-option-sub">성향 팩폭 · 연애·재물·적성 · 개운법 · 잘 맞는/조심할 띠 · 2026/2028 흐름 (8섹션 초상세)</span>
+          <span class="pay-option-sub">성향 팩폭 · 연애·재물·적성 · 개운법 · 잘 맞는/조심할 띠 · 2026/2028 흐름 · 십신 10종·배우자 글자 (9섹션 초상세)</span>
         </span>
         <span class="pay-go" aria-hidden="true">›</span>
       </button>
@@ -3180,6 +3299,23 @@ function whValidPhone(raw) {
   return /^01[016789]\d{7,8}$/.test(d);
 }
 
+/* 성별 세그먼트 — '' (선택 안 함) / 'F' (여성) / 'M' (남성) */
+function whReadGender(name) {
+  try {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    var v = el ? String(el.value || '').toUpperCase() : '';
+    return (v === 'F' || v === 'M') ? v : '';
+  } catch (e) { return ''; }
+}
+function whSetGender(name, v) {
+  var val = String(v || '').toUpperCase();
+  if (val !== 'F' && val !== 'M') val = '';
+  try {
+    var list = document.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < list.length; i++) list[i].checked = (String(list[i].value || '').toUpperCase() === val);
+  } catch (e) {}
+}
+
 /* 출생지 → Worker inputs용 짧은 문자열(≤48자): 국내는 코드(seoul 등), 직접 입력은 x|이름|위도|경도 */
 function whPlaceStoreValue(prefix) {
   var p = whResolvePlace(prefix);
@@ -3205,6 +3341,7 @@ function whCollectInputs(product) {
   if (product === 'saju') {
     addDate('birthDate', 'saju-date');
     addTime('birthTime', 'saju-time', 'saju-time-unknown');
+    o.gender = whReadGender('saju-gender'); /* '' / F / M (1자) */
   } else if (product === 'match') {
     addDate('meDate', 'me-date');
     addTime('meTime', 'me-time', 'me-time-unknown');
@@ -3213,6 +3350,8 @@ function whCollectInputs(product) {
     var mp = whPlaceStoreValue('me'), yp = whPlaceStoreValue('you');
     if (mp) o.mePlace = mp;
     if (yp) o.youPlace = yp;
+    o.meGender = whReadGender('me-gender'); /* '' / F / M (1자) */
+    o.youGender = whReadGender('you-gender');
   }
   return o;
 }
@@ -3816,6 +3955,57 @@ var WH_REPORT = (function () {
     return String(tpl).replace(/\{X\}/g, owner).replace(/\{ME\}/g, me).replace(/\{YOU\}/g, you);
   }
 
+  /* 잘 맞는 자리(1·4·5·7·8·10·11하우스) — 과하게 기분 좋은 찰진 칭찬 */
+  var PRAISE_OVERLAY = {
+    1: "첫눈부터 시선을 확 꽂는 자리 — '어, 이 사람 뭐지?' 한 방에 끝나는 강한 첫인상 부자야! 이 정도면 첫 장면은 이미 이긴 거나 다름없어!",
+    4: "쉽게 말하면 상대의 안방에 자리 잡은 안방마님 격이야! 꾸밀 필요 없이 제일 편하고, 벌써 같은 지붕 아래 사는 기분까지 드는 귀한 자리야!",
+    5: "연애 스위치를 콕 눌러 놓은 자리 — 만나기만 해도 설렘이 차오르고, 같이 놀면 시간 가는 줄 모르는 천생 연애 체질이야!",
+    7: "평생 짝꿍 의자에 이름표 붙여 놓은 격이야! 스치는 인연이 아니라 '같이 늙어 갈 사람'으로 자리 잡는 최고의 결혼 자리야!",
+    8: "다른 사람한텐 절대 안 열어 주는 비밀 금고 열쇠를 쥔 셈! 속마음까지 통하고 끌림도 진해서 둘만 아는 세계가 단단해지는 귀한 자리야!",
+    10: "무대 위 명찰 옆에 나란히 서 있는 자리 — 밖에 나가서 '이 사람 내 사람' 하고 자랑하고 싶어지는, 세상에 당당하게 소개할 최고의 자리야!",
+    11: "단짝 친구·미래 계획방에 이미 초대받은 자리 — 연인이면서 제일 편한 내 편, 밤새 수다 떨어도 안 질리는 환상의 베프형 인연이야!"
+  };
+
+  /* 12칸 방 지도 셀 — 번호 + 아이콘 + 초단순 별명 */
+  var HOUSE_MAP = [
+    { n: 1, ico: '🚪', nick: '첫인상' }, { n: 2, ico: '💰', nick: '지갑' }, { n: 3, ico: '💬', nick: '카톡' }, { n: 4, ico: '🛋️', nick: '안방' },
+    { n: 5, ico: '🎢', nick: '설렘' }, { n: 6, ico: '☕', nick: '일상' }, { n: 7, ico: '💍', nick: '짝꿍' }, { n: 8, ico: '🔐', nick: '금고' },
+    { n: 9, ico: '✈️', nick: '여행' }, { n: 10, ico: '🏆', nick: '무대' }, { n: 11, ico: '👯', nick: '단짝' }, { n: 12, ico: '🌙', nick: '꿈속' }
+  ];
+  function houseNick(n) {
+    for (var i = 0; i < HOUSE_MAP.length; i++) if (HOUSE_MAP[i].n === n) return HOUSE_MAP[i].ico + ' ' + HOUSE_MAP[i].nick;
+    return n + '번 방';
+  }
+  /* 12칸 방 지도 HTML — housePins = { ab: 내 태양이 들어간 상대 방, ba: 상대 태양이 들어간 내 방 } */
+  function rptHouseMapHTML(hp) {
+    if (!hp) return '';
+    var abN = Number(hp.ab), baN = Number(hp.ba);
+    var h = '<div class="rpt-hmap">';
+    h += '<p class="rpt-hmap-h">🏠 12칸 방 지도 — 내 태양은 상대의 ' + abN + '번 방, 상대 태양은 내 ' + baN + '번 방에 핀!</p>';
+    h += '<div class="rpt-hmap-grid" role="img" aria-label="12칸 방 지도 — 내 태양은 상대의 ' + abN + '하우스, 상대 태양은 내 ' + baN + '하우스에 핀">';
+    for (var i = 0; i < HOUSE_MAP.length; i++) {
+      var c = HOUSE_MAP[i];
+      var ab = c.n === abN, ba = c.n === baN;
+      h += '<div class="rpt-hmap-cell' + (ab ? ' is-pin-ab' : '') + (ba ? ' is-pin-ba' : '') + '">' +
+        '<span class="rpt-hmap-n">' + c.n + '</span>' +
+        '<span class="rpt-hmap-ico" aria-hidden="true">' + c.ico + '</span>' +
+        '<span class="rpt-hmap-nick">' + c.nick + '</span>' +
+        (ab || ba ? '<span class="rpt-hmap-pins">' + (ab ? '<span class="rpt-pin rpt-pin-ab">나●</span>' : '') + (ba ? '<span class="rpt-pin rpt-pin-ba">상대●</span>' : '') + '</span>' : '') +
+        '</div>';
+    }
+    h += '</div>';
+    h += '<p class="rpt-hmap-leg"><span class="rpt-dot-ab">●</span> 골드 핀(나●) = 내 태양이 들어간 상대의 방 · <span class="rpt-dot-ba">●</span> 핑크 핀(상대●) = 상대 태양이 들어간 내 방</p>';
+    h += '</div>';
+    return h;
+  }
+  function totalPraise(t) {
+    if (t >= 90) return '천생연분급! 할매가 이 정도 합은 오랜만에 본다 — 타고난 복을 두 손으로 받은 조합이야!';
+    if (t >= 80) return '잘 맞는 인연 확실! 서로의 빈 곳을 채워 주는 복 좀 받은 조합이야!';
+    if (t >= 70) return '기본기가 훌륭한 인연! 조금만 손보면 훤칠하게 빛날 조합이야!';
+    if (t >= 60) return '템포만 맞추면 판이 뒤집히는 조합 — 서로를 알수록 좋아지는 사이야!';
+    return '끌림과 배울 점이 함께 있는 조합 — 말로 맞춰 가는 만큼 깊어져!';
+  }
+
   /* 초보자용 용어 사전 — 리포트의 "📖 잠깐! 이 말은 무슨 뜻?" 박스에 쓰인다 */
   var TERMS = {
     ilgan: { t: '일간(日干)', d: '사주 여덟 글자에서 "나 자신"을 대표하는 한 글자(갑·을·병… 열 글자 중 하나). 성격의 주인공 이름표라고 생각하면 돼.' },
@@ -3857,7 +4047,19 @@ var WH_REPORT = (function () {
     sockunghap: { t: '속궁합', d: '눈이 마주치고 손이 닿을 때의 끌림·스킨십 온도야. 일지(배우자궁)와 별자리 원소를 합쳐 계산해.' },
     byungon: { t: '2026 병오년(丙午年)', d: '2026년은 붉은 말의 해 — 하늘도 불(병화), 땅도 불(오화)이라 불 기운이 두 배로 센 해야. 감정이 앞서기 쉬워 큰 결정은 하루 자고 해.' },
     musin: { t: '2028 무신년(戊申年)', d: '2028년은 황금 원숭이의 해 — 토 기운과 금 기운이 함께 오는, 결단과 성과가 몰리는 해야.' },
-    ju: { t: '연주 · 월주 · 일주 · 시주', d: '사주팔자의 네 기둥이야. 태어난 해(연주)·달(월주)·날(일주)·시각(시주)을 각각 두 글자씩 여덟 글자로 적은 거야.' }
+    ju: { t: '연주 · 월주 · 일주 · 시주', d: '사주팔자의 네 기둥이야. 태어난 해(연주)·달(월주)·날(일주)·시각(시주)을 각각 두 글자씩 여덟 글자로 적은 거야.' },
+    sipsin: { t: '십신(十神)', d: '내 일간을 기준으로 다른 글자들이 나와 어떤 관계인지 열 가지(비견·겁재·식신·상관·정재·편재·정관·편관·정인·편인)로 이름 붙인 것이야. 돈·재능·직장·보호자 같은 "내 삶의 역할 지도"라고 보면 돼.' },
+    s_bigyeon: { t: '비견(比肩)', d: '내 편·자존심 — 나와 같은 오행에 음양까지 같은 기운이야. 친구·동료처럼 나란히 서는 "또 하나의 나" 같은 힘이야.' },
+    s_geobjae: { t: '겁재(劫財)', d: '경쟁·승부욕 — 나와 같은 오행이지만 음양이 반대인 기운이야. 붙으면 승부욕이 타오르고, 내 것을 빼앗기기도 쉬운 기운이야.' },
+    s_siksin: { t: '식신(食神)', d: '꾸준한 재능·먹복 — 내가 낳아 밖으로 내보내는 기운이야. 음식·재능·표현을 꾸준히 키우는 복스러운 힘이야.' },
+    s_sanggwan: { t: '상관(傷官)', d: '말빨·아이디어·매력 — 밖으로 뿜어내는 표현력과 재치야. 눈에 띄는 매력이지만 말이 셀 수도 있어.' },
+    s_jeongjae: { t: '정재(正財)', d: '꼬박꼬박 모으는 안정형 돈 — 성실하게 벌어 알뜰히 모으는 현실감이야. 현실적인 배우자(아내) 기운이기도 해.' },
+    s_pyeonjae: { t: '편재(偏財)', d: '크게 돌리는 감각형 돈 — 통이 크고 인맥을 넓게 쓰는 재치와 활동력이야. 매력적인 배우자·큰 기회를 부르는 기운이야.' },
+    s_jeonggwan: { t: '정관(正官)', d: '반듯한 책임감 — 규칙과 예의를 지키는 믿음직한 힘. 직장·명예와 믿음직한 남편 기운이야.' },
+    s_pyeongwan: { t: '편관(偏官)', d: '카리스마·강한 추진력 — 밀고 나가는 끌림과 승부의 기운. 불같이 강렬한 인연·결단력이야.' },
+    s_jeongin: { t: '정인(正印)', d: '공부·엄마 같은 보호 — 나를 낳아 키워 주는 기운. 배움·자격증·윗사람의 사랑과 엄마 같은 보호야.' },
+    s_pyeonin: { t: '편인(偏印)', d: '독특한 직감·예술/철학 — 남들이 안 보는 걸 보는 영감과 직관. 특별한 감각과 철학·예술의 기운이야.' },
+    baejaga: { t: '배우자 글자(배우자 별)', d: '남성은 재성(정재·편재), 여성은 관성(정관·편관)을 배우자·연애 별로 봐. 사주에 몇 개 있고 어떤 기운이 강한지로 끌리는 사람의 결을 읽어.' }
   };
   function pickTerms(keys) {
     var out = [];
@@ -3942,6 +4144,7 @@ var WH_REPORT = (function () {
         house: overlayAB, room: ovScAB.room,
         scene: overlayFill(ovScAB.scene, '나', '상대', '상대의'),
         why: overlayFill(ovScAB.why, '나', '상대', '상대의'),
+        praise: PRAISE_OVERLAY[overlayAB] || '',
         note: overlayNote('상대', '상대', bTime, ascB, b.zodiac)
       },
       {
@@ -3950,6 +4153,7 @@ var WH_REPORT = (function () {
         house: overlayBA, room: ovScBA.room,
         scene: overlayFill(ovScBA.scene, '상대', '나', '내'),
         why: overlayFill(ovScBA.why, '상대', '나', '내'),
+        praise: PRAISE_OVERLAY[overlayBA] || '',
         note: overlayNote('나', '내', aTime, ascA, a.zodiac)
       }
     ];
@@ -4199,6 +4403,196 @@ var WH_REPORT = (function () {
     '일할 때는 분석·리서치·행정처럼 꼼꼼하게 파고드는 일에서 강해. 감정 소모가 큰 직장에서 특히 지치니, 일과 감정을 구분하는 선을 그어 두면 오래 가.'
   ];
 
+  /* ───── 십신(十神) — 일간 기준 10신 실제 계산 (순수 함수) ───── */
+  var BRANCH_MAIN_STEM = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8]; /* 子癸 丑己 寅甲 卯乙 辰戊 巳丙 午丁 未己 申庚 酉辛 戌戊 亥壬 */
+  var SIPSIN_NAMES = ['비견', '겁재', '식신', '상관', '정재', '편재', '정관', '편관', '정인', '편인'];
+  var SIPSIN_EASY = {
+    '비견': '내 편·자존심 — 나와 같은 기운이라 "내가 내 편"인 자존심과 독립심을 뜻해. 친구·동료처럼 나란히 서는 관계야.',
+    '겁재': '경쟁·승부욕 — 나와 같은 기운이지만 음양이 반대라, 붙으면 승부욕이 타오르고 내 것을 빼앗기기도 쉬운 기운이야.',
+    '식신': '꾸준한 재능·먹복 — 내가 낳아 밖으로 내보내는 기운이라 음식·재능·표현을 꾸준히 키우는 힘이야.',
+    '상관': '말빨·아이디어·매력 — 밖으로 뿜어내는 표현력과 재치. 눈에 띄는 매력이지만 말이 셀 수도 있어.',
+    '정재': '꼬박꼬박 모으는 안정형 돈 — 성실하게 벌어 알뜰히 모으는 현실감. 책임감 있는 아내·현실적인 배우자 기운이야.',
+    '편재': '크게 돌리는 감각형 돈 — 통이 크고 인맥을 넓게 쓰는 재치와 활동력. 매력적인 배우자·큰 기회를 부르는 기운이야.',
+    '정관': '반듯한 책임감 — 규칙과 예의를 지키는 믿음직한 힘. 직장·명예와 믿음직한 남편 기운이야.',
+    '편관': '카리스마·강한 추진력 — 밀고 나가는 끌림과 승부의 기운. 불같이 강렬한 인연·결단력이야.',
+    '정인': '공부·엄마 같은 보호 — 나를 낳아 키워 주는 기운. 배움, 자격증, 윗사람의 사랑과 엄마 같은 보호야.',
+    '편인': '독특한 직감·예술/철학 — 남들이 안 보는 걸 보는 영감과 직관. 특별한 감각과 철학·예술의 기운이야.'
+  };
+  var SIPSIN_PARTNER = {
+    '비견': '나와 닮은 동료형 — 말이 통하고 편한데 고집이 세면 부딪혀. 서로 자존심만 지켜 주면 오래 가는 짝꿍!',
+    '겁재': '같이 있으면 승부욕이 불붙는 경쟁자형 — 자극이 되고, 속도만 맞추면 최고의 팀이 돼!',
+    '식신': '옆에 있으면 밥 맛있고 마음 편한 식신형 짝꿍 — 꾸준한 재능과 먹복을 나눠 주는 사람!',
+    '상관': '말빨과 아이디어가 넘치는 매력형 — 둘이 있으면 대화가 안 끊기는 재밌는 짝꿍!',
+    '정재': '옆에 있으면 안정감이 생기고 내 생활이 탄탄해지는 짝꿍! 성실하고 꼼꼼한 현실감이 최고의 재산이야!',
+    '편재': '통이 크고 인맥 넓은 감각형 짝꿍 — 같이 있으면 세상이 넓어지고 기회가 따라와!',
+    '정관': '반듯하고 믿음직한 짝꿍 — 책임감 하나는 최고라 오래 가는 결혼·장기 파트너감이야!',
+    '편관': '카리스마와 추진력이 불같은 짝꿍 — 끌림이 확실하고 필요할 때 나를 단단하게 잡아 줘!',
+    '정인': '엄마처럼 감싸고 키워 주는 보호형 짝꿍 — 배움·성장을 같이 도와주는 귀한 사람!',
+    '편인': '독특한 직감과 예술·철학의 감성이 있는 짝꿍 — 남들이 못 보는 걸 같이 봐 주는 신기한 인연!'
+  };
+
+  /* 일간(나) 기준으로 다른 천간 하나가 무슨 십신인지 — 오행 관계 + 음양(idx%2) */
+  function calcSipsin(ilganIdx, stemIdx) {
+    var e0 = STEM_ELEM[ilganIdx], e1 = STEM_ELEM[stemIdx];
+    var kind;
+    if (e1 === e0) kind = 'bigyeop';                         /* 같은 오행 */
+    else if (e1 === (e0 + 1) % 5) kind = 'siksang';        /* 내가 생(生) → 식상 */
+    else if (e1 === (e0 + 2) % 5) kind = 'jaeseong';       /* 내가 극(克) → 재성 */
+    else if (e1 === (e0 + 3) % 5) kind = 'gwanseong';      /* 나를 극(克) → 관성 */
+    else kind = 'inseong';                                 /* 나를 생(生) → 인성 */
+    var same = (ilganIdx % 2) === (stemIdx % 2);
+    if (kind === 'bigyeop') return same ? '비견' : '겁재';
+    if (kind === 'siksang') return same ? '식신' : '상관';
+    if (kind === 'jaeseong') return same ? '편재' : '정재';
+    if (kind === 'gwanseong') return same ? '편관' : '정관';
+    return same ? '편인' : '정인';
+  }
+  /* 지지(본기 기준)의 십신 */
+  function calcBranchSipsin(ilganIdx, branchIdx) {
+    return calcSipsin(ilganIdx, BRANCH_MAIN_STEM[branchIdx]);
+  }
+  /* 일간 본인 자리를 제외한 천간 3자리(시간 포함 시 4) + 지지 3자리(시간 포함 시 4) */
+  function sipsinPositions(s) {
+    var lg = s.ilgan, list = [];
+    list.push({ label: '연간', han: STEMS[s.year.stem], sipsin: calcSipsin(lg, s.year.stem), kind: '천간' });
+    list.push({ label: '월간', han: STEMS[s.month.stem], sipsin: calcSipsin(lg, s.month.stem), kind: '천간' });
+    if (s.hourP) list.push({ label: '시간', han: STEMS[s.hourP.stem], sipsin: calcSipsin(lg, s.hourP.stem), kind: '천간' });
+    list.push({ label: '연지', han: BRANCHES[s.yearBranch], sipsin: calcBranchSipsin(lg, s.yearBranch), kind: '지지' });
+    list.push({ label: '월지', han: BRANCHES[s.monthBranch], sipsin: calcBranchSipsin(lg, s.monthBranch), kind: '지지' });
+    list.push({ label: '일지', han: BRANCHES[s.dayBranch], sipsin: calcBranchSipsin(lg, s.dayBranch), kind: '지지' });
+    if (s.hourP) list.push({ label: '시지', han: BRANCHES[s.hourP.branch], sipsin: calcBranchSipsin(lg, s.hourP.branch), kind: '지지' });
+    return list;
+  }
+  function sipsinProfile(s) {
+    var pos = sipsinPositions(s), counts = {};
+    for (var i = 0; i < SIPSIN_NAMES.length; i++) counts[SIPSIN_NAMES[i]] = 0;
+    for (var j = 0; j < pos.length; j++) counts[pos[j].sipsin]++;
+    return { positions: pos, counts: counts, total: pos.length, hourKnown: !!s.hourP };
+  }
+  function sipsinCountLine(pr) {
+    var bits = [];
+    for (var i = 0; i < SIPSIN_NAMES.length; i++) bits.push(SIPSIN_NAMES[i] + ' ' + pr.counts[SIPSIN_NAMES[i]]);
+    return bits.join(' · ');
+  }
+  function genderOf(s) {
+    var g = String((s && s.gender) || '').toUpperCase();
+    return (g === 'F' || g === 'M') ? g : '';
+  }
+  /* 배우자·연애 별 풀이 — 남성=재성(정재·편재), 여성=관성(정관·편관) */
+  function spouseStarText(s, g, whoLabel) {
+    g = g || genderOf(s);
+    var c = sipsinProfile(s).counts;
+    var nm = whoLabel || '내';
+    if (g === 'M') {
+      var jz = c['정재'], pz = c['편재'], t = jz + pz;
+      if (t === 0) return nm + ' 사주는 남성 기준 배우자·연애 별인 재성(정재·편재)이 0개인 무재야. 이건 인연이 없다는 뜻이 절대 아니고, 조건표보다 내 손으로 고르고 만들어 가는 타입이라는 뜻이야. 같이 있으면 힘이 나는 사람을 기준으로 삼으면 돼.';
+      if (jz > pz) return nm + ' 사주는 남성 기준 배우자·연애 별인 재성이 정재 ' + jz + '개·편재 ' + pz + '개로 정재가 더 강해. 꼬박꼬박 모으는 안정형이라 성실하고 현실감 있는, 함께 살림을 차려 줄 배우자에게 마음이 가는 타입이야.';
+      if (pz > jz) return nm + ' 사주는 남성 기준 배우자·연애 별인 재성이 정재 ' + jz + '개·편재 ' + pz + '개로 편재가 더 강해. 크게 돌리는 감각형이라 인맥이 넓고 재치·매력이 넘치는 사람에게 끌리는 타입이야. 다만 페이스를 맞춰 주는 사람이 오래 가.';
+      return nm + ' 사주는 남성 기준 배우자·연애 별인 재성이 정재 ' + jz + '개·편재 ' + pz + '개로 반반 — 안정형과 감각형을 둘 다 갖춘 균형형이야. 꼼꼼함과 통 큰 매력 사이에서 균형만 잡으면 최고의 배우자 복이야.';
+    }
+    if (g === 'F') {
+      var jg = c['정관'], pg = c['편관'], tg = jg + pg;
+      if (tg === 0) return nm + ' 사주는 여성 기준 배우자·연애 별인 관성(정관·편관)이 0개인 무관이야. 이건 결혼운이 없다는 뜻이 절대 아니고, 남이 정해 준 틀이 아니라 내 기준으로 고르고 만들어 가는 타입이라는 뜻이야. 이 사람 옆에서 내가 편한가를 기준으로 삼으면 돼.';
+      if (jg > pg) return nm + ' 사주는 여성 기준 배우자·연애 별인 관성이 정관 ' + jg + '개·편관 ' + pg + '개로 정관이 더 강해. 반듯한 책임감형이라 믿음직하고 안정적인 남편·직장인에게 마음이 가는 타입이야.';
+      if (pg > jg) return nm + ' 사주는 여성 기준 배우자·연애 별인 관성이 정관 ' + jg + '개·편관 ' + pg + '개로 편관이 더 강해. 카리스마·강한 추진력형이라 끌림이 확실한 불같은 인연에 마음이 가는 타입이야. 다만 그 힘을 나를 위해 부드럽게 써 주는 사람이 맞아.';
+      return nm + ' 사주는 여성 기준 배우자·연애 별인 관성이 정관 ' + jg + '개·편관 ' + pg + '개로 반반 — 반듯함과 강렬한 끌림을 둘 다 갖춘 균형형이야.';
+    }
+    return nm + ' 성별을 선택 안 함 상태라 두 기준을 다 알려 줄게. 남성은 재성(정재·편재)이 배우자·연애 별이고 ' + nm + ' 사주엔 ' + (c['정재'] + c['편재']) + '개(정재 ' + c['정재'] + '·편재 ' + c['편재'] + ')야. 여성은 관성(정관·편관)이 배우자 별이고 ' + nm + ' 사주엔 ' + (c['정관'] + c['편관']) + '개(정관 ' + c['정관'] + '·편관 ' + c['편관'] + ')야. 성별 칸에서 여성이나 남성을 고르면 그 기준으로 딱 맞춰 다시 풀어 줄게.';
+  }
+  function moneyStarText(s) {
+    var c = sipsinProfile(s).counts;
+    var j = c['정재'], p = c['편재'], tot = j + p;
+    if (!tot) return '네 사주엔 정재 0·편재 0으로 재성(돈 글자)이 아직 없어 — 돈이 아예 없다는 뜻이 아니라, 돈을 내 방식으로 직접 만들고 고르는 타입이라는 뜻이야. 정재는 꼬박꼬박 모으는 안정형 돈, 편재는 크게 돌리는 감각형 돈이니, 수입의 10%부터 떼어 두는 루틴으로 돈 글자를 직접 키우면 돼.';
+    if (j > p) return '정재 ' + j + '개·편재 ' + p + '개 — 정재가 더 강한 꼬박꼬박 모으는 안정형 돈이야. 월급·고정 수입처럼 성실하게 벌어 알뜰히 모으는 쪽이 잘 맞고, 큰 한 방보다 꾸준한 적립이 너를 키워.';
+    if (p > j) return '정재 ' + j + '개·편재 ' + p + '개 — 편재가 더 강한 크게 돌리는 감각형 돈이야. 기회를 잡는 속도와 넓은 인맥이 무기지만, 들어온 돈이 그대로 나가기 쉬우니 수입의 일부는 눈에 안 보이는 통장으로 먼저 떼어 둬.';
+    return '정재 ' + j + '개·편재 ' + p + '개 — 안정형(정재)과 감각형(편재)이 반반인 균형형 돈 그릇이야. 꼼꼼히 모으는 루틴과 과감한 기회 잡기를 둘 다 챙기면 최고야.';
+  }
+  function sipsinCard(s, who, g) {
+    var pr = sipsinProfile(s);
+    var spouseLabel = g === 'M' ? '재성(정재·편재)' : g === 'F' ? '관성(정관·편관)' : '';
+    var spouseNames = g === 'M' ? ['정재', '편재'] : g === 'F' ? ['정관', '편관'] : [];
+    var chips = SIPSIN_NAMES.map(function (nm) { return { name: nm, n: pr.counts[nm], spouse: spouseNames.indexOf(nm) >= 0 }; });
+    var pos = pr.positions.map(function (p) { return { label: p.label, han: p.han, sipsin: p.sipsin }; });
+    var sub = STEMS[s.ilgan] + KO[STEM_ELEM[s.ilgan]] + '일간 · ' + (pr.hourKnown ? '7글자' : '6글자(시간 모름 → 시주 제외)') + (spouseLabel ? ' · 배우자 글자: ' + spouseLabel : ' · 성별 선택 안 함');
+    return { who: who, sub: sub, positions: pos, chips: chips };
+  }
+  /* 통합 궁합 [사주 십신 · 배우자 글자] 섹션 */
+  function buildSipsinMatchSection(a, b, m, ga, gb) {
+    var pa = sipsinProfile(a), pb = sipsinProfile(b);
+    var relAB = calcSipsin(a.ilgan, b.ilgan); /* 상대 일간이 나에게 주는 십신 */
+    var relBA = calcSipsin(b.ilgan, a.ilgan);
+    var intro = '십신(十神)은 내 일간을 기준으로 다른 글자들이 나와 어떤 관계인지 열 가지 이름으로 붙인 거야 — 비견·겁재·식신·상관·정재·편재·정관·편관·정인·편인. 쉽게 말하면 돈·재능·직장·보호자 같은 내 삶의 역할 지도야. ' +
+      '나(' + STEMS[a.ilgan] + KO[STEM_ELEM[a.ilgan]] + '일간)의 ' + (pa.hourKnown ? '7글자' : '6글자(시간 모름 → 시주 제외)') + ' 분포는 ' + sipsinCountLine(pa) + '이야. ' +
+      '상대(' + STEMS[b.ilgan] + KO[STEM_ELEM[b.ilgan]] + '일간)는 ' + sipsinCountLine(pb) + '이야.';
+    var relTxt = '상대의 일간 ' + STEMS[b.ilgan] + '은 나에게 ' + relAB + ' 같은 사람 — ' + SIPSIN_PARTNER[relAB] + ' 반대로 내 일간 ' + STEMS[a.ilgan] + '은 상대에게 ' + relBA + ' 같은 사람 — ' + SIPSIN_PARTNER[relBA];
+    var spouseTxt = spouseStarText(a, ga, '내') + ' / ' + spouseStarText(b, gb, '상대');
+    if (!ga || !gb) spouseTxt += ' 성별 칸에서 여성/남성을 고르면 배우자·연애 별이 남성=재성(정재·편재), 여성=관성(정관·편관)으로 딱 정해져서 풀이가 더 선명해져.';
+    var bullets = SIPSIN_NAMES.map(function (nm) {
+      return { t: nm + ' — 나 ' + pa.counts[nm] + '개 · 상대 ' + pb.counts[nm] + '개:', d: SIPSIN_EASY[nm] };
+    });
+    return {
+      title: '[사주 십신 · 배우자 글자]',
+      badge: '십신 10종 · 배우자 글자',
+      paras: [intro, relTxt, spouseTxt],
+      bullets: bullets,
+      sipsinCards: [sipsinCard(a, '나', ga), sipsinCard(b, '상대', gb)],
+      glossary: pickTerms(['sipsin', 's_bigyeon', 's_geobjae', 's_siksin', 's_sanggwan', 's_jeongjae', 's_pyeonjae', 's_jeonggwan', 's_pyeongwan', 's_jeongin', 's_pyeonin', 'baejaga'])
+    };
+  }
+  /* 통합 궁합 맨 마지막 — 👵 월하할매의 마지막 한마디 (점수·방 핀·합/충·십신에 따라 달라짐) */
+  function buildMatchFinale(a, b, m, ga, gb, hp, dayRelAll) {
+    var total = m.scores.total;
+    var ab = hp ? hp.ab : 1, ba = hp ? hp.ba : 1;
+    var p1;
+    if (total >= 90) p1 = '둘 사이 전체 점수는 ' + total + '점 — 할매가 오랜만에 소리 지를 만큼 타고난 합이 여러 겹으로 겹친 천생연분급이야! 이건 어디 가서 자랑해도 되는 복이야. 근데 잘 맞는 걸 당연하게 여기면 복도 슬슬 식으니, 고마운 건 그때그때 말로 꼭꼭 꺼내.';
+    else if (total >= 80) p1 = '둘 사이 전체 점수는 ' + total + '점 — 잘 맞는 인연, 복 좀 받은 조합이야! 서로의 빈 곳을 채워 주는 타고난 끈이 있으니 큰 걱정은 접어 두고, 서운함만 그날 안에 말로 꺼내면 오래오래 잘 간다.';
+    else if (total >= 70) p1 = '둘 사이 전체 점수는 ' + total + '점 — 기본기가 훌륭한 인연이야! 잘 맞는 조각이 반쯤은 이미 맞춰져 있고, 나머지는 두 사람이 말로 맞춰 가면 돼. 조율을 게을리하지 않으면 훤칠하게 빛날 조합이야.';
+    else if (total >= 60) p1 = '둘 사이 전체 점수는 ' + total + '점 — 템포만 맞추면 판이 뒤집히는 인연이야! 지금은 어긋난 구간이 보여도, 추측하지 않고 직접 묻는 습관 하나면 금세 달라져.';
+    else p1 = '둘 사이 전체 점수는 ' + total + '점 — 끌림과 충돌이 함께 오는 조합이야. 편하지 않은 대신 배울 게 많고, 서로를 맞춰 가는 만큼 정이 깊어지는 인연이야.';
+
+    var p2 = '12칸 방 지도에서 핀을 보면, 내 태양은 상대의 ' + ab + '번 방(' + houseNick(ab) + ')에, 상대 태양은 내 ' + ba + '번 방(' + houseNick(ba) + ')에 꽂혀 있어. ';
+    if (PRAISE_OVERLAY[ab]) p2 += '상대 입장에선 나를 볼 때 — ' + PRAISE_OVERLAY[ab] + ' ';
+    if (PRAISE_OVERLAY[ba]) p2 += '나도 상대를 볼 때 — ' + PRAISE_OVERLAY[ba] + ' ';
+    if (ab === ba) p2 += '게다가 두 사람 핀이 같은 ' + ab + '번 방에 나란히 꽂혔어 — 서로를 보는 눈이 똑같이 겹치는, 흔치 않은 겹핀 인연이야!';
+    else p2 += '핀이 서로 다른 방에 꽂혔어도 서로의 방을 채워 주는 좋은 그림이야 — 서로가 서로에게 없는 걸 보여 주는 사이니까.';
+
+    var relBits = [];
+    if (dayRelAll.indexOf('육합') >= 0) relBits.push('일지에 육합이 걸려 있어 끈끈하게 붙는 힘이 세');
+    else if (dayRelAll.indexOf('삼합') >= 0) relBits.push('일지에 삼합이 걸려 있어 같은 방향을 보면 시너지가 커');
+    if (dayRelAll.indexOf('충') >= 0) relBits.push('일지에 충이 있어 끌림만큼 부딪힘도 커서 화날 때 뱉는 말을 제일 조심해야 해');
+    if (dayRelAll.indexOf('원진') >= 0) relBits.push('일지에 원진이 있어 사소한 말이 오래 꽂히니 설명 없이 넘기면 안 돼');
+    if (dayRelAll.indexOf('형') >= 0 || dayRelAll.indexOf('자형') >= 0) relBits.push('일지에 형이 있어 붙어 있을수록 예민해지니 각자 혼자만의 시간을 꼭 남겨 둬');
+    if (m.stemHap) relBits.push('일간에 천간합이 있어 설명 없이도 자석처럼 끌리는 합이 있어');
+    if (m.nobleBoth) relBits.push('쌍방 천을귀인이 있어 어려울 때 서로가 서로를 붙잡아 주는 복덩이 인연이야');
+    else if (m.nobleOne) relBits.push('한쪽에 천을귀인이 있어 힘들 때 기댈 곳이 하나는 있어');
+    var relSentence = relBits.length ? relBits.map(function (x) { return x + '.'; }).join(' ') : '일지·일간에 특별한 합이나 충 없이 무난한 흐름 — 관계의 모양은 두 사람이 직접 만드는 거야.';
+
+    var relAB = calcSipsin(a.ilgan, b.ilgan);
+    var pa = sipsinProfile(a), pb = sipsinProfile(b);
+    var sipsinSentence = '십신으로 보면 상대 일간 ' + STEMS[b.ilgan] + '은 나에게 ' + relAB + ' 같은 사람 — ' + SIPSIN_PARTNER[relAB] + ' ';
+    var spouseShort = '';
+    if (ga === 'M' || ga === 'F') {
+      var spNames = ga === 'M' ? ['정재', '편재'] : ['정관', '편관'];
+      var spCnt = pa.counts[spNames[0]] + pa.counts[spNames[1]];
+      var spKind = ga === 'M' ? '재성' : '관성';
+      spouseShort = '내 배우자 글자는 ' + spKind + '(' + spNames.join('·') + ')이고 사주에 ' + spCnt + '개 — ' + (spCnt === 0 ? '내 손으로 고르고 만들어 가는 타입이니 기준을 나답게 세워.' : '타고난 배우자 기운이 있으니 옆 사람을 고마워하는 만큼 복이 커져.');
+    } else {
+      spouseShort = '성별을 고르면 배우자 글자(남=재성·여=관성)와 십신 10종 해설까지 딱 맞춰 풀어 줄게.';
+    }
+    var p3 = relSentence + ' ' + sipsinSentence + spouseShort;
+
+    var oneThing;
+    if (dayRelAll.indexOf('충') >= 0 || dayRelAll.indexOf('원진') >= 0 || dayRelAll.indexOf('형') >= 0 || dayRelAll.indexOf('자형') >= 0) oneThing = '화가 끓어오르면 결론은 30분 뒤로 미루고, 이제 입 밖으로 꺼낼 말은 하나만 남겨 보기. 그 한 문장이 이 인연을 지켜.';
+    else if (total >= 80) oneThing = '오늘 상대에게 고마웠던 일 하나를 구체적으로 말로 전해 보기. 잘 맞을수록 고마움을 말로 꺼내는 게 제일 큰 사랑이야.';
+    else if (total >= 60) oneThing = '오늘 저녁에 상대에게 "우리 요즘 어때?" 한 줄 물어보기. 추측 대신 확인 한 마디면 충분해.';
+    else oneThing = '이번 주에 둘만의 10분 점검 대화 잡기 — 잘한 것 1개, 서운한 것 1개, 바라는 것 1개만 말하기.';
+
+    var cheer = total >= 80 ? '달빛 아래 두 사람의 인연이 오래오래 이어지길 — 할매가 뒤에서 전심으로 응원한다. 🌙'
+      : total >= 60 ? '맞춰 가는 만큼 깊어지는 법이야 — 천천히, 그러나 같이. 할매가 응원한다. 🌙'
+      : '다름을 번역해 주는 순간 사랑이 깊어진다 — 용기 내서 한 걸음만. 할매가 응원한다. 🌙';
+    return { badge: total + '점 · ' + m.tier, paras: [p1, p2, p3], oneThing: oneThing, cheer: cheer };
+  }
+
   function animalLuck(s) {
     var yb = s.yearBranch, db = s.dayBranch, ilgan = s.ilgan;
     var cands = [];
@@ -4386,6 +4780,19 @@ var WH_REPORT = (function () {
 
     var quote = '“' + CORE_QUOTE[s.ilgan] + '”';
 
+    /* ----- 09. 사주 십신 10종 · 배우자 글자 · 돈 글자 ----- */
+    var gSelf = genderOf(s);
+    var sPr = sipsinProfile(s);
+    var sipsinIntro = '십신(十神)은 내 일간 ' + STEMS[s.ilgan] + '을 기준으로 다른 글자들이 나와 어떤 관계인지 열 가지 이름으로 붙인 거야 — 비견·겁재·식신·상관·정재·편재·정관·편관·정인·편인. 쉽게 말하면 돈·재능·직장·보호자 같은 내 삶의 역할 지도야. ' +
+      (s.hourKnown ? '시주까지 넣은 7글자(일간 본인 제외)' : '시간 모름이라 시주를 빼고 6글자(일간 본인 제외)') + ' 기준으로 세었어: ' + sipsinCountLine(sPr) + '.';
+    var sipsinBullets = SIPSIN_NAMES.map(function (nm) {
+      var n = sPr.counts[nm];
+      return { t: nm + ' ' + n + '개' + (n === 0 ? ' (없음)' : '') + ':', d: SIPSIN_EASY[nm] };
+    });
+    sipsinBullets.push({ t: '배우자 글자:', d: spouseStarText(s, gSelf, '내') });
+    sipsinBullets.push({ t: '돈 글자(정재·편재):', d: moneyStarText(s) });
+    var sipsinGloss = pickTerms(['sipsin', 's_bigyeon', 's_geobjae', 's_siksin', 's_sanggwan', 's_jeongjae', 's_pyeonjae', 's_jeonggwan', 's_pyeongwan', 's_jeongin', 's_pyeonin', 'baejaga']);
+
     var report = {
       kind: 'saju', price: '1,990원',
       pill: '✓ 결제 완료 · 정밀 풀리포트 열람 중 (1,990원)',
@@ -4413,7 +4820,8 @@ var WH_REPORT = (function () {
         { n: '05', title: '사주 개운법 — 행운 색 · 방위 · 숫자 · 습관', badge: 'LUCKY', paras: [fortIntro], bullets: [], fortune: fortune },
         { n: '06', title: '잘 맞는 띠 · 조심해야 할 띠', badge: BRANCH_ANIMAL[al.yb] + '띠 기준', paras: [animalIntro], bullets: animalGoodBullets.concat(animalBadBullets), glossary: pickTerms(['yeonji', 'yukhap', 'samhap', 'noble', 'chung', 'wonjin', 'hyeong']) },
         { n: '07', title: '부족한 ' + targetIdx.slice(0, 3).map(function (i) { return KO[i]; }).join('·') + ' 보완 실전 처방', badge: 'DAILY', paras: [], bullets: prescBullets, glossary: pickTerms(['ohaeng']) },
-        { n: '08', title: '2026 병오년 & 2028 무신년 흐름 + 조심할 타이밍 3곳', badge: '2026–2028', paras: [], bullets: [b26, b26b, b28, cau1, cau2, cau3], glossary: pickTerms(['byungon', 'musin']) }
+        { n: '08', title: '2026 병오년 & 2028 무신년 흐름 + 조심할 타이밍 3곳', badge: '2026–2028', paras: [], bullets: [b26, b26b, b28, cau1, cau2, cau3], glossary: pickTerms(['byungon', 'musin']) },
+        { n: '09', title: '사주 십신 10종 · 배우자 글자 · 돈 글자', badge: '십신 지도', paras: [sipsinIntro], bullets: sipsinBullets, sipsinCards: [sipsinCard(s, '나', gSelf)], glossary: sipsinGloss }
       ]
     };
     return report;
@@ -4533,17 +4941,17 @@ var WH_REPORT = (function () {
 
     /* ---------- 04. 잘 맞는 포인트 3가지 ---------- */
     var pos = [];
-    if (dayRelAll.indexOf('육합') >= 0) pos.push('일지 육합 — 몸과 마음이 자연스럽게 붙는 끈끈한 합. 가만히 있어도 정이 쌓이는 조합이야.');
-    if (dayRelAll.indexOf('삼합') >= 0) pos.push('일지 삼합 — 같은 방향을 볼 때 시너지가 크고 팀처럼 굴러가.');
-    if (m.nobleBoth || m.nobleOne || m.nobleAny) pos.push('천을귀인(' + nobleTxt + ') — 힘든 시기에 한 사람은 반드시 붙잡아 주는 복덩이 인연이야.');
-    if (m.stemHap) pos.push('일간 천간합 — 설명하지 않아도 끌리는 자석 같은 합이 있어.');
-    if (m.elemRel === 'saeng') pos.push('일간 생(生) — 한쪽의 기운이 상대를 낳아 키워 주는 관계라 함께 있으면 서로가 자라.');
-    if (m.elemRel === 'same') pos.push('같은 오행 일간 — 말이 통하고 취향도 닮아 처음부터 친구처럼 편해.');
-    if (m.comp > 0) pos.push('오행 보완 ' + m.comp + '점 — 서로에게 없는 기운을 채워 주는 조합이야.');
-    if (m.zScore >= 80) pos.push('별자리 원소 ' + m.zScore + '점 — ' + m.pairInfo.t + ' 조합, 함께 있으면 분위기가 살아나.');
-    if (sc.attr >= 72) pos.push('속궁합 ' + sc.attr + '점 — 눈이 마주치고 손이 닿는 순간의 끌림이 살아 있는 사이야.');
-    if (sc.comm >= 70) pos.push('소통 ' + sc.comm + '점 — 말이 길어져도 서로 귀담아듣는 힘이 있어.');
-    if (sc.bond >= 72) pos.push('인연 흐름 ' + sc.bond + '점 — 오랜 시간을 같이 견딜 수 있는 끈이 있어.');
+    if (dayRelAll.indexOf('육합') >= 0) pos.push('일지 육합 — 몸과 마음이 척하면 착 붙는 천연 궁합! 이 정도면 진짜 복덩이 인연, 쉽게 안 오는 찰떡 합이야!');
+    if (dayRelAll.indexOf('삼합') >= 0) pos.push('일지 삼합 — 같은 방향을 보면 시너지가 확 터지는 환상의 팀플레이! 손발이 척척 맞는 찰떡 합이야!');
+    if (m.nobleBoth || m.nobleOne || m.nobleAny) pos.push('천을귀인(' + nobleTxt + ') — 힘들 때마다 서로를 붙잡아 줄 복덩이 중의 복덩이! 귀인을 품은 흔치 않은 귀한 인연이야!');
+    if (m.stemHap) pos.push('일간 천간합 — 설명하지 않아도 자석처럼 끌리는 천생 커플의 증거! 타고날 때부터 짝을 맺고 나온 합이야!');
+    if (m.elemRel === 'saeng') pos.push('일간 생(生) — 한쪽의 기운이 상대를 낳아 키워 주는 상생 궁합! 함께 있을수록 서로가 훤칠하게 자라는 기특한 사이야!');
+    if (m.elemRel === 'same') pos.push('같은 오행 일간 — 말이 통하고 취향도 닮아 처음부터 찰떡처럼 붙는 소울메이트!');
+    if (m.comp > 0) pos.push('오행 보완 ' + m.comp + '점 — 서로에게 없는 기운을 채워 주는 환상의 팀! 둘이면 못 할 게 없는 조합이야!');
+    if (m.zScore >= 80) pos.push('별자리 원소 ' + m.zScore + '점 — ' + m.pairInfo.t + ' 조합, 함께 있으면 분위기가 살아나는 천생 호흡이야!');
+    if (sc.attr >= 72) pos.push('속궁합 ' + sc.attr + '점 — 눈이 마주치고 손이 닿는 순간의 끌림이 살아 있는 야릇한 사이야!');
+    if (sc.comm >= 70) pos.push('소통 ' + sc.comm + '점 — 말이 길어져도 서로 귀담아듣는 최고의 대화 궁합이야!');
+    if (sc.bond >= 72) pos.push('인연 흐름 ' + sc.bond + '점 — 오랜 시간을 같이 견딜 든든한 끈이 있어!');
     var POS_PAD = [
       '다퉈도 선을 넘지 않는 기본 예의 — 이건 타고난 게 아니라 서로가 지켜 온 결과야.',
       '서로의 일상을 묻고 챙기는 대화가 통해 — 거창하지 않아도 매일의 안부가 힘이 돼.',
@@ -4609,10 +5017,13 @@ var WH_REPORT = (function () {
       { title: '자주 싸우는 지뢰 3가지 & 갈등 화법 차이', badge: '주의', paras: [cf1], bullets: mines.map(function (t, i) { return { t: ['지뢰 ' + ['①', '②', '③'][i]] + ' ', d: t }; }), glossary: pickTerms(['chung', 'wonjin', 'hyeong', 'geuk', 'zelem']) },
       { title: '싸움 방지 규칙 3개', badge: '약속', paras: [closeLogo], bullets: rules.map(function (t, i) { return { t: ['①', '②', '③'][i] + ' ', d: t }; }) }
     ];
+    var ga = genderOf(a), gb = genderOf(b);
     var bundle = unified.slice();
-    zrB.sections.forEach(function (sc) { bundle.push({ title: '[별자리 궁합] ' + sc.title, badge: sc.badge, paras: sc.paras || [], bullets: sc.bullets || [], glossary: sc.glossary || [], rooms: sc.rooms || null, roomsCap: sc.roomsCap || '', houseOverlay: sc.houseOverlay || null, houseOverlayCap: sc.houseOverlayCap || '' }); });
+    zrB.sections.forEach(function (sc) { bundle.push({ title: '[별자리 궁합] ' + sc.title, badge: sc.badge, paras: sc.paras || [], bullets: sc.bullets || [], glossary: sc.glossary || [], rooms: sc.rooms || null, roomsCap: sc.roomsCap || '', roomsFold: !!sc.roomsFold, houseOverlay: sc.houseOverlay || null, houseOverlayCap: sc.houseOverlayCap || '', housePins: sc.housePins || null, foldParas: !!sc.foldParas, detailsRooms: sc.detailsRooms || null, detailsRoomsCap: sc.detailsRoomsCap || '', tldr: sc.tldr || '' }); });
     smB.sections.forEach(function (sc) { bundle.push({ title: '[사주 궁합] ' + sc.title, badge: sc.badge, paras: sc.paras || [], bullets: sc.bullets || [], glossary: sc.glossary || [] }); });
+    bundle.push(buildSipsinMatchSection(a, b, m, ga, gb));
     bundle = bundle.map(function (sc, i2) { sc.n = (i2 + 1 < 10 ? '0' : '') + (i2 + 1); return sc; });
+    var hpMap = (zrB.sections[1] && zrB.sections[1].housePins) || null;
     var bundleIntro = '이 리포트는 별자리 + 사주 통합 궁합 풀리포트(4,990원)이야 — 통합 6섹션 + 별자리 궁합 심층(상승궁 ASC·1~12하우스·1·2·4·5·7·8하우스) + 사주 궁합 심층(일간·일지·띠·오행 보완)까지 한 번에 전부 들어 있어. 별자리와 사주를 따로 볼 필요 없이, 이 리포트 하나로 궁합을 끝까지 풀어 놨으니 천천히 읽어 봐. 어려운 용어가 나오면 각 섹션 아래의 “📖 잠깐! 이 말은 무슨 뜻?” 박스를 보면 돼 — 1~12하우스가 무슨 방인지 한눈에 보는 카드와, 출생지(상승궁 ASC) 계산에 쓰인 위도·경도·진태양시 보정도 같이 담았어.';
 
     return {
@@ -4622,6 +5033,8 @@ var WH_REPORT = (function () {
       title: '월하할매 별자리 + 사주 통합 궁합 풀리포트',
       sub: a.zodiac.name + ' × ' + b.zodiac.name + ' · ' + STEM_KO[a.day.stem] + BRANCH_KO[a.day.branch] + '일주 × ' + STEM_KO[b.day.stem] + BRANCH_KO[b.day.branch] + '일주 · ' + (bundle.length + 1) + '섹션 · 별자리·사주·하우스 전부 포함',
       badge: m.tier,
+      totalScore: { score: sc.total, tier: m.tier, desc: m.tierDesc, praise: totalPraise(sc.total) },
+      finale: buildMatchFinale(a, b, m, ga, gb, hpMap, dayRelAll),
       placeNote: buildPlaceNote(a, b),
       stats: [
         { label: '종합 궁합', main: sc.total + '점', sub: m.tier, accent: true },
@@ -4700,8 +5113,8 @@ var WH_REPORT = (function () {
       quote: quote,
       sections: [
         { n: '01', title: '두 별자리 성향 조합 심층', badge: ZELEMS[zA] + ' · ' + ZELEMS[zB], paras: [p1, p2, p3], bullets: [], glossary: zodGloss1 },
-        { n: '02', title: '1~12하우스 배치 · 태양 시나스트리 각도', badge: (hd.aTime || hd.bTime) ? 'ASC · 출생지 반영 · Whole Sign' : '태양 하우스 · Solar House', paras: [hd.method, hd.placementA, hd.placementB, hd.aspect], bullets: [], houseOverlay: hd.overlays, houseOverlayCap: '카드 ①은 내 태양이 상대의 어느 방에 들어가서 상대가 나를 어떻게 느끼는지, 카드 ②는 상대 태양이 내 어느 방에 들어와서 내가 상대에게 어떤 끌림을 느끼는지를 보여 줘. 방 번호는 출생 시간을 넣은 쪽은 상승궁(ASC) 기준 Whole Sign, 시간을 모른 쪽은 태양 별자리를 1하우스로 놓은 태양 하우스 기준으로 실제 계산한 값이야.', glossary: zodGloss2 },
-        { n: '03', title: '핵심 6하우스 심층 해석 — 1 · 2 · 4 · 5 · 7 · 8하우스', badge: '하우스 해부', paras: ['먼저 1~12하우스가 각각 “무슨 방”인지 한눈에 보고 가자. 노란 테두리로 표시된 6개 방(1·2·4·5·7·8하우스)을 아래에서 자세히 풀어 줘.'], bullets: hd.reads, rooms: HOUSE_ROOMS, roomsCap: '★ 표시 = 이 리포트에서 자세히 해석하는 핵심 6하우스(1·2·4·5·7·8). 별자리 하나가 방 하나(30°)씩 차례로 붙어.', glossary: zodGloss3 },
+        { n: '02', title: '1~12하우스 배치 · 태양 시나스트리 각도', badge: (hd.aTime || hd.bTime) ? 'ASC · 출생지 반영 · Whole Sign' : '태양 하우스 · Solar House', tldr: '내 태양은 상대의 ' + hd.overlayAB + '번 방, 상대 태양은 내 ' + hd.overlayBA + '번 방에 꽂혀 있어 — 12칸 방 지도에서 핀 위치를 확인해 봐.', paras: [hd.method, hd.placementA, hd.placementB, hd.aspect], bullets: [], foldParas: true, housePins: { ab: hd.overlayAB, ba: hd.overlayBA, aName: a.zodiac.name, bName: b.zodiac.name }, detailsRooms: HOUSE_ROOMS, detailsRoomsCap: '★ 표시 = 이 리포트에서 자세히 해석하는 핵심 6하우스(1·2·4·5·7·8). 별자리 하나가 방 하나(30°)씩 차례로 붙어.', houseOverlay: hd.overlays, houseOverlayCap: '카드 ①은 내 태양이 상대의 어느 방에 들어가서 상대가 나를 어떻게 느끼는지, 카드 ②는 상대 태양이 내 어느 방에 들어와서 내가 상대에게 어떤 끌림을 느끼는지를 보여 줘. 방 번호는 출생 시간을 넣은 쪽은 상승궁(ASC) 기준 Whole Sign, 시간을 모른 쪽은 태양 별자리를 1하우스로 놓은 태양 하우스 기준으로 실제 계산한 값이야.', glossary: zodGloss2 },
+        { n: '03', title: '핵심 6하우스 심층 해석 — 1 · 2 · 4 · 5 · 7 · 8하우스', badge: '하우스 해부', paras: ['1~12하우스 중 핵심 6개 방(1·2·4·5·7·8하우스)을 아래에서 자세히 풀어 줘. 12개 방 전체 이름과 설명은 바로 위 02번 “계산 원리 · 1~12 전체 방 자세히 보기”를 펼치면 한눈에 볼 수 있어.'], bullets: hd.reads, rooms: HOUSE_ROOMS, roomsFold: true, roomsCap: '★ 표시 = 이 리포트에서 자세히 해석하는 핵심 6하우스(1·2·4·5·7·8). 별자리 하나가 방 하나(30°)씩 차례로 붙어.', glossary: zodGloss3 },
         { n: '04', title: '데이트 · 연락 리듬', badge: '템포 비교', paras: [dateLine, rhythmLine], bullets: [] },
         { n: '05', title: '감정 표현 차이', badge: '표현 언어', paras: [exprLine], bullets: [] },
         { n: '06', title: '갈등 화법 비교', badge: '싸울 때', paras: [conflictLine], bullets: [] },
@@ -4723,6 +5136,9 @@ var WH_REPORT = (function () {
     var nobleTxt = m.nobleBoth ? '쌍방 ✦' : m.nobleOne ? '한쪽 ✦' : m.nobleAny ? '다른 기둥 ✦' : '없음';
 
     var p1 = STEMS[a.ilgan] + KO[eA] + '(' + ilA.nick + ') × ' + STEMS[b.ilgan] + KO[eB] + '(' + ilB.nick + ') — ' + ilganRelShort(m) + '. ' + (m.stemHap ? '일간이 천간합으로 묶여 있어서 설명하지 않아도 끌리는 자석 같은 합이 있어 — 이게 두 사람 사이 첫 번째 끈이야.' : (m.elemRel === 'same' ? '같은 오행이라 통하는 게 많고 동질감이 커 — 다만 같은 곳에서 같이 무너지지 않도록 서로의 약점을 미리 말로 정해 둬.' : '서로 다른 기운이라 내게 없는 걸 상대가 갖고 있어 — 끌림이 곧 보완이 되는 조합이야.'));
+    if (m.stemHap) p1 += ' 이건 월하할매가 소리 지를 만큼 귀한 합이야 — 천생연분의 증거니까 맘 놓고 좋아해도 돼!';
+    else if (dayRelAll.indexOf('육합') >= 0) p1 += ' 게다가 일지에 육합까지 — 이 정도면 복덩이 인연, 쉽게 안 오는 찰떡 합이야!';
+    if (m.nobleBoth) p1 += ' 쌍방 천을귀인이라니, 어려울 때 서로가 서로를 구해 주는 흔치 않은 복덩이 조합이야!';
 
     var p2 = '일지(배우자궁)는 ' + BRANCHES[a.dayBranch] + ' × ' + BRANCHES[b.dayBranch] + ' — ' +
       (dayRelAll.length ? dayRelAll.join('·') + '로 얽혀 있어. ' + (DAY_REL_TEXT[dayRelAll[0]] || '') : '특별한 합·충 없이 중립이야. 관계의 모양을 두 사람이 직접 만드는 조합이라 말과 행동으로 쌓는 신뢰가 곧 궁합이 돼.') +
@@ -4740,6 +5156,7 @@ var WH_REPORT = (function () {
       if (sa === 0 && sb === 0) clash.push('둘 다 ' + FULL[i] + '가 0이라 서로 그 기운을 못 채워 줘');
     }
     var p3 = '오행 분포를 나란히 놓고 보면 나는 ' + elemSummary(a.elemCounts, sumArr(a.elemCounts)) + ', 상대는 ' + elemSummary(b.elemCounts, sumArr(b.elemCounts)) + '이야. ' + (m.comp > 2 ? '내게 없는 기운을 상대가, 상대에게 없는 기운을 내가 채워 주는 구조라 — 같이 있을수록 서로의 빈 곳이 채워지고, 혼자서는 안 되던 일도 둘이면 되기 시작해.' : m.comp < 0 ? '겹치는 기운이 많거나 둘 다 비어 있는 기운이 있어 — 서로 같은 약점을 같은 순간에 드러내기 쉬워. 그 지점만 미리 말로 정해 두면 큰 탈 없이 가.' : '오행은 크게 치우치지 않고 서로 무난하게 맞물려 — 평상시엔 편안하고, 극적인 불꽃보다 잔잔한 안정 쪽이 잘 맞는 조합이야.');
+    if (m.comp > 2) p3 += ' 이 정도로 서로의 빈 곳을 채워 주는 조합은 흔치 않아 — 둘이 있으면 못 할 게 없는 환상의 팀이야!';
     var fillBullets = fill.length ? fill.map(function (t) { return { t: '보완:', d: t + '. 내게 없는 걸 상대에게서 배우고, 상대가 도우면 도움을 말로 고마워해 — 보완은 서로 알고 있을 때만 오래 가.' }; }) : [{ t: '보완:', d: '두 사람의 오행 비율이 크게 엇갈리지 않아 — 서로 비슷하게 채워 주는 무난한 조합이야. 비슷한 만큼 서로의 상태를 빨리 알아채니, 지칠 때는 먼저 "나 좀 쉬어갈게"라고 말해 주기.' }];
     var clashBullets = clash.length ? clash.map(function (t) { return { t: '부딪힘:', d: t + '. 이 지점은 서로 고치려 들면 지치니, "나는 이런 때 예민해"라고 미리 알려 두는 쪽이 빠르다.' }; }) : [{ t: '부딪힘:', d: '오행에서 크게 겹치는 구간은 없어 — 갈등은 기운보다 말버릇에서 생기기 쉬워. 화났을 때 튀어나오는 말 한 가지씩만 점검해도 체감이 달라져.' }];
 
@@ -5417,10 +5834,17 @@ var WH_REPORT = (function () {
         (sc.glossary || []).forEach(function (g) { add(g.t); add(g.d); });
         (sc.rooms || []).forEach(function (r) { add(r.room); add(r.d); });
         add(sc.roomsCap || '');
-        (sc.houseOverlay || []).forEach(function (o) { add(o.dir); add(o.scene); add(o.why); add(o.note || ''); });
+        (sc.houseOverlay || []).forEach(function (o) { add(o.dir); add(o.scene); add(o.why); add(o.note || ''); add(o.praise || ''); });
         add(sc.houseOverlayCap || '');
+        add(sc.tldr || '');
+        (sc.sipsinCards || []).forEach(function (cd) {
+          add(cd.who); add(cd.sub || '');
+          (cd.positions || []).forEach(function (p) { add(p.label); add(p.han); add(p.sipsin); });
+          (cd.chips || []).forEach(function (ch) { add(ch.name); });
+        });
       });
     }
+    if (rp.totalScore) { add(rp.totalScore.tier); add(rp.totalScore.desc); add(rp.totalScore.praise); }
     if (kind === 'kakao') {
       rp.quickPokes.forEach(add);
       rp.deep.forEach(function (d) {
@@ -5436,6 +5860,10 @@ var WH_REPORT = (function () {
       }
       rp.quote && add(rp.quote);
       rp.tempVerdict && add(rp.tempVerdict);
+    } else if (rp.finale) {
+      add(rp.finale.badge);
+      (rp.finale.paras || []).forEach(add);
+      add(rp.finale.oneThing); add(rp.finale.cheer);
     }
     return s.replace(/\s+/g, '').length;
   }
@@ -5460,7 +5888,15 @@ var WH_REPORT = (function () {
     placeOf: placeOf,
     _terms: TERMS,
     _houseRooms: HOUSE_ROOMS,
-    _houseOverlayScene: HOUSE_OVERLAY_SCENE
+    _houseOverlayScene: HOUSE_OVERLAY_SCENE,
+    _houseMap: HOUSE_MAP,
+    _houseMapHTML: rptHouseMapHTML,
+    _calcSipsin: calcSipsin,
+    _calcBranchSipsin: calcBranchSipsin,
+    _sipsinProfile: sipsinProfile,
+    _sipsinNames: SIPSIN_NAMES,
+    _sipsinEasy: SIPSIN_EASY,
+    _spouseStarText: spouseStarText
   };
 })();
 
@@ -5553,6 +5989,7 @@ function whRestoreInputs(product, inputs) {
   if (product === 'saju') {
     setDate('saju-date', inputs.birthDate);
     setTime('saju-time', 'saju-time-unknown', inputs.birthTime);
+    if (typeof whSetGender === 'function') whSetGender('saju-gender', inputs.gender);
   } else if (product === 'match') {
     setDate('me-date', inputs.meDate);
     setTime('me-time', 'me-time-unknown', inputs.meTime);
@@ -5560,6 +5997,10 @@ function whRestoreInputs(product, inputs) {
     setTime('you-time', 'you-time-unknown', inputs.youTime);
     setPlace('me', inputs.mePlace);
     setPlace('you', inputs.youPlace);
+    if (typeof whSetGender === 'function') {
+      whSetGender('me-gender', inputs.meGender);
+      whSetGender('you-gender', inputs.youGender);
+    }
   }
   if (typeof whSyncTimeToggles === 'function') whSyncTimeToggles();
   if (typeof whSyncPlaceUI === 'function') whSyncPlaceUI();
@@ -5839,6 +6280,9 @@ function rptSectionHTML(sc, seenGloss) {
     h += '<p class="rpt-tldr"><span class="rpt-tldr-k">한 줄 요약</span><span class="rpt-tldr-v">' + esc(tldr) + '</span></p>';
   }
 
+  /* 12칸 방 지도 + 나●/상대● 핀 (08번 하우스 섹션 상단) */
+  if (sc.housePins) h += WH_REPORT._houseMapHTML(sc.housePins);
+
   /* 태양-하우스 오버레이 장면 비유 카드 2장 (실제 계산된 방 번호) */
   if (sc.houseOverlay && sc.houseOverlay.length) {
     h += '<h4 class="rpt-subh">🏠 태양이 어느 방에 쏙 들어갔나 — 생생한 장면 비유</h4><div class="rpt-ovl">';
@@ -5849,6 +6293,7 @@ function rptSectionHTML(sc, seenGloss) {
         '<p class="rpt-ovl-tag">[생생한 장면 비유]</p>' +
         '<p class="rpt-ovl-scene">' + esc(ov.scene) + '</p>' +
         '<p class="rpt-ovl-why">' + esc(ov.why) + '</p>' +
+        (ov.praise ? '<p class="rpt-ovl-praise">🔥 ' + esc(ov.praise) + '</p>' : '') +
         (ov.note ? '<p class="rpt-ovl-note">' + esc(ov.note) + '</p>' : '') +
         '</div>';
     }
@@ -5856,13 +6301,14 @@ function rptSectionHTML(sc, seenGloss) {
     if (sc.houseOverlayCap) h += '<p class="rpt-ovl-cap">' + esc(sc.houseOverlayCap) + '</p>';
   }
 
-  if (paras.length) {
+  var foldParas = !!sc.foldParas;
+  if (paras.length && !foldParas) {
     for (var i = 0; i < paras.length; i++) {
       var chunks = whSplitParagraphs(paras[i]);
       for (var ci = 0; ci < chunks.length; ci++) h += '<p class="rpt-p">' + esc(chunks[ci]) + '</p>';
     }
   }
-  if (hasRooms) {
+  if (hasRooms && !sc.roomsFold) {
     h += '<h4 class="rpt-subh">🏠 1~12하우스 한눈에 — 무슨 방인지</h4><div class="rpt-rooms">';
     for (var ri = 0; ri < sc.rooms.length; ri++) {
       var ro = sc.rooms[ri];
@@ -5874,6 +6320,55 @@ function rptSectionHTML(sc, seenGloss) {
     }
     h += '</div>';
     if (sc.roomsCap) h += '<p class="rpt-rooms-cap">' + esc(sc.roomsCap) + '</p>';
+  }
+  /* 긴 계산 원리·ASC·Whole Sign·1~12 방 설명은 details 안에 접기 (본문 분량 그대로 유지) */
+  if (foldParas || (sc.detailsRooms && sc.detailsRooms.length)) {
+    h += '<details class="rpt-details"><summary>▾ 계산 원리 · 1~12 전체 방 자세히 보기</summary><div class="rpt-details-b">';
+    if (foldParas) {
+      for (var pi2 = 0; pi2 < paras.length; pi2++) {
+        var pchunks = whSplitParagraphs(paras[pi2]);
+        for (var pci = 0; pci < pchunks.length; pci++) h += '<p class="rpt-p">' + esc(pchunks[pci]) + '</p>';
+      }
+    }
+    if (sc.detailsRooms && sc.detailsRooms.length) {
+      h += '<h4 class="rpt-subh">🏠 1~12하우스 한눈에 — 무슨 방인지</h4><div class="rpt-rooms">';
+      for (var dri = 0; dri < sc.detailsRooms.length; dri++) {
+        var dro = sc.detailsRooms[dri];
+        h += '<div class="rpt-room' + (dro.core ? ' is-core' : '') + '">' +
+          '<span class="rpt-room-n">' + dro.n + '하우스</span>' +
+          '<b class="rpt-room-t">' + esc(dro.room) + '</b>' +
+          '<p class="rpt-room-d">' + esc(dro.d) + '</p>' +
+          (dro.core ? '<span class="rpt-room-tag">★ 핵심 6하우스</span>' : '') + '</div>';
+      }
+      h += '</div>';
+      if (sc.detailsRoomsCap) h += '<p class="rpt-rooms-cap">' + esc(sc.detailsRoomsCap) + '</p>';
+    }
+    h += '</div></details>';
+  }
+  if (sc.sipsinCards && sc.sipsinCards.length) {
+    h += '<div class="rpt-sipsin-wrap">';
+    for (var si2 = 0; si2 < sc.sipsinCards.length; si2++) {
+      var card = sc.sipsinCards[si2];
+      h += '<div class="rpt-sipsin-card"><p class="rpt-sipsin-who">' + esc(card.who) + ' — ' + esc(card.sub || '') + '</p>';
+      if (card.positions && card.positions.length) {
+        var psBits = [];
+        for (var pj = 0; pj < card.positions.length; pj++) {
+          var po = card.positions[pj];
+          psBits.push(esc(po.label) + ' ' + esc(po.han) + ' → <b>' + esc(po.sipsin) + '</b>');
+        }
+        h += '<p class="rpt-sipsin-pos">' + psBits.join(' · ') + '</p>';
+      }
+      if (card.chips && card.chips.length) {
+        h += '<div class="rpt-sipsin-chips">';
+        for (var cj = 0; cj < card.chips.length; cj++) {
+          var ch = card.chips[cj];
+          h += '<span class="rpt-schip' + (ch.n > 0 ? ' is-on' : '') + (ch.spouse ? ' is-spouse' : '') + '">' + esc(ch.name) + ' <small>' + ch.n + '</small></span>';
+        }
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
   }
   if (hasFortune) {
     h += '<div class="rpt-fortune">';
@@ -5895,7 +6390,7 @@ function rptSectionHTML(sc, seenGloss) {
     h += '</dl></div>';
   }
   if (bullets.length) {
-    if (paras.length || hasRooms || hasFortune || hasGloss) h += '<hr class="rpt-rule">';
+    if (paras.length || hasRooms || hasFortune || hasGloss || sc.housePins || (sc.sipsinCards && sc.sipsinCards.length)) h += '<hr class="rpt-rule">';
     h += '<ul class="rpt-ul">';
     for (var j = 0; j < bullets.length; j++) {
       var b = bullets[j];
@@ -5906,6 +6401,32 @@ function rptSectionHTML(sc, seenGloss) {
   return h + '</section>';
 }
 
+/* 🏆 전체 궁합 점수 최상단 배너 — 기존 sc.total 정확히 재사용 */
+function rptScoreBannerHTML(ts) {
+  if (!ts) return '';
+  var n = Math.max(0, Math.min(100, Number(ts.score) || 0));
+  return '<div class="rpt-score-banner">' +
+    '<p class="rpt-score-k">🏆 전체 궁합 점수</p>' +
+    '<p class="rpt-score-big"><span class="rpt-score-num">' + n + '</span><span class="rpt-score-of">점 / 100점</span></p>' +
+    '<div class="rpt-score-track" role="img" aria-label="전체 궁합 점수 ' + n + '점 / 100점"><i style="width:' + Math.max(4, n) + '%"></i></div>' +
+    '<p class="rpt-score-meta"><span class="rpt-score-badge">' + esc(ts.tier || '') + '</span><span class="rpt-score-praise">' + esc(ts.praise || ts.desc || '') + '</span></p>' +
+    '</div>';
+}
+
+/* 👵 월하할매의 마지막 한마디 (통합 궁합 풀리포트 맨 마지막 카드) */
+function rptFinaleSectionHTML(f, num) {
+  if (!f) return '';
+  var h = '<section class="rpt-sec rpt-finale"><div class="rpt-sec-h"><h3 class="rpt-sec-t"><span class="rpt-sec-n">' + esc(num) + '</span>👵 월하할매의 마지막 한마디</h3><span class="rpt-chip">' + esc(f.badge || '') + '</span></div>';
+  var paras = f.paras || [];
+  for (var i = 0; i < paras.length; i++) {
+    var chunks = whSplitParagraphs(paras[i]);
+    for (var ci = 0; ci < chunks.length; ci++) h += '<p class="rpt-p">' + esc(chunks[ci]) + '</p>';
+  }
+  h += '<div class="rpt-finale-one"><p class="rpt-finale-one-k">🌙 오늘 딱 하나만 해볼 것</p><p class="rpt-finale-one-v">' + esc(f.oneThing) + '</p></div>';
+  h += '<p class="rpt-finale-cheer">' + esc(f.cheer) + '</p>';
+  return h + '</section>';
+}
+
 function rptReportHTML(rp) {
   var h = '';
   h += '<div class="rpt-bar"><span class="rpt-pill">' + esc(rp.pill) + '</span><button type="button" class="pay-close rpt-close" data-rpt-close aria-label="리포트 닫기">✕</button></div>';
@@ -5913,6 +6434,7 @@ function rptReportHTML(rp) {
     '<p class="rpt-kicker">' + esc(rp.kicker) + ' ' + whModeChip() + '</p>' +
     '<h2 class="rpt-title" id="rpt-title">' + esc(rp.title) + '</h2>' +
     '<p class="rpt-sub">' + esc(rp.sub) + '</p></div></div>';
+  if (rp.totalScore) h += rptScoreBannerHTML(rp.totalScore);
   h += rptStripHTML(rp.stats);
   if (rp.placeNote) h += rptPlaceHTML(rp.placeNote);
   h += '<div class="rpt-quote"><p class="rpt-quote-k">' + esc(rp.quoteTitle) + '</p><p class="rpt-quote-t">' + esc(rp.quote) + '</p></div>';
@@ -5920,6 +6442,7 @@ function rptReportHTML(rp) {
   var secs = rp.sections || [];
   var seenGloss = Object.create(null);
   for (var i = 0; i < secs.length; i++) h += rptSectionHTML(secs[i], seenGloss);
+  if (rp.finale) h += rptFinaleSectionHTML(rp.finale, (secs.length < 10 ? '0' : '') + secs.length);
   h += rptActionsHTML();
   h += rptFooterHTML();
   return h;
@@ -6207,7 +6730,7 @@ function sajuLockedCardHTML(s) {
       '<p class="lk-blur blurred" aria-hidden="true">' + esc(l.hook) + '</p></li>';
   }
   return '<section class="card locked span-2" aria-label="잠긴 정밀 풀리포트">' +
-    '<div class="locked-head"><span class="locked-badge">' + LOCK_SVG + '잠긴 정밀 풀리포트</span><span class="locked-hint">8섹션 · 약 ' + lk.chars.toLocaleString() + '자</span></div>' +
+    '<div class="locked-head"><span class="locked-badge">' + LOCK_SVG + '잠긴 정밀 풀리포트</span><span class="locked-hint">' + lk.locks.length + '섹션 · 약 ' + lk.chars.toLocaleString() + '자</span></div>' +
     '<p class="lk-cliff">' + esc(lk.cliff) + '</p>' +
     '<ul class="lk-locks">' + locksHTML + '</ul>' +
     '<div class="locked-cta">' +
@@ -6215,8 +6738,8 @@ function sajuLockedCardHTML(s) {
       whDemoLink('saju', '결제 후 전체 화면 미리보기', '결제 후 전체 화면 미리보기 · 현재 입력값') +
     '</div>' +
     '<p class="cta-note">' + (whIsDemo()
-      ? '검수 데모 모드 — 지금 입력한 생년월일 그대로 전체 리포트(8섹션 약 ' + lk.chars.toLocaleString() + '자)가 열려요.'
-      : '결제하면 위 8섹션 전체(약 ' + lk.chars.toLocaleString() + '자)를 이 화면에서 열람해요. 예시는 1998-05-15 샘플 기준이에요.') + '</p>' +
+      ? '검수 데모 모드 — 지금 입력한 생년월일 그대로 전체 리포트(' + lk.locks.length + '섹션 약 ' + lk.chars.toLocaleString() + '자)가 열려요.'
+      : '결제하면 위 ' + lk.locks.length + '섹션 전체(약 ' + lk.chars.toLocaleString() + '자)를 이 화면에서 열람해요. 예시는 1998-05-15 샘플 기준이에요.') + '</p>' +
   '</section>';
 }
 
@@ -6303,6 +6826,7 @@ function renderSaju() {
   var y = parts[0], mo = parts[1], d = parts[2];
   var hour = whReadHour('saju-time', 'saju-time-unknown');
   var s = getSaju(y, mo, d, hour);
+  s.gender = whReadGender('saju-gender');
   var il = ILGAN_DATA[s.ilgan];
   var totalChar = s.elemCounts.reduce(function (a, b) { return a + b; }, 0);
   var maxC = Math.max.apply(null, s.elemCounts);
@@ -6371,6 +6895,8 @@ function renderMatch() {
   if (pa.length !== 3 || pb.length !== 3 || pa.some(isNaN) || pb.some(isNaN)) { out.innerHTML = ''; return; }
   var a = whAttachPlace(getSaju(pa[0], pa[1], pa[2], whReadHour('me-time', 'me-time-unknown')), whResolvePlace('me'));
   var b = whAttachPlace(getSaju(pb[0], pb[1], pb[2], whReadHour('you-time', 'you-time-unknown')), whResolvePlace('you'));
+  a.gender = whReadGender('me-gender');
+  b.gender = whReadGender('you-gender');
   var m = analyzeMatch(a, b);
   var sc = m.scores;
   var plA = a.place, plB = b.place;
@@ -6490,8 +7016,10 @@ function whBuildReport(kind) {
       var parts = (dEl && dEl.value) ? dEl.value.split('-').map(Number) : [1998, 5, 15];
       if (parts.length !== 3 || parts.some(isNaN)) parts = [1998, 5, 15];
       s = getSaju(parts[0], parts[1], parts[2], whReadHour('saju-time', 'saju-time-unknown'));
+      s.gender = whReadGender('saju-gender');
     } else {
       s = whSampleSaju();
+      s.gender = '';
     }
     return { type: 'generic', rp: WH_REPORT.sajuReport(s) };
   }
@@ -6504,9 +7032,13 @@ function whBuildReport(kind) {
       if (pb.length !== 3 || pb.some(isNaN)) pb = [1996, 11, 8];
       a = whAttachPlace(getSaju(pa[0], pa[1], pa[2], whReadHour('me-time', 'me-time-unknown')), whResolvePlace('me'));
       b = whAttachPlace(getSaju(pb[0], pb[1], pb[2], whReadHour('you-time', 'you-time-unknown')), whResolvePlace('you'));
+      a.gender = whReadGender('me-gender');
+      b.gender = whReadGender('you-gender');
     } else {
       a = whAttachPlace(getSaju(1998, 5, 15, null), { code: 'seoul', name: whPlaceName(WH_SEOUL_PLACE), shortName: '서울', lat: WH_SEOUL_PLACE.lat, lon: WH_SEOUL_PLACE.lon, custom: false, ok: true, warn: '' });
       b = whAttachPlace(getSaju(1996, 11, 8, null), { code: 'seoul', name: whPlaceName(WH_SEOUL_PLACE), shortName: '서울', lat: WH_SEOUL_PLACE.lat, lon: WH_SEOUL_PLACE.lon, custom: false, ok: true, warn: '' });
+      a.gender = '';
+      b.gender = '';
     }
     var mm = analyzeMatch(a, b);
     var rp = kind === 'match' ? WH_REPORT.matchReport(a, b, mm)
