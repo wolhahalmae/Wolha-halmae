@@ -1610,7 +1610,11 @@ input.place-input:focus { outline: none; border-color: var(--gold); box-shadow: 
 /* ── 자동 잠금해제 백엔드 (Cloudflare Worker) ── */
 var WH_WORKER = 'https://wolha-unlock-backend.wolha-unlock.workers.dev';
 var WH_PAID_KEY = 'wh-paid-v1';
+var WH_PENDING_KEY = 'wh-pending-order-v1';
 var WH_KAKAO_LOCAL_KEY = 'wh-kakao-chat-v1';
+/* 결제 직후 확인 폴링 간격(ms): 0초 → 2 → 2 → 3 → 3 → 4 → 4 → 5 → 5 → 6 → 6 → 7 → 7 → 8 → 8 → 10 → 10초, 합계 약 90초.
+   PayApp 웹훅 지연(수초) + Cloudflare KV 전파 지연(최대 60초)을 모두 기다린다. */
+var WH_POLL_DELAYS = [0, 2000, 2000, 3000, 3000, 4000, 4000, 5000, 5000, 6000, 6000, 7000, 7000, 8000, 8000, 10000, 10000];
 
 /* =====================================================================
    출생지(태어난 곳) 목록 · 좌표 — 상승궁(ASC) 계산에 사용
@@ -3378,7 +3382,10 @@ function whStartPayment() {
   }).then(function (r) {
     return r.json().catch(function () { return {}; });
   }).then(function (d) {
-    if (d && d.ok && d.payurl) { window.location.href = d.payurl; return; }
+    if (d && d.ok && d.payurl) {
+      whSavePending({ order_id: d.order_id, product: product, ts: Date.now() });
+      window.location.href = d.payurl; return;
+    }
     var msg = (d && d.message) ? d.message : '결제 요청을 준비하지 못했어요.';
     throw new Error(msg);
   }).catch(function (e) {
@@ -5935,6 +5942,24 @@ function whPaidFor(kind) {
 function whHasPaidFor(kind) { return !!whPaidFor(kind); }
 function whIsUnlocked(kind) { return whIsDemo() || whHasPaidFor(kind); }
 
+/* ── 결제 직전 저장해 두는 대기 주문 (뒤로가기·재방문 시 자동 회복용) ── */
+function whSavePending(rec) {
+  if (!rec || !/^wh_[0-9a-f]{32}$/.test(String(rec.order_id || ''))) return;
+  try { localStorage.setItem(WH_PENDING_KEY, JSON.stringify({ order_id: rec.order_id, product: rec.product || '', ts: rec.ts || Date.now() })); } catch (e) {}
+}
+function whLoadPending() {
+  try {
+    var raw = localStorage.getItem(WH_PENDING_KEY);
+    var o = raw ? JSON.parse(raw) : null;
+    if (!o || !/^wh_[0-9a-f]{32}$/.test(String(o.order_id || ''))) return null;
+    if (Date.now() - Number(o.ts || 0) > 24 * 3600 * 1000) return null;
+    return o;
+  } catch (e) { return null; }
+}
+function whClearPending() {
+  try { localStorage.removeItem(WH_PENDING_KEY); } catch (e) {}
+}
+
 function whLoadKakaoLocal() {
   try {
     var raw = localStorage.getItem(WH_KAKAO_LOCAL_KEY);
@@ -6029,8 +6054,9 @@ function whCheckOrderOnce(orderId) {
   return fetch(WH_WORKER + '/api/check-order?order_id=' + encodeURIComponent(orderId), { method: 'GET' })
     .then(function (r) { return r.json().catch(function () { return {}; }); });
 }
-/* 결제 직후 feedbackurl 지연 대비: 0초 → 3초 → 3초 → 4초 (최대 약 10초) */
+/* 결제 후 feedbackurl 지연 + KV 전파 지연 대비: WH_POLL_DELAYS(약 90초) 동안 확인 */
 function whAwaitPaid(orderId, delays) {
+  delays = delays || WH_POLL_DELAYS;
   return new Promise(function (resolve) {
     var i = 0;
     function next() {
@@ -6047,6 +6073,24 @@ function whAwaitPaid(orderId, delays) {
     }
     next();
   });
+}
+
+/* 결제 확인 완료(PAID) 처리: 권한 저장 → 입력값 복원 → 풀리포트 열기 */
+function whApplyPaid(orderId, d) {
+  var product = (d.product === 'match' || d.product === 'kakao' || d.product === 'saju') ? d.product : 'saju';
+  whSavePaid({
+    order_id: orderId,
+    product: product,
+    amount: d.amount || null,
+    paid_at: d.paid_at || null,
+    inputs: d.inputs || {},
+    saved_at: Date.now()
+  });
+  whClearPending();
+  whRestoreInputs(product, d.inputs || {});
+  whRemoveNotice();
+  try { if (location.search) history.replaceState(null, '', location.pathname); } catch (e) {}
+  whOpenPaidReport(product);
 }
 
 function whOpenPaidReport(product) {
@@ -6079,34 +6123,40 @@ function whInitPaidState() {
   /* 페이앱 결제 후 복귀: ?paid=1&order_id=wh_… → 서버로 결제 확인 → 잠금 해제 */
   var q = (typeof location !== 'undefined' && location.search) ? location.search : '';
   var m = /[?&](?:order_id|paid_order|paid_order_id)=(wh_[0-9a-f]{32})/.exec(q);
-  if (!m) return;
-  var orderId = m[1];
-  whShowNotice('⏳ 결제를 확인하고 있어요… 잠시만 기다려 주세요.');
-  whAwaitPaid(orderId, [0, 3000, 3000, 4000]).then(function (d) {
-    if (d && d.paid === true) {
-      var product = (d.product === 'match' || d.product === 'kakao' || d.product === 'saju') ? d.product : 'saju';
-      whSavePaid({
-        order_id: orderId,
-        product: product,
-        amount: d.amount || null,
-        paid_at: d.paid_at || null,
-        inputs: d.inputs || {},
-        saved_at: Date.now()
-      });
-      whRestoreInputs(product, d.inputs || {});
-      whRemoveNotice();
-      try { history.replaceState(null, '', location.pathname); } catch (e) {}
-      whOpenPaidReport(product);
-      return;
+  if (m) {
+    var orderId = m[1];
+    whShowNotice('⏳ 결제를 확인하고 있어요… 최대 1분 정도 걸릴 수 있어요. 창을 닫지 말아 주세요.');
+    whAwaitPaid(orderId, WH_POLL_DELAYS).then(function (d) {
+      if (d && d.paid === true) { whApplyPaid(orderId, d); return; }
+      var st = d && d.status;
+      var msg = (st === 'CANCELED' || st === 'CANCELED_REQ') ? '결제가 취소된 건이에요.'
+        : (st === 'NOT_FOUND') ? '결제 기록을 찾지 못했어요. 결제를 마쳤다면 잠시 후 새로고침해 주세요.'
+        : '결제 승인이 아직 확인되지 않았어요. 결제를 마쳤다면 몇 초 뒤 새로고침해 주세요.';
+      whShowNotice('⚠️ ' + msg + ' <button type="button" class="wh-notice-btn" id="wh-retry-check">다시 확인</button>');
+      var rb = document.getElementById('wh-retry-check');
+      if (rb) rb.addEventListener('click', function () { try { location.reload(); } catch (e) {} });
+    });
+    return;
+  }
+
+  /* order_id 없이 돌아온 경우(뒤로가기·창 닫고 재방문·새로고침): 저장해 둔 대기 주문으로 자동 회복 */
+  function whTryPending() {
+    var pend = whLoadPending();
+    if (!pend) return;
+    if (whPaidFor(pend.product)) { whClearPending(); return; }
+    whCheckOrderOnce(pend.order_id).then(function (d) {
+      if (d && d.paid === true) whApplyPaid(pend.order_id, d);
+      else if (d && (d.status === 'CANCELED' || d.status === 'CANCELED_REQ' || d.status === 'NOT_FOUND')) whClearPending();
+    }).catch(function () {});
+  }
+  whTryPending();
+  try {
+    if (!window.__whPendingHooked) {
+      window.__whPendingHooked = true;
+      window.addEventListener('pageshow', function (ev) { if (ev && ev.persisted) whTryPending(); });
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') whTryPending(); });
     }
-    var st = d && d.status;
-    var msg = (st === 'CANCELED' || st === 'CANCELED_REQ') ? '결제가 취소된 건이에요.'
-      : (st === 'NOT_FOUND') ? '결제 기록을 찾지 못했어요. 결제를 마쳤다면 잠시 후 새로고침해 주세요.'
-      : '결제 승인이 아직 확인되지 않았어요. 결제를 마쳤다면 몇 초 뒤 새로고침해 주세요.';
-    whShowNotice('⚠️ ' + msg + ' <button type="button" class="wh-notice-btn" id="wh-retry-check">다시 확인</button>');
-    var rb = document.getElementById('wh-retry-check');
-    if (rb) rb.addEventListener('click', function () { try { location.reload(); } catch (e) {} });
-  });
+  } catch (e) {}
 }
 
 function whModeChip() {
