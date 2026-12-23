@@ -5688,7 +5688,7 @@ function rptPlaceHTML(pl) {
   return h + '</div>';
 }
 
-function rptSectionHTML(sc) {
+function rptSectionHTML(sc, seenGloss) {
   var h = '<section class="rpt-sec">';
   h += '<div class="rpt-sec-h"><h3 class="rpt-sec-t"><span class="rpt-sec-n">' + esc(sc.n) + '</span>' + esc(sc.title) + '</h3>' +
     (sc.badge ? '<span class="rpt-chip">' + esc(sc.badge) + '</span>' : '') + '</div>';
@@ -5696,7 +5696,17 @@ function rptSectionHTML(sc) {
   var bullets = sc.bullets || [];
   var hasFortune = !!(sc.fortune && sc.fortune.length);
   var hasRooms = !!(sc.rooms && sc.rooms.length);
-  var hasGloss = !!(sc.glossary && sc.glossary.length);
+  var glossList = [];
+  if (sc.glossary && sc.glossary.length) {
+    for (var gfi = 0; gfi < sc.glossary.length; gfi++) {
+      var gf = sc.glossary[gfi];
+      var gk = gf && gf.t ? String(gf.t).trim() : '';
+      if (!gk || (seenGloss && seenGloss[gk])) continue;
+      if (seenGloss) seenGloss[gk] = 1;
+      glossList.push(gf);
+    }
+  }
+  var hasGloss = glossList.length > 0;
 
   /* 핵심 한 줄 요약 카드 — 섹션 첫 문장에서 뽑아 맨 위에 배치 */
   var tldrSrc = '';
@@ -5740,8 +5750,8 @@ function rptSectionHTML(sc) {
   }
   if (hasGloss) {
     h += '<hr class="rpt-rule"><div class="rpt-gloss"><p class="rpt-gloss-h">📖 잠깐! 이 말은 무슨 뜻?</p><dl class="rpt-gloss-list">';
-    for (var gi = 0; gi < sc.glossary.length; gi++) {
-      var g = sc.glossary[gi];
+    for (var gi = 0; gi < glossList.length; gi++) {
+      var g = glossList[gi];
       h += '<div class="rpt-gloss-i"><dt>' + esc(g.t) + '</dt><dd>' + esc(g.d) + '</dd></div>';
     }
     h += '</dl></div>';
@@ -5770,7 +5780,8 @@ function rptReportHTML(rp) {
   h += '<div class="rpt-quote"><p class="rpt-quote-k">' + esc(rp.quoteTitle) + '</p><p class="rpt-quote-t">' + esc(rp.quote) + '</p></div>';
   if (rp.gauges) h += rptGaugesHTML(rp.gauges, rp.gaugeNote);
   var secs = rp.sections || [];
-  for (var i = 0; i < secs.length; i++) h += rptSectionHTML(secs[i]);
+  var seenGloss = Object.create(null);
+  for (var i = 0; i < secs.length; i++) h += rptSectionHTML(secs[i], seenGloss);
   h += rptActionsHTML();
   h += rptFooterHTML();
   return h;
