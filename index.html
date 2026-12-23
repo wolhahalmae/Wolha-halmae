@@ -989,7 +989,7 @@ button.pay-option { width: 100%; font: inherit; text-align: left; cursor: pointe
   #report-modal .rpt-hdr, #report-modal .rpt-strip, #report-modal .rpt-card, #report-modal .rpt-sec,
   #report-modal .rpt-duo-col, #report-modal .rpt-react-i, #report-modal .rpt-fact, #report-modal .rpt-part,
   #report-modal .rpt-fortune-i, #report-modal .rpt-place, #report-modal .rpt-gloss, #report-modal .rpt-room,
-  #report-modal .rpt-tldr, #report-modal .rpt-finale-one {
+  #report-modal .rpt-tldr, #report-modal .rpt-finale-one, #report-modal .rpt-ovl-card {
     background: #fff !important; border-color: #bbb !important; box-shadow: none !important;
   }
   #report-modal .rpt-finale { background: #fff !important; border-color: #9a6b7c !important; }
@@ -1003,10 +1003,13 @@ button.pay-option { width: 100%; font: inherit; text-align: left; cursor: pointe
   #report-modal .rpt-duo-row b, #report-modal .rpt-react-v b, #report-modal .rpt-fact b, #report-modal .rpt-temtv,
   #report-modal .rpt-check li, #report-modal .rpt-part b, #report-modal .rpt-place-row, #report-modal .rpt-place-row b,
   #report-modal .rpt-gloss-i, #report-modal .rpt-gloss-i dt, #report-modal .rpt-room-t, #report-modal .rpt-room-n,
-  #report-modal .rpt-tldr, #report-modal .rpt-tldr-v, #report-modal .rpt-finale-one-v, #report-modal .rpt-finale-cheer { color: #111 !important; }
+  #report-modal .rpt-tldr, #report-modal .rpt-tldr-v, #report-modal .rpt-finale-one-v, #report-modal .rpt-finale-cheer,
+  #report-modal .rpt-ovl-dir, #report-modal .rpt-ovl-scene { color: #111 !important; }
   #report-modal .rpt-place-k, #report-modal .rpt-gloss-h, #report-modal .rpt-finale-one-k { color: #6b4e12 !important; }
-  #report-modal .rpt-place-d, #report-modal .rpt-room-d, #report-modal .rpt-rooms-cap { color: #444 !important; }
-  #report-modal .rpt-tldr-k { background: #f3ead6 !important; color: #6b4e12 !important; }
+  #report-modal .rpt-place-d, #report-modal .rpt-room-d, #report-modal .rpt-rooms-cap,
+  #report-modal .rpt-ovl-why, #report-modal .rpt-ovl-note, #report-modal .rpt-ovl-cap { color: #444 !important; }
+  #report-modal .rpt-tldr-k, #report-modal .rpt-ovl-tag { background: #f3ead6 !important; color: #6b4e12 !important; }
+  #report-modal .rpt-ovl-card { border-color: #b8904e !important; }
   #report-modal .rpt-kicker, #report-modal .rpt-sub, #report-modal .rpt-cell-l, #report-modal .rpt-cell-s,
   #report-modal .rpt-note, #report-modal .rpt-legend, #report-modal .rpt-foot p, #report-modal .rpt-duo-row,
   #report-modal .rpt-fact span, #report-modal .rpt-fact small, #report-modal .rpt-part span { color: #444 !important; }
@@ -1017,7 +1020,8 @@ button.pay-option { width: 100%; font: inherit; text-align: left; cursor: pointe
   #report-modal .rpt-chip, #report-modal .rpt-mode { background: #f3ead6 !important; color: #6b4e12 !important; border-color: #b8904e !important; }
   #report-modal .rpt-track { background: #e6e6e6 !important; border: 1px solid #bbb; }
   #report-modal .rpt-sec, #report-modal .rpt-quote, #report-modal .rpt-hdr, #report-modal .rpt-strip { break-inside: avoid; page-break-inside: avoid; }
-  #report-modal .rpt-room, #report-modal .rpt-gloss-i, #report-modal .rpt-tldr, #report-modal .rpt-finale-one, #report-modal .rpt-place { break-inside: avoid; page-break-inside: avoid; }
+  #report-modal .rpt-room, #report-modal .rpt-gloss-i, #report-modal .rpt-tldr, #report-modal .rpt-finale-one, #report-modal .rpt-place,
+  #report-modal .rpt-ovl-card { break-inside: avoid; page-break-inside: avoid; }
 }
 
 /* =====================================================================
@@ -1109,6 +1113,23 @@ input.place-input:focus { outline: none; border-color: var(--gold); box-shadow: 
 }
 .rpt-rooms-cap { font-size: 11.5px; color: var(--dim); line-height: 1.5; margin: 2px 0 0; word-break: keep-all; }
 .rpt-rooms-cap b { color: var(--gold-soft); }
+
+/* 태양-하우스 오버레이 장면 비유 카드 2장 */
+.rpt-ovl { display: grid; grid-template-columns: 1fr; gap: 9px; margin: 8px 0 6px; }
+.rpt-ovl-card {
+  border: 1px solid rgba(226, 190, 118, 0.6); border-radius: 14px; padding: 12px 13px;
+  background: linear-gradient(180deg, rgba(226, 190, 118, 0.13), rgba(11, 14, 30, 0.55));
+  min-width: 0;
+}
+.rpt-ovl-dir { font-size: 13px; font-weight: 800; color: #fff4dd; line-height: 1.45; word-break: keep-all; }
+.rpt-ovl-tag {
+  display: inline-block; margin-top: 7px; font-size: 10.5px; font-weight: 800; color: #1c1305;
+  background: linear-gradient(135deg, #f3d693, #d7ab60); border-radius: 999px; padding: 2px 8px; letter-spacing: 0.01em;
+}
+.rpt-ovl-scene { font-size: 14px; font-weight: 700; color: #fff4dd; line-height: 1.66; margin-top: 6px; word-break: keep-all; }
+.rpt-ovl-why { font-size: 12px; color: var(--dim); line-height: 1.6; margin-top: 6px; word-break: keep-all; }
+.rpt-ovl-note { font-size: 10.5px; color: #ffd9a8; line-height: 1.45; margin-top: 6px; word-break: keep-all; }
+.rpt-ovl-cap { font-size: 11.5px; color: var(--dim); line-height: 1.5; margin: 2px 0 10px; word-break: keep-all; }
 
 /* 가독성: 핵심 한 줄 요약 · 구분선 · 마지막 한마디 카드 */
 .rpt-tldr {
@@ -3725,6 +3746,76 @@ var WH_REPORT = (function () {
     { n: 12, room: '혼자만의 충전 · 무의식 방', d: '혼자 조용히 쉬는 시간, 숨겨 둔 마음, 잠과 꿈, 놓아 주고 비우는 법.', core: false }
   ];
 
+  /* 태양-하우스 오버레이 장면 비유 — "A의 태양이 B의 N하우스에 들어갔을 때"
+     · scene: {X} 자리에 그 방 주인의 말('상대의' 또는 '내')이 들어가. (내 태양→상대 방이면 '상대의', 상대 태양→내 방이면 '내')
+     · why(속뜻 해설): {ME} = 방에 들어간 태양 쪽 사람, {YOU} = 그 방의 주인.
+       (카드 1 '나 → 상대': ME=나·YOU=상대 / 카드 2 '상대 → 나': ME=상대·YOU=나) */
+  var HOUSE_OVERLAY_SCENE = {
+    1: {
+      room: '첫인상 · 나의 겉모습 방',
+      scene: "{X} 현관문을 열고 거실 정가운데 서 있는 격이야. 첫인상부터 '어, 이 사람 뭐지?' 하고 시선이 확 꽂혀.",
+      why: "1하우스는 사람이 가장 먼저 보는 '현관'이야. {ME}의 태양이 여기 딱 서 있으니 {YOU} 눈엔 {ME}의 존재감이 유난히 크게 비쳐 — 처음 만나는 순간부터 눈을 못 떼게 돼. 별말 안 해도 '이 사람은 뭔가 다르다'는 첫인상을 심어 주는 자리야."
+    },
+    2: {
+      room: '돈 버는 방식 · 씀씀이 방',
+      scene: "{X} 지갑과 보물함에 손을 얹고 있는 격이야. 같이 있으면 돈 쓰는 감각이나 가치관이 자꾸 신경 쓰여.",
+      why: "2하우스는 지갑과 씀씀이, '나에게 소중한 것'을 담는 방이야. {ME}의 태양이 여기 앉으면 {YOU}는 {ME}와 있을 때 돈·시간·마음을 쓰는 법을 자꾸 의식하게 돼. 겉모습만 보는 게 아니라 '같이 살면 어떻게 쓸 사람인가'까지 궁금해지는 거지."
+    },
+    3: {
+      room: '말 · 대화 · 가까운 사이 방',
+      scene: "{X} 수다방·카톡방 단골로 눌러앉은 격이야. 하루 종일 별거 아닌 얘기도 술술 터지는 사이!",
+      why: "3하우스는 말과 메시지가 오가는 '수다방'이야. {ME}의 태양이 여기 앉으면 {YOU}는 {ME}와 말부터 트고 싶어지고, 별것 아닌 얘기도 카톡이 길어져. '이 사람이랑 대화가 통한다'는 느낌이 두 사람 사이 첫 엔진이 되는 자리야."
+    },
+    4: {
+      room: '집 · 가정 · 마음의 뿌리 방',
+      scene: "쉽게 말하면 {X} 안방에 자연스럽게 앉아 있는 격이야. 꾸밀 필요 없이 제일 편하고, 집에 데려온 가족 같은 기분이 확 들어.",
+      why: "4하우스는 안방이자 마음이 쉬는 '집'이야. {ME}의 태양이 여기 들어가면 {YOU}는 {ME}를 보자마자 긴장이 풀리고, 꾸미지 않아도 편안함을 느껴. '이 사람이면 집에 와도 되겠다' 싶은 가족 같은 안정감이 자연스럽게 생기는 거지."
+    },
+    5: {
+      room: '연애 · 설렘 · 데이트 방',
+      scene: "{X} 놀이공원·연애 스위치를 콕 누른 격이야. 만나기만 해도 설렘이 켜지고, 같이 놀고 싶어지는 자리!",
+      why: "5하우스는 두근거림과 놀이, 연애 스위치가 있는 방이야. {ME}의 태양이 여기 콕 들어가니 {YOU}는 {ME}를 볼 때마다 설렘이 켜지고 같이 놀고 싶어져. 데이트 아이디어가 자꾸 떠오르고 '이 사람과 즐거운 기억을 쌓고 싶다'는 마음이 커지는 자리야."
+    },
+    6: {
+      room: '일상 · 건강 · 루틴 방',
+      scene: "{X} 매일 루틴표·생활 동선에 딱 껴 있는 격이야. 밥 먹었는지, 일은 어떤지 자연스럽게 서로 챙기게 돼.",
+      why: "6하우스는 매일의 생활표와 몸을 돌보는 방이야. {ME}의 태양이 여기 들어가면 {YOU}는 {ME}를 자기 일상에 자연스럽게 껴 넣게 돼. 밥 먹었는지, 오늘 일은 힘들지 않았는지 — 사소한 챙김 속에 {ME}의 하루가 어느새 {YOU}의 일상이 돼 버리는 거지."
+    },
+    7: {
+      room: '평생 짝꿍 · 결혼 파트너 방',
+      scene: "{X} '평생 짝꿍' 의자에 앉아 있는 격이야. 잠깐 스치는 사람이 아니라 자꾸 결혼·진지한 미래를 떠올리게 해.",
+      why: "7하우스는 정면으로 마주 보는 '평생 짝꿍 자리'야. {ME}의 태양이 여기 앉으면 {YOU}는 {ME}를 스쳐 가는 사람이 아니라 같이 미래를 그릴 상대로 보게 돼. '우리'라는 말이 입에 오르고, 결혼이나 오래 갈 약속을 떠올리게 되는 자리야."
+    },
+    8: {
+      room: '속궁합 · 깊은 속마음 · 신뢰 방',
+      scene: "{X} 비밀 금고·깊은 안방 열쇠를 쥔 격이야. 괜히 다른 사람한텐 안 꺼낼 속마음까지 다 들키는 기분이 들고, 끌림도 찐해.",
+      why: "8하우스는 남한테 안 보여 주는 '비밀 방'이고, 스킨십과 깊은 신뢰를 맡은 곳이야. {ME}의 태양이 여기 들어가면 {YOU}는 괜히 {ME}에게 속마음을 다 들키는 기분을 느껴. 그래서 끌림이 유독 진해지고 '이 사람한테는 솔직해도 되겠다'는 신뢰가 자라는 거지."
+    },
+    9: {
+      room: '배움 · 여행 · 세상 넓히기 방',
+      scene: "{X} 비행기표·인생 지도를 같이 펼친 격이야. 같이 있으면 시야가 넓어지고, 멀리 떠나거나 새로운 걸 배우고 싶어져.",
+      why: "9하우스는 멀리 보고 배우는 '인생 지도'의 방이야. {ME}의 태양이 여기 들어가면 {YOU}는 {ME}와 있으면 시야가 넓어지는 느낌을 받아. 같이 여행을 가고 싶어지고, 새로운 걸 배우고 싶어지며 '이 사람과 더 큰 세상을 보고 싶다'는 마음이 드는 자리야."
+    },
+    10: {
+      room: '일 · 성취 · 사회적 자리 방',
+      scene: "{X} 무대 위·명찰 옆에 나란히 서 있는 격이야. 밖에 나가서 '이 사람 내 사람' 하고 자랑하고 싶어지는 자리!",
+      why: "10하우스는 무대 위, 바깥세상에 비치는 '명찰'의 방이야. {ME}의 태양이 여기 서면 {YOU}는 밖에 나가서 {ME}를 자랑하고 싶어져. '이 사람 내 사람'이라고 소개하고 싶고, 일터에서 빛나는 {ME}의 모습에 뿌듯함을 느끼는 자리야."
+    },
+    11: {
+      room: '친구 · 모임 · 미래 꿈 방',
+      scene: "{X} 단짝 친구·미래 계획방에 이미 초대받은 격이야. 연인이기 전에 제일 편한 내 편, 오래 가는 베프 같은 공기!",
+      why: "11하우스는 친구·동료·같이 꿈꾸는 '내 편'들의 방이야. {ME}의 태양이 여기 들어가면 {YOU}는 {ME}를 제일 편한 내 편으로 느껴. 연인인데도 베프 같은 공기가 흐르고, '나중에 같이 뭐 하고 살까' 하는 꿈 얘기가 밤새도 안 질리는 사이가 돼."
+    },
+    12: {
+      room: '혼자만의 충전 · 무의식 방',
+      scene: "{X} 무의식·꿈속에 슬쩍 들어와 있는 격이야. 이유 없이 자꾸 생각나고, 말 안 해도 왠지 마음이 읽히는 묘한 인연이야.",
+      why: "12하우스는 남 몰래 숨 쉬는 혼자만의 방이자 꿈과 무의식이 있는 곳이야. {ME}의 태양이 여기 슬쩍 들어가면 {YOU}는 이유 없이 {ME}를 자꾸 떠올리게 돼. 말로 설명하지 않아도 마음이 읽히는 것 같고, 꿈에도 나오는 묘한 끌림이 생기는 자리야. 다만 혼자 상상이 커지지 않게 속마음은 말로 확인해 줘야 해."
+    }
+  };
+  function overlayFill(tpl, me, you, owner) {
+    return String(tpl).replace(/\{X\}/g, owner).replace(/\{ME\}/g, me).replace(/\{YOU\}/g, you);
+  }
+
   /* 초보자용 용어 사전 — 리포트의 "📖 잠깐! 이 말은 무슨 뜻?" 박스에 쓰인다 */
   var TERMS = {
     ilgan: { t: '일간(日干)', d: '사주 여덟 글자에서 "나 자신"을 대표하는 한 글자(갑·을·병… 열 글자 중 하나). 성격의 주인공 이름표라고 생각하면 돼.' },
@@ -3836,6 +3927,33 @@ var WH_REPORT = (function () {
     var sunHouseB = ((b.zodiac.idx - baseB + 12) % 12) + 1;
     var asp = sunAspect(a.lon, b.lon);
 
+    /* 행성-하우스 오버레이 — 내 태양이 상대의 몇 하우스(방)에 들어가는지 · 상대 태양이 내 몇 하우스에 들어오는지 */
+    var overlayAB = ((a.zodiac.idx - baseB + 12) % 12) + 1; /* 나(태양) → 상대의 N하우스 */
+    var overlayBA = ((b.zodiac.idx - baseA + 12) % 12) + 1; /* 상대(태양) → 나의 M하우스 */
+    var ovScAB = HOUSE_OVERLAY_SCENE[overlayAB], ovScBA = HOUSE_OVERLAY_SCENE[overlayBA];
+    function overlayNote(subj, poss, timeKnown, asc, zodiac) {
+      if (timeKnown && asc) return poss + ' 상승궁(ASC) ' + SIGN_INFO[asc.signIdx].name + ' 기준 Whole Sign 하우스야.';
+      return '⚠ 시간 모름 기준(태양 하우스) — ' + subj + '는 태어난 시간을 몰라 태양 별자리(' + SIGN_INFO[zodiac.idx].name + ')를 1하우스로 놓고 계산했어.';
+    }
+    var overlays = [
+      {
+        role: 'meToYou',
+        dir: '나(태양 ' + a.zodiac.name + ') → 상대의 ' + overlayAB + '하우스(' + ovScAB.room + ')',
+        house: overlayAB, room: ovScAB.room,
+        scene: overlayFill(ovScAB.scene, '나', '상대', '상대의'),
+        why: overlayFill(ovScAB.why, '나', '상대', '상대의'),
+        note: overlayNote('상대', '상대', bTime, ascB, b.zodiac)
+      },
+      {
+        role: 'youToMe',
+        dir: '상대(태양 ' + b.zodiac.name + ') → 나의 ' + overlayBA + '하우스(' + ovScBA.room + ')',
+        house: overlayBA, room: ovScBA.room,
+        scene: overlayFill(ovScBA.scene, '상대', '나', '내'),
+        why: overlayFill(ovScBA.why, '상대', '나', '내'),
+        note: overlayNote('나', '내', aTime, ascA, a.zodiac)
+      }
+    ];
+
     function placeSentence(who, s, pl, timeKnown, asc) {
       if (timeKnown) {
         return who + '는 ' + pl.name + '(' + plCoord(pl) + ' · 진태양시 보정 약 ' + plCorr(pl) + ')에서 태어났다고 보고, 그 위도·경도로 상승궁(ASC)을 계산했어. ' +
@@ -3855,8 +3973,8 @@ var WH_REPORT = (function () {
       for (var i = 1; i <= 12; i++) arr.push(i + ' ' + SIGN_INFO[hs[i]].name);
       return prefix + ' 12하우스 배치(1→12하우스): ' + arr.join(' · ') + ' — 태양은 ' + sunH + '하우스에 있어.';
     }
-    var placementA = placeLine('나의', hA, sunHouseA);
-    var placementB = placeLine('상대의', hB, sunHouseB);
+    var placementA = placeLine('나의', hA, sunHouseA) + ' 그리고 내 태양(' + a.zodiac.name + ')이 상대의 방에 들어가면 — 상대의 ' + overlayAB + '하우스(' + ovScAB.room + ')에 딱 앉아. ' + overlays[0].scene + ' ' + overlays[0].why;
+    var placementB = placeLine('상대의', hB, sunHouseB) + ' 그리고 상대 태양(' + b.zodiac.name + ')이 나의 방에 들어가면 — 나의 ' + overlayBA + '하우스(' + ovScBA.room + ')에 딱 앉아. ' + overlays[1].scene + ' ' + overlays[1].why;
     var aspPlain = { '합(0°)': '붙는 힘', '육합(60°)': '가볍게 통하는 거리', '사각(90°)': '긴장의 거리', '삼합(120°)': '편하게 흐르는 거리', '대립(180°)': '정반대의 거리', '무각': '주요 각도 밖의 독립적인 거리' }[asp.name] || '';
     var aspectTxt = '두 사람 태양의 시나스트리 각도(쉽게 말하면 두 사람의 태양이 원 위에서 몇 도 떨어져 있는지 잰 "사이의 거리")는 ' + asp.name +
       (asp.orb !== null ? ' · 오브 ' + asp.orb.toFixed(1) + '°' : '') + (aspPlain ? ' — ' + aspPlain + ' —' : ' —') + ' ' + asp.line +
@@ -3875,7 +3993,7 @@ var WH_REPORT = (function () {
         d: '나의 ' + hn + '하우스는 ' + SIGN_INFO[sa].name + '(' + ZELEMS[ea] + ') — ' + HOUSE_TEXT[hn][ea] + ' 상대는 ' + SIGN_INFO[sb].name + '(' + ZELEMS[eb] + ') — ' + HOUSE_TEXT[hn][eb] + ' ' + pair
       });
     }
-    return { method: method, placementA: placementA, placementB: placementB, aspect: aspectTxt, reads: reads, ascA: ascA, ascB: ascB, aTime: aTime, bTime: bTime, aspectName: asp.name, sunHouseA: sunHouseA, sunHouseB: sunHouseB, plA: plA, plB: plB };
+    return { method: method, placementA: placementA, placementB: placementB, aspect: aspectTxt, reads: reads, ascA: ascA, ascB: ascB, aTime: aTime, bTime: bTime, aspectName: asp.name, sunHouseA: sunHouseA, sunHouseB: sunHouseB, plA: plA, plB: plB, overlayAB: overlayAB, overlayBA: overlayBA, overlays: overlays };
   }
 
   /* 리포트 상단용 출생지 안내 */
@@ -4492,7 +4610,7 @@ var WH_REPORT = (function () {
       { title: '싸움 방지 규칙 3개', badge: '약속', paras: [closeLogo], bullets: rules.map(function (t, i) { return { t: ['①', '②', '③'][i] + ' ', d: t }; }) }
     ];
     var bundle = unified.slice();
-    zrB.sections.forEach(function (sc) { bundle.push({ title: '[별자리 궁합] ' + sc.title, badge: sc.badge, paras: sc.paras || [], bullets: sc.bullets || [], glossary: sc.glossary || [], rooms: sc.rooms || null, roomsCap: sc.roomsCap || '' }); });
+    zrB.sections.forEach(function (sc) { bundle.push({ title: '[별자리 궁합] ' + sc.title, badge: sc.badge, paras: sc.paras || [], bullets: sc.bullets || [], glossary: sc.glossary || [], rooms: sc.rooms || null, roomsCap: sc.roomsCap || '', houseOverlay: sc.houseOverlay || null, houseOverlayCap: sc.houseOverlayCap || '' }); });
     smB.sections.forEach(function (sc) { bundle.push({ title: '[사주 궁합] ' + sc.title, badge: sc.badge, paras: sc.paras || [], bullets: sc.bullets || [], glossary: sc.glossary || [] }); });
     bundle = bundle.map(function (sc, i2) { sc.n = (i2 + 1 < 10 ? '0' : '') + (i2 + 1); return sc; });
     var bundleIntro = '이 리포트는 별자리 + 사주 통합 궁합 풀리포트(4,990원)이야 — 통합 6섹션 + 별자리 궁합 심층(상승궁 ASC·1~12하우스·1·2·4·5·7·8하우스) + 사주 궁합 심층(일간·일지·띠·오행 보완)까지 한 번에 전부 들어 있어. 별자리와 사주를 따로 볼 필요 없이, 이 리포트 하나로 궁합을 끝까지 풀어 놨으니 천천히 읽어 봐. 어려운 용어가 나오면 각 섹션 아래의 “📖 잠깐! 이 말은 무슨 뜻?” 박스를 보면 돼 — 1~12하우스가 무슨 방인지 한눈에 보는 카드와, 출생지(상승궁 ASC) 계산에 쓰인 위도·경도·진태양시 보정도 같이 담았어.';
@@ -4582,7 +4700,7 @@ var WH_REPORT = (function () {
       quote: quote,
       sections: [
         { n: '01', title: '두 별자리 성향 조합 심층', badge: ZELEMS[zA] + ' · ' + ZELEMS[zB], paras: [p1, p2, p3], bullets: [], glossary: zodGloss1 },
-        { n: '02', title: '1~12하우스 배치 · 태양 시나스트리 각도', badge: (hd.aTime || hd.bTime) ? 'ASC · 출생지 반영 · Whole Sign' : '태양 하우스 · Solar House', paras: [hd.method, hd.placementA, hd.placementB, hd.aspect], bullets: [], glossary: zodGloss2 },
+        { n: '02', title: '1~12하우스 배치 · 태양 시나스트리 각도', badge: (hd.aTime || hd.bTime) ? 'ASC · 출생지 반영 · Whole Sign' : '태양 하우스 · Solar House', paras: [hd.method, hd.placementA, hd.placementB, hd.aspect], bullets: [], houseOverlay: hd.overlays, houseOverlayCap: '카드 ①은 내 태양이 상대의 어느 방에 들어가서 상대가 나를 어떻게 느끼는지, 카드 ②는 상대 태양이 내 어느 방에 들어와서 내가 상대에게 어떤 끌림을 느끼는지를 보여 줘. 방 번호는 출생 시간을 넣은 쪽은 상승궁(ASC) 기준 Whole Sign, 시간을 모른 쪽은 태양 별자리를 1하우스로 놓은 태양 하우스 기준으로 실제 계산한 값이야.', glossary: zodGloss2 },
         { n: '03', title: '핵심 6하우스 심층 해석 — 1 · 2 · 4 · 5 · 7 · 8하우스', badge: '하우스 해부', paras: ['먼저 1~12하우스가 각각 “무슨 방”인지 한눈에 보고 가자. 노란 테두리로 표시된 6개 방(1·2·4·5·7·8하우스)을 아래에서 자세히 풀어 줘.'], bullets: hd.reads, rooms: HOUSE_ROOMS, roomsCap: '★ 표시 = 이 리포트에서 자세히 해석하는 핵심 6하우스(1·2·4·5·7·8). 별자리 하나가 방 하나(30°)씩 차례로 붙어.', glossary: zodGloss3 },
         { n: '04', title: '데이트 · 연락 리듬', badge: '템포 비교', paras: [dateLine, rhythmLine], bullets: [] },
         { n: '05', title: '감정 표현 차이', badge: '표현 언어', paras: [exprLine], bullets: [] },
@@ -5299,6 +5417,8 @@ var WH_REPORT = (function () {
         (sc.glossary || []).forEach(function (g) { add(g.t); add(g.d); });
         (sc.rooms || []).forEach(function (r) { add(r.room); add(r.d); });
         add(sc.roomsCap || '');
+        (sc.houseOverlay || []).forEach(function (o) { add(o.dir); add(o.scene); add(o.why); add(o.note || ''); });
+        add(sc.houseOverlayCap || '');
       });
     }
     if (kind === 'kakao') {
@@ -5339,7 +5459,8 @@ var WH_REPORT = (function () {
     buildPlaceNote: buildPlaceNote,
     placeOf: placeOf,
     _terms: TERMS,
-    _houseRooms: HOUSE_ROOMS
+    _houseRooms: HOUSE_ROOMS,
+    _houseOverlayScene: HOUSE_OVERLAY_SCENE
   };
 })();
 
@@ -5716,6 +5837,23 @@ function rptSectionHTML(sc, seenGloss) {
   var tldr = sc.tldr || (tldrSrc ? whFirstSentence(tldrSrc, 104) : '');
   if (tldr && tldr.length >= 8) {
     h += '<p class="rpt-tldr"><span class="rpt-tldr-k">한 줄 요약</span><span class="rpt-tldr-v">' + esc(tldr) + '</span></p>';
+  }
+
+  /* 태양-하우스 오버레이 장면 비유 카드 2장 (실제 계산된 방 번호) */
+  if (sc.houseOverlay && sc.houseOverlay.length) {
+    h += '<h4 class="rpt-subh">🏠 태양이 어느 방에 쏙 들어갔나 — 생생한 장면 비유</h4><div class="rpt-ovl">';
+    for (var ovi = 0; ovi < sc.houseOverlay.length; ovi++) {
+      var ov = sc.houseOverlay[ovi];
+      h += '<div class="rpt-ovl-card">' +
+        '<p class="rpt-ovl-dir">🏠 ' + esc(ov.dir) + '</p>' +
+        '<p class="rpt-ovl-tag">[생생한 장면 비유]</p>' +
+        '<p class="rpt-ovl-scene">' + esc(ov.scene) + '</p>' +
+        '<p class="rpt-ovl-why">' + esc(ov.why) + '</p>' +
+        (ov.note ? '<p class="rpt-ovl-note">' + esc(ov.note) + '</p>' : '') +
+        '</div>';
+    }
+    h += '</div>';
+    if (sc.houseOverlayCap) h += '<p class="rpt-ovl-cap">' + esc(sc.houseOverlayCap) + '</p>';
   }
 
   if (paras.length) {
