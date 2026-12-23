@@ -648,21 +648,6 @@ body.pay-open { overflow: hidden; }
   font-size: 12.5px; line-height: 1.55; color: #d6ecd9; text-align: center; word-break: keep-all;
 }
 .pay-disclaimer { font-size: 12px; line-height: 1.55; color: var(--dim); text-align: center; word-break: keep-all; }
-.pay-help {
-  margin-top: 2px; border-radius: 12px; overflow: hidden;
-  background: rgba(30, 35, 68, 0.72); border: 1px solid rgba(226, 190, 118, 0.28);
-}
-.pay-help > summary {
-  list-style: none; cursor: pointer; padding: 11px 12px;
-  font-size: 12.5px; font-weight: 700; color: var(--gold-soft); text-align: center; word-break: keep-all;
-}
-.pay-help > summary::-webkit-details-marker { display: none; }
-.pay-help > summary::after { content: ' ▾'; font-size: 11px; }
-.pay-help[open] > summary { border-bottom: 1px solid rgba(226, 190, 118, 0.2); }
-.pay-help[open] > summary::after { content: ' ▴'; }
-.pay-help-body { padding: 10px 12px 12px; font-size: 12px; line-height: 1.6; color: #c9cfe6; word-break: keep-all; }
-.pay-help-body b { color: #fff1d6; }
-.pay-help-warn { margin-top: 6px; color: var(--gold-soft); font-weight: 700; }
 
 @media (min-width: 740px) {
   .wrap { padding-left: 22px; padding-right: 22px; }
@@ -1193,13 +1178,6 @@ input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(0.82) sep
       </a>
     </div>
     <div class="pay-foot">
-      <details class="pay-help" id="pay-help">
-        <summary>결제했는데 잠금이 안 열렸나요?</summary>
-        <div class="pay-help-body">
-          <p>결제 직후 화면이 자동으로 넘어오지 않을 수 있어요. 영수증(매출전표)에서 <b>주문번호·승인번호</b>를 확인하고, 영수증 아래 <b>판매자 정보의 연락처</b>로 영수증 캡처를 보내주세요. 확인 후 열람 링크를 보내드려요.</p>
-          <p class="pay-help-warn">※ 이미 결제가 끝났다면 다시 결제하지 마세요 — 중복 결제는 100% 환불해 드려요.</p>
-        </div>
-      </details>
       <p class="pay-notice">무료로 계속 보는 분석 — 내 사주 정밀 미리보기 · 별자리×사주 궁합 미리보기 · 카톡 샘플</p>
       <p class="pay-disclaimer">재미와 자기점검을 위한 참고용이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.</p>
     </div>
@@ -2617,7 +2595,7 @@ function readFileText(file) {
 /* ── 결제 방법 선택 모달 ── */
 let payLastFocus = null;
 function payFocusables(root) {
-  return Array.prototype.slice.call(root.querySelectorAll('a[href], button:not([disabled]), summary'));
+  return Array.prototype.slice.call(root.querySelectorAll('a[href], button:not([disabled])'));
 }
 function openPayModal(trigger) {
   const modal = document.getElementById('pay-modal');
