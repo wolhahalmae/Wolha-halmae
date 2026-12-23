@@ -696,6 +696,22 @@ button.pay-option { width: 100%; font: inherit; text-align: left; cursor: pointe
   background: rgba(11, 14, 30, 0.5); color: var(--gold-soft); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
 }
 .demo-link.is-paid { border-style: solid; border-color: rgba(143, 214, 164, 0.65); background: rgba(143, 214, 164, 0.12); color: #b9ecc6; }
+/* ── 🔑 결제했는데 안 열렸나요? (셀프 복구: 번호로 바로 열기) ── */
+.wh-lookup-link {
+  width: 100%; margin-top: 2px; padding: 11px 12px; border-radius: 12px;
+  border: 1px dashed rgba(226, 190, 118, 0.55); background: rgba(226, 190, 118, 0.08);
+  color: var(--gold-soft); font: inherit; font-size: 13px; font-weight: 800; line-height: 1.45;
+  cursor: pointer; text-align: center; word-break: keep-all;
+}
+.wh-lookup-link:active { transform: scale(0.985); }
+.wh-lookup-inline {
+  margin-top: 8px; width: 100%; padding: 9px 10px; border-radius: 10px;
+  border: 1px dashed rgba(226, 190, 118, 0.5); background: transparent;
+  color: var(--gold-soft); font: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.45;
+  cursor: pointer; text-align: center; word-break: keep-all;
+}
+.wh-lookup-inline:active { transform: scale(0.985); }
+#pay-modal .pay-step#pay-lookup-step[hidden] { display: none !important; }
 .rpt-mode.is-paid { background: rgba(143, 214, 164, 0.14); border-color: rgba(143, 214, 164, 0.45); color: #b9ecc6; }
 
 @media (min-width: 740px) {
@@ -1591,7 +1607,24 @@ input.place-input:focus { outline: none; border-color: var(--gold); box-shadow: 
       </div>
       <p class="pay-step-note" style="text-align:center">결제가 끝나면 이 화면으로 자동으로 돌아와 리포트가 바로 열려요.</p>
     </div>
+
+    <!-- 🔑 결제했는데 안 열렸나요? — 휴대폰 번호로 결제완료 주문을 찾아 바로 열기 -->
+    <div class="pay-step" id="pay-lookup-step" hidden>
+      <div class="pay-step-card">
+        <p class="pay-step-product">🔑 결제했는데 안 열렸나요?</p>
+        <label class="pay-step-label" for="lookup-phone">📱 결제할 때 입력한 휴대폰 번호</label>
+        <input class="pay-phone-input" id="lookup-phone" name="lookup-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
+        <p class="pay-step-note">최근 7일 안에 이 번호로 <b>결제완료</b>된 주문 1건을 찾아 리포트를 바로 열어 드려요. 취소·미결제 건은 열리지 않아요.</p>
+      </div>
+      <p class="pay-step-err" id="lookup-err" role="alert"></p>
+      <div class="pay-step-btns">
+        <button type="button" class="pay-step-btn" id="lookup-back">← 결제 메뉴</button>
+        <button type="button" class="pay-step-btn is-primary" id="lookup-go">바로 열기 →</button>
+      </div>
+      <p class="pay-step-note" style="text-align:center">결제 승인 직후에는 반영까지 최대 1분 걸릴 수 있어요.</p>
+    </div>
     <div class="pay-foot">
+      <button type="button" class="wh-lookup-link" data-wh-lookup-open>🔑 결제했는데 안 열렸나요? (결제한 번호로 바로 열기)</button>
       <p class="pay-notice">무료로 계속 보는 분석 — 내 사주 정밀 미리보기 · 별자리×사주 궁합 미리보기 · 카톡 샘플</p>
       <p class="pay-disclaimer">재미와 자기점검을 위한 참고용이며, 미래·성공·상대 마음을 확정하거나 보장하지 않습니다.</p>
     </div>
@@ -1615,6 +1648,8 @@ var WH_KAKAO_LOCAL_KEY = 'wh-kakao-chat-v1';
 /* 결제 직후 확인 폴링 간격(ms): 0초 → 2 → 2 → 3 → 3 → 4 → 4 → 5 → 5 → 6 → 6 → 7 → 7 → 8 → 8 → 10 → 10초, 합계 약 90초.
    PayApp 웹훅 지연(수초) + Cloudflare KV 전파 지연(최대 60초)을 모두 기다린다. */
 var WH_POLL_DELAYS = [0, 2000, 2000, 3000, 3000, 4000, 4000, 5000, 5000, 6000, 6000, 7000, 7000, 8000, 8000, 10000, 10000];
+/* 결제 확인 폴링 상태 — 화면이 다시 보일 때(visibilitychange/pageshow) 이어서 확인하거나 재시도할 때 쓴다 */
+var WH_PAID_POLL = { orderId: '', active: false, lastStatus: '', viaUrl: false };
 
 /* =====================================================================
    출생지(태어난 곳) 목록 · 좌표 — 상승궁(ASC) 계산에 사용
@@ -3265,12 +3300,74 @@ function whShowPayList() {
   var foot = document.querySelector('#pay-modal .pay-foot');
   var err = document.getElementById('pay-step-err');
   var go = document.getElementById('pay-step-go');
+  var lkStep = document.getElementById('pay-lookup-step');
   whPayChosen = null;
   if (step) step.hidden = true;
+  if (lkStep) lkStep.hidden = true;
   if (list) list.hidden = false;
   if (foot) foot.hidden = false;
   if (err) err.textContent = '';
   if (go) { go.disabled = false; go.textContent = '결제 진행 →'; }
+}
+
+/* 🔑 결제했는데 안 열렸나요? — 휴대폰 번호로 최근 7일 결제완료 주문 1건을 찾아 바로 열기 */
+function whShowLookupStep() {
+  var step = document.getElementById('pay-step');
+  var list = document.querySelector('#pay-modal .pay-list');
+  var foot = document.querySelector('#pay-modal .pay-foot');
+  var lkStep = document.getElementById('pay-lookup-step');
+  whPayChosen = null;
+  if (step) step.hidden = true;
+  if (list) list.hidden = true;
+  if (foot) foot.hidden = true;
+  if (lkStep) lkStep.hidden = false;
+  var err = document.getElementById('lookup-err');
+  if (err) err.textContent = '';
+  var go = document.getElementById('lookup-go');
+  if (go) { go.disabled = false; go.textContent = '바로 열기 →'; }
+  var ph = document.getElementById('lookup-phone');
+  if (ph) { try { ph.focus(); } catch (e) {} }
+  var sheet = document.getElementById('pay-sheet');
+  if (sheet) sheet.scrollTop = 0;
+}
+
+function whStartLookup() {
+  var phIn = document.getElementById('lookup-phone');
+  var errEl = document.getElementById('lookup-err');
+  var go = document.getElementById('lookup-go');
+  var phone = whDigits(phIn ? phIn.value : '');
+  if (!whValidPhone(phone)) {
+    if (errEl) errEl.textContent = '결제할 때 입력한 휴대폰 번호(010… 11자리)를 정확히 넣어 주세요.';
+    if (phIn) { try { phIn.focus(); } catch (e) {} }
+    return;
+  }
+  if (errEl) errEl.textContent = '';
+  if (go) { go.disabled = true; go.textContent = '찾는 중…'; }
+  fetch(WH_WORKER + '/api/lookup-paid', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phone: phone })
+  }).then(function (r) {
+    return r.json().catch(function () { return {}; });
+  }).then(function (d) {
+    if (d && d.found && d.order_id && d.product) {
+      whApplyPaid(d.order_id, {
+        paid: true,
+        product: d.product,
+        amount: d.amount || null,
+        paid_at: d.paid_at || null,
+        inputs: d.inputs || {}
+      });
+      closePayModal();
+      return;
+    }
+    if (go) { go.disabled = false; go.textContent = '바로 열기 →'; }
+    var msg = (d && d.message) ? d.message : '이 번호로 결제완료된 주문을 찾지 못했어요.';
+    if (errEl) errEl.textContent = msg;
+  }).catch(function () {
+    if (go) { go.disabled = false; go.textContent = '바로 열기 →'; }
+    if (errEl) errEl.textContent = '네트워크 오류로 확인하지 못했어요. 잠시 후 다시 시도해 주세요.';
+  });
 }
 
 function whShowPayStep(product) {
@@ -3483,6 +3580,10 @@ function init() {
       fileEl.textContent = file.name + ' · ' + (file.size / 1024).toFixed(1) + 'KB';
       readFileText(file).then(function (text) {
         showKakaoResult(text, file.name);
+        /* 이미 결제한 카톡 분석이면 — 다른 브라우저로 돌아와 파일을 다시 올린 순간 바로 리포트를 연다 */
+        if (whHasPaidFor('kakao') && !whIsDemo() && WH_STATE.lastKakao && WH_STATE.lastKakao.rp) {
+          try { whRemoveNotice(); openReport('kakao', null); } catch (eK) {}
+        }
       }).catch(function () {
         resultEl.hidden = true; resultEl.innerHTML = '';
         errEl.hidden = false;
@@ -3516,6 +3617,8 @@ function init() {
       if (!target || !target.closest) return;
       const opener = target.closest('[data-open-pay]');
       if (opener) { e.preventDefault(); openPayModal(opener); return; }
+      const lookupOpener = target.closest('[data-wh-lookup-open]');
+      if (lookupOpener) { e.preventDefault(); openPayModal(lookupOpener); whShowLookupStep(); return; }
       const closer = target.closest('[data-pay-close]');
       if (closer && payModal.contains(closer)) { e.preventDefault(); closePayModal(); }
     });
@@ -3541,11 +3644,19 @@ function init() {
       if (prod && payModal.contains(prod)) { e.preventDefault(); whShowPayStep(prod.getAttribute('data-pay-product')); return; }
       if (t.closest('#pay-step-back')) { e.preventDefault(); whShowPayList(); return; }
       if (t.closest('#pay-step-go')) { e.preventDefault(); whStartPayment(); return; }
+      if (t.closest('#lookup-back')) { e.preventDefault(); whShowPayList(); return; }
+      if (t.closest('#lookup-go')) { e.preventDefault(); whStartLookup(); return; }
     });
     const payPhoneEl = document.getElementById('pay-phone');
     if (payPhoneEl) {
       payPhoneEl.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); whStartPayment(); }
+      });
+    }
+    const lookupPhoneEl = document.getElementById('lookup-phone');
+    if (lookupPhoneEl) {
+      lookupPhoneEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); whStartLookup(); }
       });
     }
   }
@@ -6154,10 +6265,62 @@ function whApplyPaid(orderId, d) {
     saved_at: Date.now()
   });
   whClearPending();
+  WH_PAID_POLL.active = false;
+  WH_PAID_POLL.lastStatus = 'PAID';
   whRestoreInputs(product, d.inputs || {});
   whRemoveNotice();
   try { if (location.search) history.replaceState(null, '', location.pathname); } catch (e) {}
+  try { closePayModal(); } catch (e) {}
+  /* 카톡 상품: 대화 원문은 이 기기(localStorage)에만 있어 — 다른 브라우저·앱에서 돌아온 경우 다시 올려야 열린다 */
+  if (product === 'kakao' && !whLoadKakaoLocal()) {
+    whShowNotice('✅ 결제는 확인됐어요! <b>카톡 대화 .txt 파일을 다시 올려 주시면</b> 리포트가 바로 열려요. (대화 원문은 이 기기에만 보관돼요)');
+    try { selectTab('kakao'); } catch (e) {}
+    try {
+      var dz = document.querySelector('.dropzone');
+      if (dz && dz.scrollIntoView) dz.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {}
+    return;
+  }
   whOpenPaidReport(product);
+}
+
+/* 결제 확인 폴링 시작 — URL 복귀(?paid=1&order_id=…)와 대기 주문 자동 회복이 같은 경로를 쓴다 */
+function whStartPaidPolling(orderId, viaUrl) {
+  if (!orderId || !/^wh_[0-9a-f]{32}$/.test(orderId)) return;
+  if (WH_PAID_POLL.active && WH_PAID_POLL.orderId === orderId) return;
+  WH_PAID_POLL.orderId = orderId;
+  WH_PAID_POLL.active = true;
+  WH_PAID_POLL.viaUrl = !!viaUrl;
+  WH_PAID_POLL.lastStatus = 'PENDING';
+  if (viaUrl) {
+    whShowNotice('⏳ 결제를 확인하고 있어요… 최대 1분 정도 걸릴 수 있어요. 창을 닫지 말아 주세요.');
+  }
+  whAwaitPaid(orderId, WH_POLL_DELAYS).then(function (d) {
+    WH_PAID_POLL.active = false;
+    if (d && d.paid === true) {
+      WH_PAID_POLL.lastStatus = 'PAID';
+      whApplyPaid(orderId, d);
+      return;
+    }
+    var st = d && d.status;
+    WH_PAID_POLL.lastStatus = st || 'UNKNOWN';
+    if (st === 'CANCELED' || st === 'CANCELED_REQ' || st === 'NOT_FOUND') {
+      whClearPending();
+    } else if (st === 'PENDING' || st === 'CREATING' || st === 'WAITING' || !st) {
+      /* 아직 승인 확인 전 — 대기 주문을 남겨 두고, 화면이 다시 보이거나 페이지를 다시 열면 이어서 확인한다 */
+      var prevPend = whLoadPending();
+      whSavePending({ order_id: orderId, product: (prevPend && prevPend.product) || '', ts: Date.now() });
+    }
+    if (WH_PAID_POLL.viaUrl) {
+      var msg = (st === 'CANCELED' || st === 'CANCELED_REQ') ? '결제가 취소된 건이에요.'
+        : (st === 'NOT_FOUND') ? '결제 기록을 찾지 못했어요. 결제를 마쳤다면 잠시 후 새로고침해 주세요.'
+        : '결제 승인이 아직 확인되지 않았어요. 결제를 마쳤다면 아래 버튼으로 다시 확인해 주세요.';
+      whShowNotice('⚠️ ' + msg + ' <button type="button" class="wh-notice-btn" id="wh-retry-check">다시 확인</button> <button type="button" class="wh-notice-btn" data-wh-lookup-open>🔑 번호로 바로 열기</button>');
+      var rb = document.getElementById('wh-retry-check');
+      if (rb) rb.addEventListener('click', function () { whStartPaidPolling(orderId, true); });
+    }
+    WH_PAID_POLL.viaUrl = false;
+  });
 }
 
 function whOpenPaidReport(product) {
@@ -6187,41 +6350,46 @@ function whInitPaidState() {
     var k = whLoadKakaoLocal();
     if (k && k.text) { try { showKakaoResult(k.text, k.name || 'KakaoTalk.txt'); } catch (e) {} }
   }
-  /* 페이앱 결제 후 복귀: ?paid=1&order_id=wh_… → 서버로 결제 확인 → 잠금 해제 */
-  var q = (typeof location !== 'undefined' && location.search) ? location.search : '';
-  var m = /[?&](?:order_id|paid_order|paid_order_id)=(wh_[0-9a-f]{32})/.exec(q);
-  if (m) {
-    var orderId = m[1];
-    whShowNotice('⏳ 결제를 확인하고 있어요… 최대 1분 정도 걸릴 수 있어요. 창을 닫지 말아 주세요.');
-    whAwaitPaid(orderId, WH_POLL_DELAYS).then(function (d) {
-      if (d && d.paid === true) { whApplyPaid(orderId, d); return; }
-      var st = d && d.status;
-      var msg = (st === 'CANCELED' || st === 'CANCELED_REQ') ? '결제가 취소된 건이에요.'
-        : (st === 'NOT_FOUND') ? '결제 기록을 찾지 못했어요. 결제를 마쳤다면 잠시 후 새로고침해 주세요.'
-        : '결제 승인이 아직 확인되지 않았어요. 결제를 마쳤다면 몇 초 뒤 새로고침해 주세요.';
-      whShowNotice('⚠️ ' + msg + ' <button type="button" class="wh-notice-btn" id="wh-retry-check">다시 확인</button>');
-      var rb = document.getElementById('wh-retry-check');
-      if (rb) rb.addEventListener('click', function () { try { location.reload(); } catch (e) {} });
-    });
-    return;
-  }
-
   /* order_id 없이 돌아온 경우(뒤로가기·창 닫고 재방문·새로고침): 저장해 둔 대기 주문으로 자동 회복 */
   function whTryPending() {
     var pend = whLoadPending();
     if (!pend) return;
-    if (whPaidFor(pend.product)) { whClearPending(); return; }
+    if (pend.product && whPaidFor(pend.product)) { whClearPending(); return; }
+    if (WH_PAID_POLL.active && WH_PAID_POLL.orderId === pend.order_id) return;
     whCheckOrderOnce(pend.order_id).then(function (d) {
-      if (d && d.paid === true) whApplyPaid(pend.order_id, d);
-      else if (d && (d.status === 'CANCELED' || d.status === 'CANCELED_REQ' || d.status === 'NOT_FOUND')) whClearPending();
+      if (d && d.paid === true) { whApplyPaid(pend.order_id, d); return; }
+      var st = d && d.status;
+      if (st === 'CANCELED' || st === 'CANCELED_REQ' || st === 'NOT_FOUND') { whClearPending(); return; }
+      if (st === 'PENDING' || st === 'CREATING' || st === 'WAITING') {
+        /* 아직 승인 전 — 조용히 이어서 폴링해 화면이 열리면 자동으로 연다 */
+        if (Date.now() - Number(pend.ts || 0) < 30 * 60 * 1000) whStartPaidPolling(pend.order_id, false);
+      }
     }).catch(function () {});
   }
-  whTryPending();
+
+  /* 페이앱 결제 후 복귀: ?paid=1&order_id=wh_… → 서버로 결제 확인 → 잠금 해제 */
+  var q = (typeof location !== 'undefined' && location.search) ? location.search : '';
+  var m = /[?&](?:order_id|paid_order|paid_order_id)=(wh_[0-9a-f]{32})/.exec(q);
+  if (m) {
+    whStartPaidPolling(m[1], true);
+  } else {
+    whTryPending();
+  }
+
+  /* 화면이 다시 보일 때(토스 앱 전환 후 복귀·탭 전환·뒤로가기 캐시) 확인을 이어간다 */
   try {
     if (!window.__whPendingHooked) {
       window.__whPendingHooked = true;
       window.addEventListener('pageshow', function (ev) { if (ev && ev.persisted) whTryPending(); });
-      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') whTryPending(); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          if (WH_PAID_POLL.lastStatus === 'PENDING' && WH_PAID_POLL.orderId && !WH_PAID_POLL.active) {
+            whStartPaidPolling(WH_PAID_POLL.orderId, WH_PAID_POLL.viaUrl);
+          } else {
+            whTryPending();
+          }
+        }
+      });
     }
   } catch (e) {}
 }
@@ -6854,6 +7022,7 @@ function sajuLockedCardHTML(s) {
       '<button type="button" class="cta-btn" data-open-pay aria-haspopup="dialog" aria-controls="pay-modal">풀리포트 · 결제 방법 보기</button>' +
       whDemoLink('saju', '결제 후 전체 화면 미리보기', '결제 후 전체 화면 미리보기 · 현재 입력값') +
     '</div>' +
+    '<button type="button" class="wh-lookup-inline" data-wh-lookup-open>🔑 결제했는데 안 열렸나요? (결제한 번호로 바로 열기)</button>' +
     '<p class="cta-note">' + (whIsDemo()
       ? '검수 데모 모드 — 지금 입력한 생년월일 그대로 전체 리포트(' + lk.locks.length + '섹션 약 ' + lk.chars.toLocaleString() + '자)가 열려요.'
       : '결제하면 위 ' + lk.locks.length + '섹션 전체(약 ' + lk.chars.toLocaleString() + '자)를 이 화면에서 열람해요. 예시는 1998-05-15 샘플 기준이에요.') + '</p>' +
@@ -6888,6 +7057,7 @@ function matchLockedCardHTML(a, b, m) {
         '<button type="button" class="demo-link' + (whHasPaidFor('match') && !whIsDemo() ? ' is-paid' : '') + '" data-open-report="match">' + (whHasPaidFor('match') && !whIsDemo() ? '🔓 결제 완료 — 별자리 + 사주 통합 궁합 (4,990원) 풀리포트 다시 열기 · 내 입력값' : (whIsDemo() ? '🔓 별자리 + 사주 통합 궁합 (4,990원) 전체 미리보기 · 현재 입력값' : '🔒 별자리 + 사주 통합 궁합 (4,990원) 전체 미리보기 (예시)')) + '</button>' +
       '</div>' +
     '</div>' +
+    '<button type="button" class="wh-lookup-inline" data-wh-lookup-open>🔑 결제했는데 안 열렸나요? (결제한 번호로 바로 열기)</button>' +
     '<p class="cta-note">' + (whIsDemo() ? '검수 데모 모드 — 지금 입력한 두 사람의 생년월일·시간으로 각 리포트가 열려요.' : '결제 후 열리는 리포트의 전체 화면을 예시 데이터로 미리 볼 수 있어요.') + '</p>' +
   '</section>';
 }
@@ -6929,6 +7099,7 @@ function kakaoLockedCardHTML(rp) {
       '<button type="button" class="cta-btn" data-open-pay aria-haspopup="dialog" aria-controls="pay-modal">카톡 심리 분석 · 결제 방법 보기</button>' +
       whDemoLink('kakao', '결제 후 전체 화면 미리보기', '결제 후 전체 화면 미리보기 · 내가 올린 대화') +
     '</div>' +
+    '<button type="button" class="wh-lookup-inline" data-wh-lookup-open>🔑 결제했는데 안 열렸나요? (결제한 번호로 바로 열기)</button>' +
     '<p class="cta-note">' + (whIsDemo() ? '검수 데모 모드 — 방금 올린 대화 그대로 전체 리포트가 열려요. (올린 파일이 없으면 예시 대화로 열려요.)' : '결제 후 열리는 전체 리포트를 예시 대화(도윤 & 단비)로 미리 볼 수 있어요.') + '</p>' +
   '</section>';
 }
